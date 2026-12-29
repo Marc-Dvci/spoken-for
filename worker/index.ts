@@ -27,6 +27,8 @@ const AVATAR = { model: 'slg.3.sm', avatar: 'v2-subject-3' } as const
 /** What a clip and a spoken line take from the day's minutes: a few seconds of Sign-Speak's time each. */
 const CLIP_MINUTES = 0.1
 const VOICE_MINUTES = 0.05
+/** Bytes of a voice clip: three times what the longest line takes. */
+const LONGEST_SOUND = 300_000
 
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}): Response =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } })
@@ -47,6 +49,7 @@ export default {
       if (route === 'POST /api/session/end') return await endSession(request, env)
       if (route === 'POST /api/meaning') return await readMeaning(request, env)
       if (route === 'POST /api/speech') return await speak(request, env)
+      if (route === 'POST /api/heard') return await hear(request, env)
       if (route === 'POST /api/signed') return await signLine(request, env)
       if (route === 'POST /api/misreading') return await reportMisreading(request, env)
       if (request.method === 'GET' && url.pathname.startsWith('/api/room/')) return joinRoom(request, url, env)
@@ -179,7 +182,32 @@ async function speak(request: Request, env: Env): Promise<Response> {
   return new Response(r.body, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } })
 }
 
-type Clip = { id: string; status: string; output?: { url?: string; download_url?: string } }
+type Job = { id: string; status: string; text?: string; output?: { url?: string; download_url?: string } }
+
+/** Starts one of Sign-Speak's background jobs and waits for its end, 20 seconds at most. */
+async function job(env: Env, path: string, payload: unknown): Promise<Job | null> {
+  const asked = await signSpeak(env, path, payload)
+  if (!asked.ok) return null
+  let j = (await asked.json()) as Job
+  for (let i = 0; i < 40 && (j.status === 'queued' || j.status === 'in_progress'); i++) {
+    await new Promise((r) => setTimeout(r, 500))
+    const r = await fetch(`${SIGN_SPEAK}${path}/${j.id}`, { headers: { Authorization: `Bearer ${env.SIGN_SPEAK_API_KEY}` } })
+    if (r.ok) j = (await r.json()) as Job
+  }
+  return j.status === 'completed' ? j : null
+}
+
+/** Writes down a short voice clip, for browsers whose call does not carry the page's own sound. */
+async function hear(request: Request, env: Env): Promise<Response> {
+  if (!env.SIGN_SPEAK_API_KEY) return refuse(503, 'no_key', 'Speech recognition needs a Sign-Speak key on the server.')
+  const sound = new Uint8Array(await request.arrayBuffer())
+  if (!sound.length || sound.length > LONGEST_SOUND) return refuse(400, 'sound', 'Send one short voice clip.')
+  const left = await take(request, env, VOICE_MINUTES, true)
+  if (left instanceof Response) return left
+  const data = btoa(Array.from(sound, (b) => String.fromCharCode(b)).join(''))
+  const done = await job(env, '/audio/transcriptions', { model: 'asr.1', input: { data, mime_type: 'audio/mpeg' } })
+  return done?.text ? json({ text: done.text }) : refuse(502, 'sign_speak', 'Speech recognition heard nothing.')
+}
 
 /** Has the avatar sign one line the room heard, and answers with the clip's address once it is ready. */
 async function signLine(request: Request, env: Env): Promise<Response> {
@@ -188,16 +216,9 @@ async function signLine(request: Request, env: Env): Promise<Response> {
   if (typeof text !== 'string' || !text.trim() || text.length > 300) return refuse(400, 'text', 'Send up to 300 characters.')
   const left = await take(request, env, CLIP_MINUTES, true)
   if (left instanceof Response) return left
-  const asked = await signSpeak(env, '/sign/generations', { ...AVATAR, input: { text: text.trim() } })
-  if (!asked.ok) return refuse(502, 'sign_speak', 'The avatar did not answer.')
-  let clip = (await asked.json()) as Clip
-  for (let i = 0; i < 40 && (clip.status === 'queued' || clip.status === 'in_progress'); i++) {
-    await new Promise((r) => setTimeout(r, 500))
-    const r = await fetch(`${SIGN_SPEAK}/sign/generations/${clip.id}`, { headers: { Authorization: `Bearer ${env.SIGN_SPEAK_API_KEY}` } })
-    if (r.ok) clip = (await r.json()) as Clip
-  }
-  const src = clip.output?.url ?? clip.output?.download_url
-  return clip.status === 'completed' && src ? json({ src }) : refuse(502, 'sign_speak', 'The avatar could not sign that one.')
+  const clip = await job(env, '/sign/generations', { ...AVATAR, input: { text: text.trim() } })
+  const src = clip?.output?.url ?? clip?.output?.download_url
+  return src ? json({ src }) : refuse(502, 'sign_speak', 'The avatar could not sign that one.')
 }
 
 /** Passes the signer's own wording to Sign-Speak as feedback on the segment it misread. */

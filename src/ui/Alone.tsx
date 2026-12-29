@@ -3,7 +3,7 @@ import { headline } from '../core/ask.ts'
 import { twist } from '../core/twist.ts'
 import { judge } from '../core/verdict.ts'
 import { Agree } from './Agree.tsx'
-import { openSession, speech } from './api.ts'
+import { openSession, speech, writtenDown } from './api.ts'
 import { filmTrack, openCamera } from './camera.ts'
 import { Live } from './Live.tsx'
 import { Marked } from './Marked.tsx'
@@ -26,6 +26,8 @@ export function Alone() {
   const [camera, setCamera] = useState<MediaStream | null>(null)
   const [sample, setSample] = useState<string | null>(null)
   const [guess, setGuess] = useState<boolean | null>(null)
+  const [voice, setVoice] = useState<ArrayBuffer | null>(null)
+  const [written, setWritten] = useState('')
   const [note, setNote] = useState<string | null>(null)
   const film = useRef<HTMLVideoElement>(null)
   const audio = useRef<{ context: AudioContext; out: MediaStreamAudioDestinationNode } | null>(null)
@@ -48,7 +50,9 @@ export function Alone() {
     setStep('speaking')
     try {
       const { context, out } = audio.current!
-      const sound = await context.decodeAudioData(await speech(twist(text, Math.random).text))
+      const clip = await speech(twist(text, Math.random).text)
+      setVoice(clip.slice(0))
+      const sound = await context.decodeAudioData(clip)
       const source = context.createBufferSource()
       source.buffer = sound
       // The visitor's speakers and the call's microphone get the same sound, so speech recognition really hears it.
@@ -90,6 +94,7 @@ export function Alone() {
   const begin = async () => {
     setNote(null)
     setGuess(null)
+    setWritten('')
     let context: AudioContext
     let out: MediaStreamAudioDestinationNode
     try {
@@ -135,9 +140,16 @@ export function Alone() {
   }
 
   // What speech recognition heard, compared with what IRIS 5 read. There is one voice and one line, so nothing needs pairing.
-  const heard = live.reading.heard.map((h) => h.text).join(' ')
+  const heard = live.reading.heard.map((h) => h.text).join(' ') || written
   const findings = judge(signed, heard, null)
   const right = (findings.length === 0) === guess
+  const waiting = (step === 'guess' || step === 'answer') && !heard
+  // Some browsers don't carry a page's own sound into a call. The same clip then goes to speech recognition by itself.
+  useEffect(() => {
+    if (!waiting || !voice) return
+    const timer = setTimeout(() => void writtenDown(voice).then(setWritten), 2000)
+    return () => clearTimeout(timer)
+  }, [waiting, voice])
   useEffect(() => {
     if (step !== 'answer' || heard) return
     const timer = setTimeout(() => {

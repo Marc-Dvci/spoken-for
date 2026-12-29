@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test'
 export async function openCallWith(
   page: Page,
   events: { t: number; type: string }[],
-  options: { meaning?: unknown; status?: number; picturesPerSecond?: number } = {},
+  options: { meaning?: unknown; status?: number; picturesPerSecond?: number; heard?: string } = {},
 ): Promise<void> {
   await page.route('**/api/session', (r) =>
     options.status
@@ -22,6 +22,9 @@ export async function openCallWith(
     options.meaning ? r.fulfill({ json: options.meaning }) : r.fulfill({ status: 502, json: { error: { message: 'no' } } }),
   )
   await page.route('**/api/speech', (r) => r.fulfill({ path: 'public/example/again-1.mp3', contentType: 'audio/mpeg' }))
+  await page.route('**/api/heard', (r) =>
+    options.heard ? r.fulfill({ json: { text: options.heard } }) : r.fulfill({ status: 502, json: { error: { message: 'no' } } }),
+  )
   await page.route('**/api/signed', (r) => r.fulfill({ json: { src: '/example/signed-heard-1.mp4' } }))
   await page.route('https://api.sign-speak.com/**', (r) =>
     r.request().method() === 'POST'

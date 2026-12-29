@@ -162,6 +162,15 @@ test('the solo page never answers for a voice nobody heard', async ({ page }) =>
   await expect(page.getByRole('button', { name: 'Sign it' })).toBeVisible()
 })
 
+test('a browser whose call carries no sound gets the voice written down another way', async ({ page }) => {
+  await openCallWith(page, ALONE.slice(0, 2), { heard: 'I finished the report in four weeks.' })
+  await page.goto('/alone')
+  await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
+  await page.getByRole('button', { name: 'Sign it' }).click()
+  await page.getByRole('button', { name: 'No, something changed' }).click({ timeout: 20_000 })
+  await expect(page.locator('main')).toContainText('You signed two weeks. The room heard four weeks.')
+})
+
 test('the call keeps getting sound after the voice, so speech recognition can end its line', async ({ page }) => {
   await openCallWith(page, ALONE)
   await page.goto('/alone')

@@ -4,11 +4,11 @@ import type { Grant } from '../live/call.ts'
 
 export class ApiError extends Error {}
 
-async function post(path: string, body: unknown, ms = 25_000): Promise<Response> {
+async function post(path: string, body: object, ms = 25_000): Promise<Response> {
   const r = await fetch(path, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
+    headers: { 'Content-Type': body instanceof ArrayBuffer ? 'audio/mpeg' : 'application/json' },
+    body: body instanceof ArrayBuffer ? body : JSON.stringify(body),
     signal: AbortSignal.timeout(ms),
   }).catch(() => {
     throw new ApiError('The server did not answer. Check your connection and try again.')
@@ -41,5 +41,11 @@ export const reportMisreading = async (segment: string, correction: string): Pro
 /** The address of a clip of the avatar signing one heard line. It takes about five seconds. */
 export const signedClip = async (text: string): Promise<string> =>
   ((await (await post('/api/signed', { text })).json()) as { src: string }).src
+
+/** What speech recognition writes down for a voice clip. Empty when it hears nothing. */
+export const writtenDown = async (sound: ArrayBuffer): Promise<string> =>
+  post('/api/heard', sound)
+    .then(async (r) => ((await r.json()) as { text: string }).text)
+    .catch(() => '')
 
 export const speech = async (text: string): Promise<ArrayBuffer> => (await post('/api/speech', { text })).arrayBuffer()

@@ -170,6 +170,40 @@ describe('a heard line, signed by the avatar', () => {
   })
 })
 
+describe('a voice clip, written down', () => {
+  const clip = (e = env(), sound = new Uint8Array([73, 68, 51])) =>
+    server.fetch(
+      new Request('https://example.test/api/heard', {
+        method: 'POST',
+        body: sound,
+        headers: { 'CF-Connecting-IP': '203.0.113.7' },
+      }) as never,
+      e,
+    )
+  it('answers with the words', async () => {
+    upstream = () => Response.json({ id: 'tr_1', status: 'completed', text: 'We finished in 40 weeks.' })
+    expect(await (await clip()).json()).toEqual({ text: 'We finished in 40 weeks.' })
+    expect(calls[0]!.url).toBe('https://api.sign-speak.com/v1/audio/transcriptions')
+    expect(calls[0]!.body).toEqual({ model: 'asr.1', input: { data: 'SUQz', mime_type: 'audio/mpeg' } })
+    expect(meter.take).toHaveBeenCalledWith('203.0.113.7', 0.05, 75, true)
+  })
+  it('says so when nothing was heard or the clip was refused', async () => {
+    upstream = () => Response.json({ id: 'tr_1', status: 'completed', text: '' })
+    expect(await code(await clip())).toEqual([502, 'sign_speak'])
+    upstream = () => new Response('no', { status: 500 })
+    expect(await code(await clip())).toEqual([502, 'sign_speak'])
+  })
+  it('spends nothing on an empty or long clip, or when the day is used up', async () => {
+    const e = env()
+    for (const n of [0, 300_001]) expect(await code(await clip(e, new Uint8Array(n)))).toEqual([400, 'sound'])
+    expect(meter.take).not.toHaveBeenCalled()
+    meter.take.mockResolvedValue({ ok: false, reason: 'day' })
+    expect(await code(await clip(e))).toEqual([429, 'day'])
+    expect(calls).toHaveLength(0)
+    expect(await code(await clip(env({ SIGN_SPEAK_API_KEY: undefined })))).toEqual([503, 'no_key'])
+  })
+})
+
 describe('the other addresses', () => {
   it('says a short line aloud, and nothing longer', async () => {
     upstream = () => new Response('mp3')
