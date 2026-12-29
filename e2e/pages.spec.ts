@@ -349,7 +349,7 @@ for (const [width, height] of [
     const ask = page.getByRole('button', { name: 'Ask to say it again' }).first()
     await expect(ask).toBeVisible()
     if (width > 700) await expect(ask).toBeInViewport()
-    if (width > 700) expect(await page.locator<HTMLElement>('.stage').evaluate((e) => e.offsetHeight)).toBeLessThan(260)
+    if (width > 700) expect(await page.locator('.stage').evaluate((e: HTMLElement) => e.offsetHeight)).toBeLessThan(260)
     for (const path of ['/', '/alone', '/meeting']) {
       if (path !== '/') await page.goto(path)
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
