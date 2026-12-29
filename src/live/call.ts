@@ -60,7 +60,11 @@ export async function openCall(
   await pc.setLocalDescription(await pc.createOffer())
   await gathered(pc)
   const headers = { Authorization: `Bearer ${grant.secret}` }
-  const answer = await fetch(CALLS, { method: 'POST', headers: { ...headers, 'Content-Type': 'application/sdp' }, body: pc.localDescription!.sdp })
+  const answer = await fetch(CALLS, {
+    method: 'POST',
+    headers: { ...headers, 'Content-Type': 'application/sdp' },
+    body: pc.localDescription!.sdp,
+  })
   if (answer.status !== 201) {
     pc.close()
     throw new Error(((await answer.json().catch(() => null)) as { error?: { code?: string } } | null)?.error?.code ?? 'call')
@@ -71,8 +75,10 @@ export async function openCall(
   const hangUp = () => {
     if (over) return
     over = true
-    void fetch(url, { method: 'DELETE', headers, keepalive: true }).catch(() => undefined)
-    pc.close()
+    // Closing the connection first would end the session, and the secret with it.
+    void fetch(url, { method: 'DELETE', headers, keepalive: true })
+      .catch(() => undefined)
+      .finally(() => pc.close())
   }
   try {
     await admitted

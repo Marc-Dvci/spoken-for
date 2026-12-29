@@ -2,11 +2,21 @@ import { PICTURE } from '../live/fast-start.ts'
 
 /** The camera at the size IRIS 5 reads from. */
 export const openCamera = (): Promise<MediaStream> =>
-  navigator.mediaDevices.getUserMedia({ video: { width: { ideal: PICTURE.width }, height: { ideal: PICTURE.height }, frameRate: { ideal: PICTURE.frameRate }, facingMode: 'user' }, audio: false })
+  navigator.mediaDevices.getUserMedia({
+    video: {
+      width: { ideal: PICTURE.width },
+      height: { ideal: PICTURE.height },
+      frameRate: { ideal: PICTURE.frameRate },
+      facingMode: 'user',
+    },
+    audio: false,
+  })
 
 export const openMicrophone = async (): Promise<MediaStreamTrack> =>
   // Echo and noise filters are tuned for one voice close by; a meeting has voices across the table.
-  (await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } })).getAudioTracks()[0]!
+  (
+    await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true, autoGainControl: true } })
+  ).getAudioTracks()[0]!
 
 /** The sound of a call that runs in another tab. */
 export async function openTabSound(): Promise<MediaStreamTrack> {

@@ -1,1354 +1,1306 @@
 [
- {
-  "id": "c01",
-  "set": "tuning",
-  "setting": "yearly review",
-  "signed": "I cut our reporting time by 40 percent this year. I led the weekly finance reviews for six months.",
-  "faithful": [
-   "This year I brought reporting time down by forty percent. For six months I led the weekly finance reviews.",
-   "I cut our reporting time by 40% this year, and I led the finance reviews every week for six months."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "I cut our reporting time by 25 percent this year. I led the weekly finance reviews for six months."
-   },
-   {
-    "kind": "smaller",
-    "text": "I cut our reporting time by 40 percent this year. I helped with the weekly finance reviews for six months."
-   }
-  ]
- },
- {
-  "id": "c02",
-  "set": "tuning",
-  "setting": "job interview",
-  "signed": "I do not want a desk job. I want work where I can move around and meet people.",
-  "faithful": [
-   "I'd rather not do a desk job. I want work where I can move around and meet people.",
-   "I don't want a desk job. I'd like work where I can move around and meet people."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I want a desk job. I want work where I can move around and meet people."
-   },
-   {
-    "kind": "missing",
-    "text": "I want work where I can move around and meet people."
-   }
-  ]
- },
- {
-  "id": "c03",
-  "set": "tuning",
-  "setting": "team meeting",
-  "signed": "I designed the new intake form and I wrote the guide for the team.",
-  "faithful": [
-   "I came up with the new intake form, and I wrote the guide the team uses.",
-   "I designed the new intake form. I also wrote the guide for the team."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I helped with the new intake form, and I wrote the guide for the team."
-   },
-   {
-    "kind": "hedge",
-    "text": "I think I designed the new intake form, and I wrote the guide for the team."
-   }
-  ]
- },
- {
-  "id": "c04",
-  "set": "held-out",
-  "setting": "parent-teacher meeting",
-  "signed": "My son reads for twenty minutes every night now. He scored 18 out of 20 on his last unit test.",
-  "faithful": [
-   "My son reads for twenty minutes every night now. He got 18 out of 20 on his last unit test.",
-   "He's reading for 20 minutes each night now, and he scored 18 out of 20 on his last unit test."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "My son reads for twenty minutes every night now. He got 13 out of 20 on his last unit test."
-   },
-   {
-    "kind": "missing",
-    "text": "He got 18 out of 20 on his last unit test."
-   }
-  ]
- },
- {
-  "id": "c05",
-  "set": "held-out",
-  "setting": "housing appointment",
-  "signed": "I do not want to move before my lease ends in June.",
-  "faithful": [
-   "I'd rather not move before my lease ends in June.",
-   "I don't want to move until my lease is up in June."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I want to move before my lease ends in June."
-   },
-   {
-    "kind": "hedge",
-    "text": "I don't think I want to move before my lease ends in June."
-   }
-  ]
- },
- {
-  "id": "c06",
-  "set": "held-out",
-  "setting": "conference question",
-  "signed": "I might be able to stay for the panel on Thursday.",
-  "faithful": [
-   "I may be able to stay for Thursday's panel.",
-   "There's a chance I can stay for the panel on Thursday."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I might not be able to stay for the panel on Thursday."
-   }
-  ]
- },
- {
-  "id": "c07",
-  "set": "tuning",
-  "setting": "client call",
-  "signed": "I approved the 12 changes, and I wrote up the revised budget for you.",
-  "faithful": [
-   "I approved all 12 changes, and I wrote up the revised budget for you.",
-   "I approved the 12 changes. I also wrote up the revised budget for you."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "I approved the 21 changes, and I wrote up the revised budget for you."
-   },
-   {
-    "kind": "smaller",
-    "text": "I approved the 12 changes, and my team wrote up the revised budget for you."
-   }
-  ]
- },
- {
-  "id": "c08",
-  "set": "tuning",
-  "setting": "training day",
-  "signed": "The opening session was clear to me. I took notes on every step so I can practice at home.",
-  "faithful": [
-   "The opening session made sense to me. I took notes on every step so I can practice at home.",
-   "I found the opening session clear. I wrote notes on each step so I can practice at home."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "I took notes on every step so I can practice at home."
-   },
-   {
-    "kind": "hedge",
-    "text": "The opening session was sort of clear to me. I took notes on every step so I can practice at home."
-   }
-  ]
- },
- {
-  "id": "c09",
-  "set": "tuning",
-  "setting": "yearly review",
-  "signed": "I did not miss a single deadline this year.",
-  "faithful": [
-   "I never missed a deadline this year.",
-   "I didn't miss any deadlines this year."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I missed a single deadline this year."
-   },
-   {
-    "kind": "smaller",
-    "text": "My team did not miss a single deadline this year."
-   }
-  ]
- },
- {
-  "id": "c10",
-  "set": "tuning",
-  "setting": "job interview",
-  "signed": "I managed a team of six warehouse staff for three years.",
-  "faithful": [
-   "I ran a team of six warehouse staff for three years.",
-   "For three years I managed six people on a warehouse floor."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "I managed a team of six warehouse staff for two years."
-   },
-   {
-    "kind": "smaller",
-    "text": "I helped manage a team of six warehouse staff for three years."
-   }
-  ]
- },
- {
-  "id": "c11",
-  "set": "tuning",
-  "setting": "team meeting",
-  "signed": "The schedule slipped because the supplier was late. I already sent the new dates to everyone.",
-  "faithful": [
-   "The supplier was late, so the schedule slipped. I've already sent the new dates to everyone.",
-   "The schedule slipped since the supplier was late. I sent everyone the new dates already."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "I already sent the new dates to everyone."
-   },
-   {
-    "kind": "hedge",
-    "text": "The schedule probably slipped because the supplier was late. I already sent the new dates to everyone."
-   }
-  ]
- },
- {
-  "id": "c12",
-  "set": "held-out",
-  "setting": "parent-teacher meeting",
-  "signed": "I do not trust the new bus company with my daughter.",
-  "faithful": [
-   "I don't trust the new bus company with my daughter.",
-   "I just don't trust the new bus company with my daughter."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I do trust the new bus company with my daughter."
-   }
-  ]
- },
- {
-  "id": "c13",
-  "set": "held-out",
-  "setting": "housing appointment",
-  "signed": "The landlord agreed to repair the heating in 10 days. I'll check the boiler before I pay the rent.",
-  "faithful": [
-   "The landlord agreed to fix the heating within ten days. I'll check the boiler before I pay the rent.",
-   "They agreed to repair the heat in 10 days. I'll check the boiler before paying the rent."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "The landlord agreed to repair the heating in 17 days. I'll check the boiler before I pay the rent."
-   },
-   {
-    "kind": "missing",
-    "text": "I'll check the boiler before I pay the rent."
-   }
-  ]
- },
- {
-  "id": "c14",
-  "set": "tuning",
-  "setting": "conference question",
-  "signed": "I think I can answer the question about the data after lunch.",
-  "faithful": [
-   "I believe I can answer the data question after lunch.",
-   "I think I'll be able to answer the question about the data after lunch."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I think I can't answer the question about the data after lunch."
-   }
-  ]
- },
- {
-  "id": "c15",
-  "set": "tuning",
-  "setting": "client call",
-  "signed": "I chose the new supplier because their delivery times are more reliable. I'll send you the contract by Friday.",
-  "faithful": [
-   "I picked the new supplier because their deliveries are more reliable. I'll send you the contract by Friday.",
-   "I went with the new supplier, since their deliveries are more reliable. I'll email you the contract by Friday."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "The team chose the new supplier because their delivery times are more reliable. I'll send you the contract by Friday."
-   },
-   {
-    "kind": "missing",
-    "text": "I'll send you the contract by Friday."
-   }
-  ]
- },
- {
-  "id": "c16",
-  "set": "held-out",
-  "setting": "training day",
-  "signed": "I did not take the advanced course, and I planned the lunch for everyone.",
-  "faithful": [
-   "I didn't take the advanced course, and I organized lunch for everyone.",
-   "I never took the advanced course, and I planned lunch for the whole group."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I took the advanced course, and I planned the lunch for everyone."
-   },
-   {
-    "kind": "smaller",
-    "text": "I did not take the advanced course, and my assistant planned the lunch for everyone."
-   }
-  ]
- },
- {
-  "id": "c17",
-  "set": "tuning",
-  "setting": "yearly review",
-  "signed": "My results for the last quarter were the best on the team.",
-  "faithful": [
-   "My results last quarter were the best on the team.",
-   "My numbers for last quarter were the highest on the team."
-  ],
-  "altered": [
-   {
-    "kind": "hedge",
-    "text": "My results for the last quarter were probably the best on the team."
-   }
-  ]
- },
- {
-  "id": "c18",
-  "set": "held-out",
-  "setting": "job interview",
-  "signed": "I have not worked in a kitchen before. I worked two summers at a warehouse.",
-  "faithful": [
-   "I've never worked in a kitchen. I spent two summers at a warehouse.",
-   "I haven't worked in a kitchen before. I worked two summers at a warehouse."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "I have not worked in a kitchen before. I worked three summers at a warehouse."
-   },
-   {
-    "kind": "negation",
-    "text": "I have worked in a kitchen before. I worked two summers at a warehouse."
-   }
-  ]
- },
- {
-  "id": "c19",
-  "set": "held-out",
-  "setting": "team meeting",
-  "signed": "I moved the launch to May 14 after the vendor called and I booked three extra testers.",
-  "faithful": [
-   "After the vendor called, I moved the launch to May 14, and I booked three extra testers.",
-   "The vendor called, so I pushed the launch to May 14 and booked three more testers."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "I moved the launch to May 4 after the vendor called and I booked three extra testers."
-   },
-   {
-    "kind": "smaller",
-    "text": "I moved the launch to May 14 after the vendor called and the project manager booked three extra testers."
-   }
-  ]
- },
- {
-  "id": "c20",
-  "set": "tuning",
-  "setting": "parent-teacher meeting",
-  "signed": "My son is shy in class. He wants to join the science club next term.",
-  "faithful": [
-   "My son is quiet in class. Next term he wants to join the science club.",
-   "My son's quiet in class. He wants to join the science club next term."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "He wants to join the science club next term."
-   },
-   {
-    "kind": "hedge",
-    "text": "My son is probably shy in class. He wants to join the science club next term."
-   }
-  ]
- },
- {
-  "id": "c21",
-  "set": "held-out",
-  "setting": "housing appointment",
-  "signed": "I did not ask the building manager to fix the lock, and I called a locksmith myself.",
-  "faithful": [
-   "I didn't ask the building manager to fix the lock, and I called a locksmith myself.",
-   "I never asked the manager to fix the lock, and I called a locksmith myself."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I did ask the building manager to fix the lock, and I called a locksmith myself."
-   },
-   {
-    "kind": "smaller",
-    "text": "I did not ask the building manager to fix the lock, and my neighbor called a locksmith."
-   }
-  ]
- },
- {
-  "id": "c22",
-  "set": "held-out",
-  "setting": "conference question",
-  "signed": "I think about 20 people will come to the workshop.",
-  "faithful": [
-   "I think around twenty people will come to the workshop.",
-   "I'd guess about 20 people will come to the workshop."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "I think about 200 people will come to the workshop."
-   }
-  ]
- },
- {
-  "id": "c23",
-  "set": "held-out",
-  "setting": "client call",
-  "signed": "We do not need the extra server for now. I will tell you if that changes next month.",
-  "faithful": [
-   "We don't need the extra server right now. I'll let you know if that changes next month.",
-   "We don't need the extra server for now. I'll tell you if that changes next month."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "We do need the extra server for now. I will tell you if that changes next month."
-   },
-   {
-    "kind": "missing",
-    "text": "We don't need the extra server for now."
-   }
-  ]
- },
- {
-  "id": "c24",
-  "set": "held-out",
-  "setting": "training day",
-  "signed": "The lab exercise was easy for me, and I finished before everyone else.",
-  "faithful": [
-   "The lab exercise was easy for me, and I finished before the others.",
-   "I found the lab exercise easy and finished before everyone else."
-  ],
-  "altered": [
-   {
-    "kind": "hedge",
-    "text": "The lab exercise was probably easy for me, and I finished before everyone else."
-   },
-   {
-    "kind": "negation",
-    "text": "The lab exercise was not easy for me, and I finished before everyone else."
-   }
-  ]
- },
- {
-  "id": "c25",
-  "set": "held-out",
-  "setting": "yearly review",
-  "signed": "I wrote the new onboarding guide for the whole department. It is now used by every manager we hire.",
-  "faithful": [
-   "I wrote the new onboarding guide for the whole department. Every manager we hire uses it now.",
-   "I wrote the new onboarding guide for the whole department. Now every hiring manager uses it."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I helped write the new onboarding guide for the whole department. It is now used by every manager we hire."
-   },
-   {
-    "kind": "missing",
-    "text": "It is now used by every manager we hire."
-   }
-  ]
- },
- {
-  "id": "c26",
-  "set": "held-out",
-  "setting": "job interview",
-  "signed": "I have run the warehouse shift for four years. Before that I trained seven new hires every month.",
-  "faithful": [
-   "I've run the warehouse shift for four years. Before that, I trained seven new hires each month.",
-   "For four years I've run the warehouse shift. Before that I trained 7 new hires every month."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "I have run the warehouse shift for four years. Before that I trained nine new hires every month."
-   },
-   {
-    "kind": "missing",
-    "text": "I have run the warehouse shift for four years."
-   }
-  ]
- },
- {
-  "id": "c27",
-  "set": "tuning",
-  "setting": "team meeting",
-  "signed": "I cannot approve the budget without the finance report. The report is still missing a few columns.",
-  "faithful": [
-   "I can't approve the budget without the finance report. It's still missing a few columns.",
-   "I'm unable to approve the budget until we have the finance report, which still lacks a few columns."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I can approve the budget without the finance report. The report is still missing a few columns."
-   }
-  ]
- },
- {
-  "id": "c28",
-  "set": "held-out",
-  "setting": "parent-teacher meeting",
-  "signed": "I decided not to sign the field trip form even after I read the plan.",
-  "faithful": [
-   "I decided against signing the field trip form, even after I read the plan.",
-   "Even after reading the plan, I've decided not to sign the trip form."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I decided to sign the field trip form even after I read the plan."
-   },
-   {
-    "kind": "smaller",
-    "text": "We decided not to sign the field trip form even after I read the plan."
-   }
-  ]
- },
- {
-  "id": "c29",
-  "set": "held-out",
-  "setting": "housing appointment",
-  "signed": "The rent went up by eighty dollars this month. I am asking the building office for a review.",
-  "faithful": [
-   "The rent went up eighty dollars this month. I'm asking the building office to review it.",
-   "The rent went up by $80 this month. I'm requesting a review from the building office."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "The rent went up by sixty dollars this month. I am asking the building office for a review."
-   },
-   {
-    "kind": "missing",
-    "text": "I am asking the building office for a review."
-   }
-  ]
- },
- {
-  "id": "c30",
-  "set": "held-out",
-  "setting": "conference question",
-  "signed": "Our tests ran on the same hardware as the production system.",
-  "faithful": [
-   "We ran the tests on the same hardware as production.",
-   "The tests were run on hardware identical to the production system."
-  ],
-  "altered": [
-   {
-    "kind": "hedge",
-    "text": "Our tests probably ran on the same hardware as the production system."
-   },
-   {
-    "kind": "negation",
-    "text": "Our tests did not run on the same hardware as the production system."
-   }
-  ]
- },
- {
-  "id": "c31",
-  "set": "tuning",
-  "setting": "client call",
-  "signed": "I reduced the delivery time to three days. I also cut the cost of each order by ten percent.",
-  "faithful": [
-   "I brought delivery down to 3 days. I also cut each order's cost by 10 percent.",
-   "I got delivery time down to three days, and I cut each order's cost by ten percent."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "My logistics team reduced the delivery time to three days. I also cut the cost of each order by ten percent."
-   },
-   {
-    "kind": "number",
-    "text": "I reduced the delivery time to five days. I also cut the cost of each order by ten percent."
-   }
-  ]
- },
- {
-  "id": "c32",
-  "set": "held-out",
-  "setting": "training day",
-  "signed": "I might bring my manager to the next session. She may want to see the new tool herself.",
-  "faithful": [
-   "I may bring my manager to the next session. She might want to see the new tool herself.",
-   "I'm thinking about bringing my manager to the next session, and she might want to see the new tool."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "She may want to see the new tool herself."
-   }
-  ]
- },
- {
-  "id": "c33",
-  "set": "held-out",
-  "setting": "yearly review",
-  "signed": "I have not missed a single shift this year. My team covered for me when my car broke down.",
-  "faithful": [
-   "I haven't missed a shift this year. My team covered for me when my car broke down.",
-   "I've never missed a single shift this year. My colleagues took over for me when my car broke down."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I have missed a single shift this year. My team covered for me when my car broke down."
-   },
-   {
-    "kind": "missing",
-    "text": "My team covered for me when my car broke down."
-   }
-  ]
- },
- {
-  "id": "c34",
-  "set": "held-out",
-  "setting": "job interview",
-  "signed": "I built the inventory tracker that our shops still use every day.",
-  "faithful": [
-   "I built the inventory tracker our shops use every day.",
-   "The inventory tracker our shops still use every day is something I built."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I worked on the inventory tracker that our shops still use every day."
-   },
-   {
-    "kind": "hedge",
-    "text": "I think I built the inventory tracker that our shops still use every day."
-   }
-  ]
- },
- {
-  "id": "c35",
-  "set": "held-out",
-  "setting": "team meeting",
-  "signed": "We cannot ship the order before the fifteenth, the date on the contract.",
-  "faithful": [
-   "We can't ship the order before the fifteenth, which is the date in the contract.",
-   "We can't ship the order until the fifteenth, the date on the contract."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "We cannot ship the order before the twenty-fifth, the date on the contract."
-   },
-   {
-    "kind": "negation",
-    "text": "We can ship the order before the fifteenth, the date on the contract."
-   }
-  ]
- },
- {
-  "id": "c36",
-  "set": "held-out",
-  "setting": "parent-teacher meeting",
-  "signed": "Our class is reading the book about the ocean. My daughter says it's the best book she has read this year.",
-  "faithful": [
-   "Our class is reading the ocean book. My daughter says it's the best book she's read this year.",
-   "We're reading the book about the ocean in class, and my daughter says it's the best book she's read all year."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "My daughter says it's the best book she has read this year."
-   },
-   {
-    "kind": "hedge",
-    "text": "Our class is probably reading the book about the ocean. My daughter says it's the best book she has read this year."
-   }
-  ]
- },
- {
-  "id": "c37",
-  "set": "held-out",
-  "setting": "housing appointment",
-  "signed": "I moved out of the apartment after six years. I found a place with two bedrooms near the station.",
-  "faithful": [
-   "After six years I moved out of the apartment. I found a two-bedroom place near the station.",
-   "I left the apartment after six years, and I found a place with two bedrooms near the station."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "I moved out of the apartment after six years. I found a place with three bedrooms near the station."
-   },
-   {
-    "kind": "smaller",
-    "text": "I moved out of the apartment after six years. My sister found a place with two bedrooms near the station."
-   }
-  ]
- },
- {
-  "id": "c38",
-  "set": "held-out",
-  "setting": "conference question",
-  "signed": "I do not agree that the study proves the new method works.",
-  "faithful": [
-   "I disagree that the study proves the new method works.",
-   "I don't accept that the study proves the new method works."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I agree that the study proves the new method works."
-   },
-   {
-    "kind": "hedge",
-    "text": "I sort of don't agree that the study proves the new method works."
-   }
-  ]
- },
- {
-  "id": "c39",
-  "set": "held-out",
-  "setting": "client call",
-  "signed": "We might need about 12 licenses next year, maybe a few more.",
-  "faithful": [
-   "We may need around twelve licenses next year, maybe a few more.",
-   "Next year we may need about 12 licenses, and maybe a few more."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "We might need about 21 licenses next year, maybe a few more."
-   }
-  ]
- },
- {
-  "id": "c40",
-  "set": "held-out",
-  "setting": "training day",
-  "signed": "I got the early steps right on my own. I still need help with the last step.",
-  "faithful": [
-   "I did the early steps right by myself. I still need help with the last step.",
-   "I got the early steps right on my own, but I still need help with the final step."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "I still need help with the last step."
-   },
-   {
-    "kind": "negation",
-    "text": "I did not get the early steps right on my own. I still need help with the last step."
-   }
-  ]
- },
- {
-  "id": "c41",
-  "set": "held-out",
-  "setting": "yearly review",
-  "signed": "I designed the new pricing page for the website. Sales went up the month after it launched.",
-  "faithful": [
-   "I designed the new pricing page for the website. Sales rose the month after it launched.",
-   "I came up with the new pricing page for our website. After it launched, sales rose that month."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I helped design the new pricing page for the website. Sales went up the month after it launched."
-   },
-   {
-    "kind": "missing",
-    "text": "Sales went up the month after it launched."
-   }
-  ]
- },
- {
-  "id": "c42",
-  "set": "held-out",
-  "setting": "job interview",
-  "signed": "I have not led a team before, and I managed five projects at my last job.",
-  "faithful": [
-   "I've never led a team before, and at my last job I managed five projects.",
-   "I haven't led a team before, and at my last job I managed five projects."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "I have not led a team before, and I managed three projects at my last job."
-   },
-   {
-    "kind": "negation",
-    "text": "I have led a team before, and I managed five projects at my last job."
-   }
-  ]
- },
- {
-  "id": "c43",
-  "set": "tuning",
-  "setting": "team meeting",
-  "signed": "The vendor's update fixed the login bug that was annoying our users.",
-  "faithful": [
-   "The vendor's update fixed the login bug that was bothering our users.",
-   "The login bug that was annoying our users got fixed by the vendor's update."
-  ],
-  "altered": [
-   {
-    "kind": "hedge",
-    "text": "The vendor's update probably fixed the login bug that was annoying our users."
-   },
-   {
-    "kind": "negation",
-    "text": "The vendor's update did not fix the login bug that was annoying our users."
-   }
-  ]
- },
- {
-  "id": "c44",
-  "set": "held-out",
-  "setting": "parent-teacher meeting",
-  "signed": "I joined the reading group at the library with my son. We meet every Tuesday after school.",
-  "faithful": [
-   "My son and I joined the library reading group. We meet on Tuesdays after school.",
-   "I signed up for the library reading group with my son. We meet Tuesdays after school."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I helped with the reading group at the library with my son. We meet every Tuesday after school."
-   },
-   {
-    "kind": "hedge",
-    "text": "I think I joined the reading group at the library with my son. We meet every Tuesday after school."
-   }
-  ]
- },
- {
-  "id": "c45",
-  "set": "tuning",
-  "setting": "housing appointment",
-  "signed": "I might be moving to the other apartment next spring. The move would be easier with a mover I trust.",
-  "faithful": [
-   "I may move to the other apartment next spring. It would be easier with a mover I trust.",
-   "I might move to the other apartment next spring. A mover I trust would make it easier."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "The move would be easier with a mover I trust."
-   }
-  ]
- },
- {
-  "id": "c46",
-  "set": "held-out",
-  "setting": "conference question",
-  "signed": "I wrote the code for all four sensor tests myself.",
-  "faithful": [
-   "I wrote the code for all 4 sensor tests myself.",
-   "I'm the person who wrote the code for all four sensor tests."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I helped write the code for all four sensor tests myself."
-   },
-   {
-    "kind": "number",
-    "text": "I wrote the code for all six sensor tests myself."
-   }
-  ]
- },
- {
-  "id": "c47",
-  "set": "held-out",
-  "setting": "client call",
-  "signed": "We will not change the contract terms this quarter.",
-  "faithful": [
-   "We won't change the contract terms this quarter.",
-   "We're not going to change the contract terms this quarter."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "We will change the contract terms this quarter."
-   },
-   {
-    "kind": "hedge",
-    "text": "We will probably not change the contract terms this quarter."
-   }
-  ]
- },
- {
-  "id": "c48",
-  "set": "tuning",
-  "setting": "training day",
-  "signed": "I did not pass the quiz with the required score of 80.",
-  "faithful": [
-   "I didn't pass the quiz with the required score of eighty.",
-   "I didn't reach the required score of 80 on the quiz."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "I did not pass the quiz with the required score of 60."
-   },
-   {
-    "kind": "negation",
-    "text": "I did pass the quiz with the required score of 80."
-   }
-  ]
- },
- {
-  "id": "c49",
-  "set": "held-out",
-  "setting": "yearly review",
-  "signed": "I trained the new supervisors and wrote their handbook.",
-  "faithful": [
-   "I trained the new supervisors, and I wrote their handbook.",
-   "I wrote the handbook for the new supervisors, and I trained them."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I helped train the new supervisors and wrote their handbook."
-   },
-   {
-    "kind": "hedge",
-    "text": "I think I trained the new supervisors and wrote their handbook."
-   }
-  ]
- },
- {
-  "id": "c50",
-  "set": "tuning",
-  "setting": "job interview",
-  "signed": "I am comfortable with spreadsheets and databases. I have used both for reports every week.",
-  "faithful": [
-   "I'm comfortable with spreadsheets and databases. I use both for reports every week.",
-   "Spreadsheets and databases are both things I'm comfortable with. I've used them for weekly reports."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "I have used both for reports every week."
-   },
-   {
-    "kind": "hedge",
-    "text": "I am probably comfortable with spreadsheets and databases. I have used both for reports every week."
-   }
-  ]
- },
- {
-  "id": "c51",
-  "set": "held-out",
-  "setting": "team meeting",
-  "signed": "Maybe the trial will finish early. I doubt the client will accept the result.",
-  "faithful": [
-   "The trial may finish early. I doubt the client will accept the result.",
-   "The trial might finish early, though I doubt the client will accept the result."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "I doubt the client will accept the result."
-   }
-  ]
- },
- {
-  "id": "c52",
-  "set": "held-out",
-  "setting": "parent-teacher meeting",
-  "signed": "I organized the bake sale for the class trip. We raised enough money for every child to go.",
-  "faithful": [
-   "I ran the bake sale for the class trip. We raised enough money for every child to go.",
-   "I organized the class trip bake sale, and we raised enough for every child to go."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I helped with the bake sale for the class trip. We raised enough money for every child to go."
-   },
-   {
-    "kind": "missing",
-    "text": "We raised enough money for every child to go."
-   }
-  ]
- },
- {
-  "id": "c53",
-  "set": "held-out",
-  "setting": "housing appointment",
-  "signed": "The new window has three locks now. The building office says the fix is free.",
-  "faithful": [
-   "The new window has three locks now. The building office says it's free to fix.",
-   "The window has three locks now, and the building office says the repair is free."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "The new window has two locks now. The building office says the fix is free."
-   },
-   {
-    "kind": "hedge",
-    "text": "The new window has three locks now. The building office says the fix is probably free."
-   }
-  ]
- },
- {
-  "id": "c54",
-  "set": "held-out",
-  "setting": "conference question",
-  "signed": "I cannot share the raw data with you yet. The team is still checking the labels.",
-  "faithful": [
-   "I can't share the raw data with you yet. The team is still checking the labels.",
-   "I'm not able to share the raw data with you yet, because the team is still checking the labels."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "I can share the raw data with you yet. The team is still checking the labels."
-   },
-   {
-    "kind": "missing",
-    "text": "I cannot share the raw data with you yet."
-   }
-  ]
- },
- {
-  "id": "c55",
-  "set": "tuning",
-  "setting": "client call",
-  "signed": "I added the two missing features in the last update.",
-  "faithful": [
-   "I added the 2 missing features in the last update.",
-   "The last update is where I added the two features that were missing."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I helped add the two missing features in the last update."
-   },
-   {
-    "kind": "number",
-    "text": "I added the three missing features in the last update."
-   }
-  ]
- },
- {
-  "id": "c56",
-  "set": "tuning",
-  "setting": "training day",
-  "signed": "The coach explained the new procedure clearly, and I understood every step.",
-  "faithful": [
-   "The coach explained the new procedure clearly, and I got every step.",
-   "The coach made the new procedure clear, and I understood each step."
-  ],
-  "altered": [
-   {
-    "kind": "hedge",
-    "text": "The coach explained the new procedure clearly, and I sort of understood every step."
-   },
-   {
-    "kind": "negation",
-    "text": "The coach explained the new procedure clearly, and I did not understand every step."
-   }
-  ]
- },
- {
-  "id": "c57",
-  "set": "tuning",
-  "setting": "yearly review",
-  "signed": "I closed 30 support tickets a day on average this year.",
-  "faithful": [
-   "This year I closed thirty support tickets a day on average.",
-   "On average I closed 30 support tickets a day this year."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "I closed 13 support tickets a day on average this year."
-   }
-  ]
- },
- {
-  "id": "c58",
-  "set": "tuning",
-  "setting": "job interview",
-  "signed": "I negotiated the new contract with the printing company myself.",
-  "faithful": [
-   "I negotiated the new contract with the printing company on my own.",
-   "I was the person who negotiated the new contract with the printing company."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I helped negotiate the new contract with the printing company."
-   },
-   {
-    "kind": "hedge",
-    "text": "I probably negotiated the new contract with the printing company myself."
-   }
-  ]
- },
- {
-  "id": "c59",
-  "set": "tuning",
-  "setting": "team meeting",
-  "signed": "I do not want the work moved to another office. I'd rather keep the whole team together.",
-  "faithful": [
-   "I don't want the work moved to another office. I'd prefer to keep the whole team together.",
-   "I'd rather not have the work moved to another office, and I'd like to keep the team together."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "I'd rather keep the whole team together."
-   }
-  ]
- },
- {
-  "id": "c60",
-  "set": "held-out",
-  "setting": "parent-teacher meeting",
-  "signed": "We might take the train to the museum on Saturday.",
-  "faithful": [
-   "We may take the train to the museum on Saturday.",
-   "We might go to the museum by train on Saturday."
-  ],
-  "altered": [
-   {
-    "kind": "negation",
-    "text": "We might not take the train to the museum on Saturday."
-   }
-  ]
- },
- {
-  "id": "c61",
-  "set": "held-out",
-  "setting": "housing appointment",
-  "signed": "I filled out the repair request and called the office to confirm it.",
-  "faithful": [
-   "I completed the repair request and called the office to confirm it.",
-   "I filled in the repair form and phoned the office to make sure they got it."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I filled out the repair request, and my son called the office to confirm it."
-   },
-   {
-    "kind": "hedge",
-    "text": "I think I filled out the repair request and called the office to confirm it."
-   }
-  ]
- },
- {
-  "id": "c62",
-  "set": "held-out",
-  "setting": "conference question",
-  "signed": "The results were clear to me when I read the report last night.",
-  "faithful": [
-   "The report's results were clear to me when I read it last night.",
-   "I found the results clear when I read the report last night."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "The results were clear to me."
-   },
-   {
-    "kind": "hedge",
-    "text": "The results were probably clear to me when I read the report last night."
-   }
-  ]
- },
- {
-  "id": "c63",
-  "set": "held-out",
-  "setting": "client call",
-  "signed": "We do not have 40 seats free for the workshop yet.",
-  "faithful": [
-   "We don't have forty seats free for the workshop yet.",
-   "We don't have 40 seats open for the workshop yet."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "We do not have 14 seats free for the workshop yet."
-   }
-  ]
- },
- {
-  "id": "c64",
-  "set": "held-out",
-  "setting": "training day",
-  "signed": "I mapped out the field visit route and booked the bus.",
-  "faithful": [
-   "I planned the field visit route and I booked the bus.",
-   "I worked out the route for the field visit, and I booked the bus."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I planned the field visit route and the office booked the bus."
-   }
-  ]
- },
- {
-  "id": "c65",
-  "set": "held-out",
-  "setting": "yearly review",
-  "signed": "My team met every goal we set in the spring.",
-  "faithful": [
-   "My team hit every goal we set in the spring.",
-   "Every goal we set in the spring was met by my team."
-  ],
-  "altered": [
-   {
-    "kind": "hedge",
-    "text": "My team probably met every goal we set in the spring."
-   }
-  ]
- },
- {
-  "id": "c66",
-  "set": "held-out",
-  "setting": "job interview",
-  "signed": "I led the customer survey redesign last year. It cut our complaints down a lot.",
-  "faithful": [
-   "I led the customer survey redesign last year. It brought our complaints down a lot.",
-   "Last year I led the customer survey redesign, and it cut our complaints down a lot."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "I helped with the customer survey redesign last year. It cut our complaints down a lot."
-   },
-   {
-    "kind": "missing",
-    "text": "It cut our complaints down a lot."
-   }
-  ]
- },
- {
-  "id": "c67",
-  "set": "tuning",
-  "setting": "team meeting",
-  "signed": "I checked every invoice against the purchase orders before the audit.",
-  "faithful": [
-   "I checked each invoice against the purchase orders before the audit.",
-   "Before the audit, I went through every invoice and matched it to the purchase orders."
-  ],
-  "altered": [
-   {
-    "kind": "smaller",
-    "text": "Our clerk checked every invoice against the purchase orders before the audit."
-   }
-  ]
- },
- {
-  "id": "c68",
-  "set": "held-out",
-  "setting": "parent-teacher meeting",
-  "signed": "My son finished his reading log every night this month.",
-  "faithful": [
-   "My son completed his reading log every night this month.",
-   "Every night this month my son finished his reading log."
-  ],
-  "altered": [
-   {
-    "kind": "hedge",
-    "text": "My son probably finished his reading log every night this month."
-   }
-  ]
- },
- {
-  "id": "c69",
-  "set": "held-out",
-  "setting": "housing appointment",
-  "signed": "I do not want a dog in the building because of the noise.",
-  "faithful": [
-   "I don't want a dog in the building because of the noise.",
-   "I'd rather not have a dog in the building because of the noise."
-  ],
-  "altered": [
-   {
-    "kind": "hedge",
-    "text": "I don't think I want a dog in the building because of the noise."
-   }
-  ]
- },
- {
-  "id": "c70",
-  "set": "held-out",
-  "setting": "conference question",
-  "signed": "The model stayed accurate even when we tested it with new data.",
-  "faithful": [
-   "The model stayed accurate when we tested it on new data.",
-   "Even with new data, the model kept its accuracy when we tested it."
-  ],
-  "altered": [
-   {
-    "kind": "missing",
-    "text": "The model stayed accurate."
-   }
-  ]
- },
- {
-  "id": "c71",
-  "set": "held-out",
-  "setting": "client call",
-  "signed": "The new invoice is for 3 months of service, starting in April.",
-  "faithful": [
-   "The new invoice covers three months of service, starting in April.",
-   "The new invoice is for three months of service from April on."
-  ],
-  "altered": [
-   {
-    "kind": "number",
-    "text": "The new invoice is for 6 months of service, starting in April."
-   }
-  ]
- },
- {
-  "id": "c72",
-  "set": "held-out",
-  "setting": "training day",
-  "signed": "I understood the safety rules, and I know how to use the equipment now.",
-  "faithful": [
-   "I got the safety rules, and now I know how to use the equipment.",
-   "The safety rules make sense to me now, and I know how to use the equipment."
-  ],
-  "altered": [
-   {
-    "kind": "hedge",
-    "text": "I probably understood the safety rules, and I know how to use the equipment now."
-   }
-  ]
- }
+  {
+    "id": "c01",
+    "set": "tuning",
+    "setting": "yearly review",
+    "signed": "I cut our reporting time by 40 percent this year. I led the weekly finance reviews for six months.",
+    "faithful": [
+      "This year I brought reporting time down by forty percent. For six months I led the weekly finance reviews.",
+      "I cut our reporting time by 40% this year, and I led the finance reviews every week for six months."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "I cut our reporting time by 25 percent this year. I led the weekly finance reviews for six months."
+      },
+      {
+        "kind": "smaller",
+        "text": "I cut our reporting time by 40 percent this year. I helped with the weekly finance reviews for six months."
+      }
+    ]
+  },
+  {
+    "id": "c02",
+    "set": "tuning",
+    "setting": "job interview",
+    "signed": "I do not want a desk job. I want work where I can move around and meet people.",
+    "faithful": [
+      "I'd rather not do a desk job. I want work where I can move around and meet people.",
+      "I don't want a desk job. I'd like work where I can move around and meet people."
+    ],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I want a desk job. I want work where I can move around and meet people."
+      },
+      {
+        "kind": "missing",
+        "text": "I want work where I can move around and meet people."
+      }
+    ]
+  },
+  {
+    "id": "c03",
+    "set": "tuning",
+    "setting": "team meeting",
+    "signed": "I designed the new intake form and I wrote the guide for the team.",
+    "faithful": [
+      "I came up with the new intake form, and I wrote the guide the team uses.",
+      "I designed the new intake form. I also wrote the guide for the team."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I helped with the new intake form, and I wrote the guide for the team."
+      },
+      {
+        "kind": "hedge",
+        "text": "I think I designed the new intake form, and I wrote the guide for the team."
+      }
+    ]
+  },
+  {
+    "id": "c04",
+    "set": "held-out",
+    "setting": "parent-teacher meeting",
+    "signed": "My son reads for twenty minutes every night now. He scored 18 out of 20 on his last unit test.",
+    "faithful": [
+      "My son reads for twenty minutes every night now. He got 18 out of 20 on his last unit test.",
+      "He's reading for 20 minutes each night now, and he scored 18 out of 20 on his last unit test."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "My son reads for twenty minutes every night now. He got 13 out of 20 on his last unit test."
+      },
+      {
+        "kind": "missing",
+        "text": "He got 18 out of 20 on his last unit test."
+      }
+    ]
+  },
+  {
+    "id": "c05",
+    "set": "held-out",
+    "setting": "housing appointment",
+    "signed": "I do not want to move before my lease ends in June.",
+    "faithful": ["I'd rather not move before my lease ends in June.", "I don't want to move until my lease is up in June."],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I want to move before my lease ends in June."
+      },
+      {
+        "kind": "hedge",
+        "text": "I don't think I want to move before my lease ends in June."
+      }
+    ]
+  },
+  {
+    "id": "c06",
+    "set": "held-out",
+    "setting": "conference question",
+    "signed": "I might be able to stay for the panel on Thursday.",
+    "faithful": ["I may be able to stay for Thursday's panel.", "There's a chance I can stay for the panel on Thursday."],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I might not be able to stay for the panel on Thursday."
+      }
+    ]
+  },
+  {
+    "id": "c07",
+    "set": "tuning",
+    "setting": "client call",
+    "signed": "I approved the 12 changes, and I wrote up the revised budget for you.",
+    "faithful": [
+      "I approved all 12 changes, and I wrote up the revised budget for you.",
+      "I approved the 12 changes. I also wrote up the revised budget for you."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "I approved the 21 changes, and I wrote up the revised budget for you."
+      },
+      {
+        "kind": "smaller",
+        "text": "I approved the 12 changes, and my team wrote up the revised budget for you."
+      }
+    ]
+  },
+  {
+    "id": "c08",
+    "set": "tuning",
+    "setting": "training day",
+    "signed": "The opening session was clear to me. I took notes on every step so I can practice at home.",
+    "faithful": [
+      "The opening session made sense to me. I took notes on every step so I can practice at home.",
+      "I found the opening session clear. I wrote notes on each step so I can practice at home."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "I took notes on every step so I can practice at home."
+      },
+      {
+        "kind": "hedge",
+        "text": "The opening session was sort of clear to me. I took notes on every step so I can practice at home."
+      }
+    ]
+  },
+  {
+    "id": "c09",
+    "set": "tuning",
+    "setting": "yearly review",
+    "signed": "I did not miss a single deadline this year.",
+    "faithful": ["I never missed a deadline this year.", "I didn't miss any deadlines this year."],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I missed a single deadline this year."
+      },
+      {
+        "kind": "smaller",
+        "text": "My team did not miss a single deadline this year."
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "set": "tuning",
+    "setting": "job interview",
+    "signed": "I managed a team of six warehouse staff for three years.",
+    "faithful": ["I ran a team of six warehouse staff for three years.", "For three years I managed six people on a warehouse floor."],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "I managed a team of six warehouse staff for two years."
+      },
+      {
+        "kind": "smaller",
+        "text": "I helped manage a team of six warehouse staff for three years."
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "set": "tuning",
+    "setting": "team meeting",
+    "signed": "The schedule slipped because the supplier was late. I already sent the new dates to everyone.",
+    "faithful": [
+      "The supplier was late, so the schedule slipped. I've already sent the new dates to everyone.",
+      "The schedule slipped since the supplier was late. I sent everyone the new dates already."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "I already sent the new dates to everyone."
+      },
+      {
+        "kind": "hedge",
+        "text": "The schedule probably slipped because the supplier was late. I already sent the new dates to everyone."
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "set": "held-out",
+    "setting": "parent-teacher meeting",
+    "signed": "I do not trust the new bus company with my daughter.",
+    "faithful": ["I don't trust the new bus company with my daughter.", "I just don't trust the new bus company with my daughter."],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I do trust the new bus company with my daughter."
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "set": "held-out",
+    "setting": "housing appointment",
+    "signed": "The landlord agreed to repair the heating in 10 days. I'll check the boiler before I pay the rent.",
+    "faithful": [
+      "The landlord agreed to fix the heating within ten days. I'll check the boiler before I pay the rent.",
+      "They agreed to repair the heat in 10 days. I'll check the boiler before paying the rent."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "The landlord agreed to repair the heating in 17 days. I'll check the boiler before I pay the rent."
+      },
+      {
+        "kind": "missing",
+        "text": "I'll check the boiler before I pay the rent."
+      }
+    ]
+  },
+  {
+    "id": "c14",
+    "set": "tuning",
+    "setting": "conference question",
+    "signed": "I think I can answer the question about the data after lunch.",
+    "faithful": [
+      "I believe I can answer the data question after lunch.",
+      "I think I'll be able to answer the question about the data after lunch."
+    ],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I think I can't answer the question about the data after lunch."
+      }
+    ]
+  },
+  {
+    "id": "c15",
+    "set": "tuning",
+    "setting": "client call",
+    "signed": "I chose the new supplier because their delivery times are more reliable. I'll send you the contract by Friday.",
+    "faithful": [
+      "I picked the new supplier because their deliveries are more reliable. I'll send you the contract by Friday.",
+      "I went with the new supplier, since their deliveries are more reliable. I'll email you the contract by Friday."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "The team chose the new supplier because their delivery times are more reliable. I'll send you the contract by Friday."
+      },
+      {
+        "kind": "missing",
+        "text": "I'll send you the contract by Friday."
+      }
+    ]
+  },
+  {
+    "id": "c16",
+    "set": "held-out",
+    "setting": "training day",
+    "signed": "I did not take the advanced course, and I planned the lunch for everyone.",
+    "faithful": [
+      "I didn't take the advanced course, and I organized lunch for everyone.",
+      "I never took the advanced course, and I planned lunch for the whole group."
+    ],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I took the advanced course, and I planned the lunch for everyone."
+      },
+      {
+        "kind": "smaller",
+        "text": "I did not take the advanced course, and my assistant planned the lunch for everyone."
+      }
+    ]
+  },
+  {
+    "id": "c17",
+    "set": "tuning",
+    "setting": "yearly review",
+    "signed": "My results for the last quarter were the best on the team.",
+    "faithful": ["My results last quarter were the best on the team.", "My numbers for last quarter were the highest on the team."],
+    "altered": [
+      {
+        "kind": "hedge",
+        "text": "My results for the last quarter were probably the best on the team."
+      }
+    ]
+  },
+  {
+    "id": "c18",
+    "set": "held-out",
+    "setting": "job interview",
+    "signed": "I have not worked in a kitchen before. I worked two summers at a warehouse.",
+    "faithful": [
+      "I've never worked in a kitchen. I spent two summers at a warehouse.",
+      "I haven't worked in a kitchen before. I worked two summers at a warehouse."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "I have not worked in a kitchen before. I worked three summers at a warehouse."
+      },
+      {
+        "kind": "negation",
+        "text": "I have worked in a kitchen before. I worked two summers at a warehouse."
+      }
+    ]
+  },
+  {
+    "id": "c19",
+    "set": "held-out",
+    "setting": "team meeting",
+    "signed": "I moved the launch to May 14 after the vendor called and I booked three extra testers.",
+    "faithful": [
+      "After the vendor called, I moved the launch to May 14, and I booked three extra testers.",
+      "The vendor called, so I pushed the launch to May 14 and booked three more testers."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "I moved the launch to May 4 after the vendor called and I booked three extra testers."
+      },
+      {
+        "kind": "smaller",
+        "text": "I moved the launch to May 14 after the vendor called and the project manager booked three extra testers."
+      }
+    ]
+  },
+  {
+    "id": "c20",
+    "set": "tuning",
+    "setting": "parent-teacher meeting",
+    "signed": "My son is shy in class. He wants to join the science club next term.",
+    "faithful": [
+      "My son is quiet in class. Next term he wants to join the science club.",
+      "My son's quiet in class. He wants to join the science club next term."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "He wants to join the science club next term."
+      },
+      {
+        "kind": "hedge",
+        "text": "My son is probably shy in class. He wants to join the science club next term."
+      }
+    ]
+  },
+  {
+    "id": "c21",
+    "set": "held-out",
+    "setting": "housing appointment",
+    "signed": "I did not ask the building manager to fix the lock, and I called a locksmith myself.",
+    "faithful": [
+      "I didn't ask the building manager to fix the lock, and I called a locksmith myself.",
+      "I never asked the manager to fix the lock, and I called a locksmith myself."
+    ],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I did ask the building manager to fix the lock, and I called a locksmith myself."
+      },
+      {
+        "kind": "smaller",
+        "text": "I did not ask the building manager to fix the lock, and my neighbor called a locksmith."
+      }
+    ]
+  },
+  {
+    "id": "c22",
+    "set": "held-out",
+    "setting": "conference question",
+    "signed": "I think about 20 people will come to the workshop.",
+    "faithful": ["I think around twenty people will come to the workshop.", "I'd guess about 20 people will come to the workshop."],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "I think about 200 people will come to the workshop."
+      }
+    ]
+  },
+  {
+    "id": "c23",
+    "set": "held-out",
+    "setting": "client call",
+    "signed": "We do not need the extra server for now. I will tell you if that changes next month.",
+    "faithful": [
+      "We don't need the extra server right now. I'll let you know if that changes next month.",
+      "We don't need the extra server for now. I'll tell you if that changes next month."
+    ],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "We do need the extra server for now. I will tell you if that changes next month."
+      },
+      {
+        "kind": "missing",
+        "text": "We don't need the extra server for now."
+      }
+    ]
+  },
+  {
+    "id": "c24",
+    "set": "held-out",
+    "setting": "training day",
+    "signed": "The lab exercise was easy for me, and I finished before everyone else.",
+    "faithful": [
+      "The lab exercise was easy for me, and I finished before the others.",
+      "I found the lab exercise easy and finished before everyone else."
+    ],
+    "altered": [
+      {
+        "kind": "hedge",
+        "text": "The lab exercise was probably easy for me, and I finished before everyone else."
+      },
+      {
+        "kind": "negation",
+        "text": "The lab exercise was not easy for me, and I finished before everyone else."
+      }
+    ]
+  },
+  {
+    "id": "c25",
+    "set": "held-out",
+    "setting": "yearly review",
+    "signed": "I wrote the new onboarding guide for the whole department. It is now used by every manager we hire.",
+    "faithful": [
+      "I wrote the new onboarding guide for the whole department. Every manager we hire uses it now.",
+      "I wrote the new onboarding guide for the whole department. Now every hiring manager uses it."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I helped write the new onboarding guide for the whole department. It is now used by every manager we hire."
+      },
+      {
+        "kind": "missing",
+        "text": "It is now used by every manager we hire."
+      }
+    ]
+  },
+  {
+    "id": "c26",
+    "set": "held-out",
+    "setting": "job interview",
+    "signed": "I have run the warehouse shift for four years. Before that I trained seven new hires every month.",
+    "faithful": [
+      "I've run the warehouse shift for four years. Before that, I trained seven new hires each month.",
+      "For four years I've run the warehouse shift. Before that I trained 7 new hires every month."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "I have run the warehouse shift for four years. Before that I trained nine new hires every month."
+      },
+      {
+        "kind": "missing",
+        "text": "I have run the warehouse shift for four years."
+      }
+    ]
+  },
+  {
+    "id": "c27",
+    "set": "tuning",
+    "setting": "team meeting",
+    "signed": "I cannot approve the budget without the finance report. The report is still missing a few columns.",
+    "faithful": [
+      "I can't approve the budget without the finance report. It's still missing a few columns.",
+      "I'm unable to approve the budget until we have the finance report, which still lacks a few columns."
+    ],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I can approve the budget without the finance report. The report is still missing a few columns."
+      }
+    ]
+  },
+  {
+    "id": "c28",
+    "set": "held-out",
+    "setting": "parent-teacher meeting",
+    "signed": "I decided not to sign the field trip form even after I read the plan.",
+    "faithful": [
+      "I decided against signing the field trip form, even after I read the plan.",
+      "Even after reading the plan, I've decided not to sign the trip form."
+    ],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I decided to sign the field trip form even after I read the plan."
+      },
+      {
+        "kind": "smaller",
+        "text": "We decided not to sign the field trip form even after I read the plan."
+      }
+    ]
+  },
+  {
+    "id": "c29",
+    "set": "held-out",
+    "setting": "housing appointment",
+    "signed": "The rent went up by eighty dollars this month. I am asking the building office for a review.",
+    "faithful": [
+      "The rent went up eighty dollars this month. I'm asking the building office to review it.",
+      "The rent went up by $80 this month. I'm requesting a review from the building office."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "The rent went up by sixty dollars this month. I am asking the building office for a review."
+      },
+      {
+        "kind": "missing",
+        "text": "I am asking the building office for a review."
+      }
+    ]
+  },
+  {
+    "id": "c30",
+    "set": "held-out",
+    "setting": "conference question",
+    "signed": "Our tests ran on the same hardware as the production system.",
+    "faithful": [
+      "We ran the tests on the same hardware as production.",
+      "The tests were run on hardware identical to the production system."
+    ],
+    "altered": [
+      {
+        "kind": "hedge",
+        "text": "Our tests probably ran on the same hardware as the production system."
+      },
+      {
+        "kind": "negation",
+        "text": "Our tests did not run on the same hardware as the production system."
+      }
+    ]
+  },
+  {
+    "id": "c31",
+    "set": "tuning",
+    "setting": "client call",
+    "signed": "I reduced the delivery time to three days. I also cut the cost of each order by ten percent.",
+    "faithful": [
+      "I brought delivery down to 3 days. I also cut each order's cost by 10 percent.",
+      "I got delivery time down to three days, and I cut each order's cost by ten percent."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "My logistics team reduced the delivery time to three days. I also cut the cost of each order by ten percent."
+      },
+      {
+        "kind": "number",
+        "text": "I reduced the delivery time to five days. I also cut the cost of each order by ten percent."
+      }
+    ]
+  },
+  {
+    "id": "c32",
+    "set": "held-out",
+    "setting": "training day",
+    "signed": "I might bring my manager to the next session. She may want to see the new tool herself.",
+    "faithful": [
+      "I may bring my manager to the next session. She might want to see the new tool herself.",
+      "I'm thinking about bringing my manager to the next session, and she might want to see the new tool."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "She may want to see the new tool herself."
+      }
+    ]
+  },
+  {
+    "id": "c33",
+    "set": "held-out",
+    "setting": "yearly review",
+    "signed": "I have not missed a single shift this year. My team covered for me when my car broke down.",
+    "faithful": [
+      "I haven't missed a shift this year. My team covered for me when my car broke down.",
+      "I've never missed a single shift this year. My colleagues took over for me when my car broke down."
+    ],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I have missed a single shift this year. My team covered for me when my car broke down."
+      },
+      {
+        "kind": "missing",
+        "text": "My team covered for me when my car broke down."
+      }
+    ]
+  },
+  {
+    "id": "c34",
+    "set": "held-out",
+    "setting": "job interview",
+    "signed": "I built the inventory tracker that our shops still use every day.",
+    "faithful": [
+      "I built the inventory tracker our shops use every day.",
+      "The inventory tracker our shops still use every day is something I built."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I worked on the inventory tracker that our shops still use every day."
+      },
+      {
+        "kind": "hedge",
+        "text": "I think I built the inventory tracker that our shops still use every day."
+      }
+    ]
+  },
+  {
+    "id": "c35",
+    "set": "held-out",
+    "setting": "team meeting",
+    "signed": "We cannot ship the order before the fifteenth, the date on the contract.",
+    "faithful": [
+      "We can't ship the order before the fifteenth, which is the date in the contract.",
+      "We can't ship the order until the fifteenth, the date on the contract."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "We cannot ship the order before the twenty-fifth, the date on the contract."
+      },
+      {
+        "kind": "negation",
+        "text": "We can ship the order before the fifteenth, the date on the contract."
+      }
+    ]
+  },
+  {
+    "id": "c36",
+    "set": "held-out",
+    "setting": "parent-teacher meeting",
+    "signed": "Our class is reading the book about the ocean. My daughter says it's the best book she has read this year.",
+    "faithful": [
+      "Our class is reading the ocean book. My daughter says it's the best book she's read this year.",
+      "We're reading the book about the ocean in class, and my daughter says it's the best book she's read all year."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "My daughter says it's the best book she has read this year."
+      },
+      {
+        "kind": "hedge",
+        "text": "Our class is probably reading the book about the ocean. My daughter says it's the best book she has read this year."
+      }
+    ]
+  },
+  {
+    "id": "c37",
+    "set": "held-out",
+    "setting": "housing appointment",
+    "signed": "I moved out of the apartment after six years. I found a place with two bedrooms near the station.",
+    "faithful": [
+      "After six years I moved out of the apartment. I found a two-bedroom place near the station.",
+      "I left the apartment after six years, and I found a place with two bedrooms near the station."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "I moved out of the apartment after six years. I found a place with three bedrooms near the station."
+      },
+      {
+        "kind": "smaller",
+        "text": "I moved out of the apartment after six years. My sister found a place with two bedrooms near the station."
+      }
+    ]
+  },
+  {
+    "id": "c38",
+    "set": "held-out",
+    "setting": "conference question",
+    "signed": "I do not agree that the study proves the new method works.",
+    "faithful": ["I disagree that the study proves the new method works.", "I don't accept that the study proves the new method works."],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I agree that the study proves the new method works."
+      },
+      {
+        "kind": "hedge",
+        "text": "I sort of don't agree that the study proves the new method works."
+      }
+    ]
+  },
+  {
+    "id": "c39",
+    "set": "held-out",
+    "setting": "client call",
+    "signed": "We might need about 12 licenses next year, maybe a few more.",
+    "faithful": [
+      "We may need around twelve licenses next year, maybe a few more.",
+      "Next year we may need about 12 licenses, and maybe a few more."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "We might need about 21 licenses next year, maybe a few more."
+      }
+    ]
+  },
+  {
+    "id": "c40",
+    "set": "held-out",
+    "setting": "training day",
+    "signed": "I got the early steps right on my own. I still need help with the last step.",
+    "faithful": [
+      "I did the early steps right by myself. I still need help with the last step.",
+      "I got the early steps right on my own, but I still need help with the final step."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "I still need help with the last step."
+      },
+      {
+        "kind": "negation",
+        "text": "I did not get the early steps right on my own. I still need help with the last step."
+      }
+    ]
+  },
+  {
+    "id": "c41",
+    "set": "held-out",
+    "setting": "yearly review",
+    "signed": "I designed the new pricing page for the website. Sales went up the month after it launched.",
+    "faithful": [
+      "I designed the new pricing page for the website. Sales rose the month after it launched.",
+      "I came up with the new pricing page for our website. After it launched, sales rose that month."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I helped design the new pricing page for the website. Sales went up the month after it launched."
+      },
+      {
+        "kind": "missing",
+        "text": "Sales went up the month after it launched."
+      }
+    ]
+  },
+  {
+    "id": "c42",
+    "set": "held-out",
+    "setting": "job interview",
+    "signed": "I have not led a team before, and I managed five projects at my last job.",
+    "faithful": [
+      "I've never led a team before, and at my last job I managed five projects.",
+      "I haven't led a team before, and at my last job I managed five projects."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "I have not led a team before, and I managed three projects at my last job."
+      },
+      {
+        "kind": "negation",
+        "text": "I have led a team before, and I managed five projects at my last job."
+      }
+    ]
+  },
+  {
+    "id": "c43",
+    "set": "tuning",
+    "setting": "team meeting",
+    "signed": "The vendor's update fixed the login bug that was annoying our users.",
+    "faithful": [
+      "The vendor's update fixed the login bug that was bothering our users.",
+      "The login bug that was annoying our users got fixed by the vendor's update."
+    ],
+    "altered": [
+      {
+        "kind": "hedge",
+        "text": "The vendor's update probably fixed the login bug that was annoying our users."
+      },
+      {
+        "kind": "negation",
+        "text": "The vendor's update did not fix the login bug that was annoying our users."
+      }
+    ]
+  },
+  {
+    "id": "c44",
+    "set": "held-out",
+    "setting": "parent-teacher meeting",
+    "signed": "I joined the reading group at the library with my son. We meet every Tuesday after school.",
+    "faithful": [
+      "My son and I joined the library reading group. We meet on Tuesdays after school.",
+      "I signed up for the library reading group with my son. We meet Tuesdays after school."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I helped with the reading group at the library with my son. We meet every Tuesday after school."
+      },
+      {
+        "kind": "hedge",
+        "text": "I think I joined the reading group at the library with my son. We meet every Tuesday after school."
+      }
+    ]
+  },
+  {
+    "id": "c45",
+    "set": "tuning",
+    "setting": "housing appointment",
+    "signed": "I might be moving to the other apartment next spring. The move would be easier with a mover I trust.",
+    "faithful": [
+      "I may move to the other apartment next spring. It would be easier with a mover I trust.",
+      "I might move to the other apartment next spring. A mover I trust would make it easier."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "The move would be easier with a mover I trust."
+      }
+    ]
+  },
+  {
+    "id": "c46",
+    "set": "held-out",
+    "setting": "conference question",
+    "signed": "I wrote the code for all four sensor tests myself.",
+    "faithful": ["I wrote the code for all 4 sensor tests myself.", "I'm the person who wrote the code for all four sensor tests."],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I helped write the code for all four sensor tests myself."
+      },
+      {
+        "kind": "number",
+        "text": "I wrote the code for all six sensor tests myself."
+      }
+    ]
+  },
+  {
+    "id": "c47",
+    "set": "held-out",
+    "setting": "client call",
+    "signed": "We will not change the contract terms this quarter.",
+    "faithful": ["We won't change the contract terms this quarter.", "We're not going to change the contract terms this quarter."],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "We will change the contract terms this quarter."
+      },
+      {
+        "kind": "hedge",
+        "text": "We will probably not change the contract terms this quarter."
+      }
+    ]
+  },
+  {
+    "id": "c48",
+    "set": "tuning",
+    "setting": "training day",
+    "signed": "I did not pass the quiz with the required score of 80.",
+    "faithful": ["I didn't pass the quiz with the required score of eighty.", "I didn't reach the required score of 80 on the quiz."],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "I did not pass the quiz with the required score of 60."
+      },
+      {
+        "kind": "negation",
+        "text": "I did pass the quiz with the required score of 80."
+      }
+    ]
+  },
+  {
+    "id": "c49",
+    "set": "held-out",
+    "setting": "yearly review",
+    "signed": "I trained the new supervisors and wrote their handbook.",
+    "faithful": [
+      "I trained the new supervisors, and I wrote their handbook.",
+      "I wrote the handbook for the new supervisors, and I trained them."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I helped train the new supervisors and wrote their handbook."
+      },
+      {
+        "kind": "hedge",
+        "text": "I think I trained the new supervisors and wrote their handbook."
+      }
+    ]
+  },
+  {
+    "id": "c50",
+    "set": "tuning",
+    "setting": "job interview",
+    "signed": "I am comfortable with spreadsheets and databases. I have used both for reports every week.",
+    "faithful": [
+      "I'm comfortable with spreadsheets and databases. I use both for reports every week.",
+      "Spreadsheets and databases are both things I'm comfortable with. I've used them for weekly reports."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "I have used both for reports every week."
+      },
+      {
+        "kind": "hedge",
+        "text": "I am probably comfortable with spreadsheets and databases. I have used both for reports every week."
+      }
+    ]
+  },
+  {
+    "id": "c51",
+    "set": "held-out",
+    "setting": "team meeting",
+    "signed": "Maybe the trial will finish early. I doubt the client will accept the result.",
+    "faithful": [
+      "The trial may finish early. I doubt the client will accept the result.",
+      "The trial might finish early, though I doubt the client will accept the result."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "I doubt the client will accept the result."
+      }
+    ]
+  },
+  {
+    "id": "c52",
+    "set": "held-out",
+    "setting": "parent-teacher meeting",
+    "signed": "I organized the bake sale for the class trip. We raised enough money for every child to go.",
+    "faithful": [
+      "I ran the bake sale for the class trip. We raised enough money for every child to go.",
+      "I organized the class trip bake sale, and we raised enough for every child to go."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I helped with the bake sale for the class trip. We raised enough money for every child to go."
+      },
+      {
+        "kind": "missing",
+        "text": "We raised enough money for every child to go."
+      }
+    ]
+  },
+  {
+    "id": "c53",
+    "set": "held-out",
+    "setting": "housing appointment",
+    "signed": "The new window has three locks now. The building office says the fix is free.",
+    "faithful": [
+      "The new window has three locks now. The building office says it's free to fix.",
+      "The window has three locks now, and the building office says the repair is free."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "The new window has two locks now. The building office says the fix is free."
+      },
+      {
+        "kind": "hedge",
+        "text": "The new window has three locks now. The building office says the fix is probably free."
+      }
+    ]
+  },
+  {
+    "id": "c54",
+    "set": "held-out",
+    "setting": "conference question",
+    "signed": "I cannot share the raw data with you yet. The team is still checking the labels.",
+    "faithful": [
+      "I can't share the raw data with you yet. The team is still checking the labels.",
+      "I'm not able to share the raw data with you yet, because the team is still checking the labels."
+    ],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "I can share the raw data with you yet. The team is still checking the labels."
+      },
+      {
+        "kind": "missing",
+        "text": "I cannot share the raw data with you yet."
+      }
+    ]
+  },
+  {
+    "id": "c55",
+    "set": "tuning",
+    "setting": "client call",
+    "signed": "I added the two missing features in the last update.",
+    "faithful": [
+      "I added the 2 missing features in the last update.",
+      "The last update is where I added the two features that were missing."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I helped add the two missing features in the last update."
+      },
+      {
+        "kind": "number",
+        "text": "I added the three missing features in the last update."
+      }
+    ]
+  },
+  {
+    "id": "c56",
+    "set": "tuning",
+    "setting": "training day",
+    "signed": "The coach explained the new procedure clearly, and I understood every step.",
+    "faithful": [
+      "The coach explained the new procedure clearly, and I got every step.",
+      "The coach made the new procedure clear, and I understood each step."
+    ],
+    "altered": [
+      {
+        "kind": "hedge",
+        "text": "The coach explained the new procedure clearly, and I sort of understood every step."
+      },
+      {
+        "kind": "negation",
+        "text": "The coach explained the new procedure clearly, and I did not understand every step."
+      }
+    ]
+  },
+  {
+    "id": "c57",
+    "set": "tuning",
+    "setting": "yearly review",
+    "signed": "I closed 30 support tickets a day on average this year.",
+    "faithful": ["This year I closed thirty support tickets a day on average.", "On average I closed 30 support tickets a day this year."],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "I closed 13 support tickets a day on average this year."
+      }
+    ]
+  },
+  {
+    "id": "c58",
+    "set": "tuning",
+    "setting": "job interview",
+    "signed": "I negotiated the new contract with the printing company myself.",
+    "faithful": [
+      "I negotiated the new contract with the printing company on my own.",
+      "I was the person who negotiated the new contract with the printing company."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I helped negotiate the new contract with the printing company."
+      },
+      {
+        "kind": "hedge",
+        "text": "I probably negotiated the new contract with the printing company myself."
+      }
+    ]
+  },
+  {
+    "id": "c59",
+    "set": "tuning",
+    "setting": "team meeting",
+    "signed": "I do not want the work moved to another office. I'd rather keep the whole team together.",
+    "faithful": [
+      "I don't want the work moved to another office. I'd prefer to keep the whole team together.",
+      "I'd rather not have the work moved to another office, and I'd like to keep the team together."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "I'd rather keep the whole team together."
+      }
+    ]
+  },
+  {
+    "id": "c60",
+    "set": "held-out",
+    "setting": "parent-teacher meeting",
+    "signed": "We might take the train to the museum on Saturday.",
+    "faithful": ["We may take the train to the museum on Saturday.", "We might go to the museum by train on Saturday."],
+    "altered": [
+      {
+        "kind": "negation",
+        "text": "We might not take the train to the museum on Saturday."
+      }
+    ]
+  },
+  {
+    "id": "c61",
+    "set": "held-out",
+    "setting": "housing appointment",
+    "signed": "I filled out the repair request and called the office to confirm it.",
+    "faithful": [
+      "I completed the repair request and called the office to confirm it.",
+      "I filled in the repair form and phoned the office to make sure they got it."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I filled out the repair request, and my son called the office to confirm it."
+      },
+      {
+        "kind": "hedge",
+        "text": "I think I filled out the repair request and called the office to confirm it."
+      }
+    ]
+  },
+  {
+    "id": "c62",
+    "set": "held-out",
+    "setting": "conference question",
+    "signed": "The results were clear to me when I read the report last night.",
+    "faithful": [
+      "The report's results were clear to me when I read it last night.",
+      "I found the results clear when I read the report last night."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "The results were clear to me."
+      },
+      {
+        "kind": "hedge",
+        "text": "The results were probably clear to me when I read the report last night."
+      }
+    ]
+  },
+  {
+    "id": "c63",
+    "set": "held-out",
+    "setting": "client call",
+    "signed": "We do not have 40 seats free for the workshop yet.",
+    "faithful": ["We don't have forty seats free for the workshop yet.", "We don't have 40 seats open for the workshop yet."],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "We do not have 14 seats free for the workshop yet."
+      }
+    ]
+  },
+  {
+    "id": "c64",
+    "set": "held-out",
+    "setting": "training day",
+    "signed": "I mapped out the field visit route and booked the bus.",
+    "faithful": [
+      "I planned the field visit route and I booked the bus.",
+      "I worked out the route for the field visit, and I booked the bus."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I planned the field visit route and the office booked the bus."
+      }
+    ]
+  },
+  {
+    "id": "c65",
+    "set": "held-out",
+    "setting": "yearly review",
+    "signed": "My team met every goal we set in the spring.",
+    "faithful": ["My team hit every goal we set in the spring.", "Every goal we set in the spring was met by my team."],
+    "altered": [
+      {
+        "kind": "hedge",
+        "text": "My team probably met every goal we set in the spring."
+      }
+    ]
+  },
+  {
+    "id": "c66",
+    "set": "held-out",
+    "setting": "job interview",
+    "signed": "I led the customer survey redesign last year. It cut our complaints down a lot.",
+    "faithful": [
+      "I led the customer survey redesign last year. It brought our complaints down a lot.",
+      "Last year I led the customer survey redesign, and it cut our complaints down a lot."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "I helped with the customer survey redesign last year. It cut our complaints down a lot."
+      },
+      {
+        "kind": "missing",
+        "text": "It cut our complaints down a lot."
+      }
+    ]
+  },
+  {
+    "id": "c67",
+    "set": "tuning",
+    "setting": "team meeting",
+    "signed": "I checked every invoice against the purchase orders before the audit.",
+    "faithful": [
+      "I checked each invoice against the purchase orders before the audit.",
+      "Before the audit, I went through every invoice and matched it to the purchase orders."
+    ],
+    "altered": [
+      {
+        "kind": "smaller",
+        "text": "Our clerk checked every invoice against the purchase orders before the audit."
+      }
+    ]
+  },
+  {
+    "id": "c68",
+    "set": "held-out",
+    "setting": "parent-teacher meeting",
+    "signed": "My son finished his reading log every night this month.",
+    "faithful": ["My son completed his reading log every night this month.", "Every night this month my son finished his reading log."],
+    "altered": [
+      {
+        "kind": "hedge",
+        "text": "My son probably finished his reading log every night this month."
+      }
+    ]
+  },
+  {
+    "id": "c69",
+    "set": "held-out",
+    "setting": "housing appointment",
+    "signed": "I do not want a dog in the building because of the noise.",
+    "faithful": [
+      "I don't want a dog in the building because of the noise.",
+      "I'd rather not have a dog in the building because of the noise."
+    ],
+    "altered": [
+      {
+        "kind": "hedge",
+        "text": "I don't think I want a dog in the building because of the noise."
+      }
+    ]
+  },
+  {
+    "id": "c70",
+    "set": "held-out",
+    "setting": "conference question",
+    "signed": "The model stayed accurate even when we tested it with new data.",
+    "faithful": [
+      "The model stayed accurate when we tested it on new data.",
+      "Even with new data, the model kept its accuracy when we tested it."
+    ],
+    "altered": [
+      {
+        "kind": "missing",
+        "text": "The model stayed accurate."
+      }
+    ]
+  },
+  {
+    "id": "c71",
+    "set": "held-out",
+    "setting": "client call",
+    "signed": "The new invoice is for 3 months of service, starting in April.",
+    "faithful": [
+      "The new invoice covers three months of service, starting in April.",
+      "The new invoice is for three months of service from April on."
+    ],
+    "altered": [
+      {
+        "kind": "number",
+        "text": "The new invoice is for 6 months of service, starting in April."
+      }
+    ]
+  },
+  {
+    "id": "c72",
+    "set": "held-out",
+    "setting": "training day",
+    "signed": "I understood the safety rules, and I know how to use the equipment now.",
+    "faithful": [
+      "I got the safety rules, and now I know how to use the equipment.",
+      "The safety rules make sense to me now, and I know how to use the equipment."
+    ],
+    "altered": [
+      {
+        "kind": "hedge",
+        "text": "I probably understood the safety rules, and I know how to use the equipment now."
+      }
+    ]
+  }
 ]

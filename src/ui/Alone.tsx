@@ -106,7 +106,7 @@ export function Alone() {
     }
     if (!picture) return
     setStep('signing')
-    const call = await live.start(() => openSession('alone', agreed), picture, out.stream.getAudioTracks()[0]!)
+    const call = await live.start(() => openSession(sample ? 'sample' : 'alone', agreed), picture, out.stream.getAudioTracks()[0]!)
     if (!call) return setStep('ready')
     call.send({ type: 'slr.start' })
     if (sample && film.current) {
@@ -154,19 +154,12 @@ export function Alone() {
         <div className="solo-side" aria-live="polite">
           {step === 'choose' && (
             <>
-              <Agree agreed={agreed} onChange={setAgreed} />
-              <div className="choice">
-                <button disabled={!agreed} onClick={() => void chooseCamera()}>
-                  Use my camera
-                </button>
-              </div>
-              <h2>Or let the sample signer sign one of these</h2>
+              <h2>Let the sample signer sign one of these</h2>
               <ul className="samples">
                 {SAMPLES.map(([id, text]) => (
                   <li key={id}>
                     <button
                       className="soft"
-                      disabled={!agreed}
                       onClick={() => {
                         setSample(id)
                         setCamera(null)
@@ -178,11 +171,20 @@ export function Alone() {
                   </li>
                 ))}
               </ul>
+              <h2>Or sign yourself</h2>
+              <Agree agreed={agreed} onChange={setAgreed} />
+              <div className="choice">
+                <button disabled={!agreed} onClick={() => void chooseCamera()}>
+                  Use my camera
+                </button>
+              </div>
             </>
           )}
           {step === 'ready' && (
             <>
-              <p className="loud">{sample ? 'The sample signer is ready.' : 'Sign one sentence, with a number or a “not” in it if you like.'}</p>
+              <p className="loud">
+                {sample ? 'The sample signer is ready.' : 'Sign one sentence, with a number or a “not” in it if you like.'}
+              </p>
               <div className="choice">
                 <button onClick={() => void begin()}>{sample ? 'Sign it' : 'Start signing'}</button>
                 <button className="soft" onClick={() => setStep('choose')}>
@@ -193,7 +195,9 @@ export function Alone() {
           )}
           {step === 'signing' && (
             <>
-              <p className="loud">{live.state === 'on' ? 'Sign now.' : live.state === 'waiting' ? 'Waiting for a free place…' : 'Opening the session…'}</p>
+              <p className="loud">
+                {live.state === 'on' ? 'Sign now.' : live.state === 'waiting' ? 'Waiting for a free place…' : 'Opening the session…'}
+              </p>
               {!sample && (
                 <div className="choice">
                   <button disabled={live.state !== 'on'} onClick={finish}>

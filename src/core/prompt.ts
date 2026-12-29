@@ -36,6 +36,8 @@ export function parseAnswer(reply: string, voiced: Voiced[]): Answer | null {
   const known = new Set(voiced.map((v) => v.id))
   return {
     voiced: r.voiced.filter((id): id is string => typeof id === 'string' && known.has(id)),
-    differences: r.differences.filter((d): d is Proposal => typeof d === 'object' && d !== null && typeof (d as Proposal).kind === 'string'),
+    differences: r.differences.filter(
+      (d): d is Proposal => typeof d === 'object' && d !== null && typeof (d as Proposal).kind === 'string',
+    ),
   }
 }

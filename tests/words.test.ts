@@ -27,12 +27,17 @@ describe('quantities', () => {
     expect(values(sentence)).toEqual(expected)
   })
 
-  it.each(['I want to lead the next one.', 'One of them called.', 'We march in line.', 'It may rain.', 'That was the first time.', 'Wait a second.', ''])(
-    'finds no quantity in "%s"',
-    (sentence) => {
-      expect(values(sentence)).toEqual([])
-    },
-  )
+  it.each([
+    'I want to lead the next one.',
+    'One of them called.',
+    'We march in line.',
+    'It may rain.',
+    'That was the first time.',
+    'Wait a second.',
+    '',
+  ])('finds no quantity in "%s"', (sentence) => {
+    expect(values(sentence)).toEqual([])
+  })
 
   it.each([
     ['two weeks', '14 days', true],
@@ -48,15 +53,25 @@ describe('quantities', () => {
   })
 
   it('reads any whole number back from its digits', () => {
-    fc.assert(fc.property(fc.integer({ min: 2, max: 9_999_999 }), (n) => values(`We counted ${n.toLocaleString('en-US')} boxes`).join() === String(n)))
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 2, max: 9_999_999 }),
+        (n) => values(`We counted ${n.toLocaleString('en-US')} boxes`).join() === String(n),
+      ),
+    )
   })
 
   it('returns words that stand in the sentence at the place it gives', () => {
     fc.assert(
-      fc.property(fc.array(fc.constantFrom('I', 'have', 'forty', 'two', '14', 'weeks', 'half', 'Monday', 'and', 'a', 'hundred', 'five', 'percent', 'third')), (words) => {
-        const s = words.join(' ')
-        return quantities(s).every((q) => s.slice(q.index, q.index + q.text.length) === q.text)
-      }),
+      fc.property(
+        fc.array(
+          fc.constantFrom('I', 'have', 'forty', 'two', '14', 'weeks', 'half', 'Monday', 'and', 'a', 'hundred', 'five', 'percent', 'third'),
+        ),
+        (words) => {
+          const s = words.join(' ')
+          return quantities(s).every((q) => s.slice(q.index, q.index + q.text.length) === q.text)
+        },
+      ),
     )
   })
 })
@@ -86,9 +101,12 @@ describe('hedges', () => {
   ])('hears the softening in %s', (sentence, words) => {
     expect(hedges(sentence)[0]?.text).toBe(words)
   })
-  it.each(['I think about it daily.', 'What kind of work is it?', 'I need a bit more time.', 'I led it.'])('hears none in %s', (sentence) => {
-    expect(hedges(sentence)).toEqual([])
-  })
+  it.each(['I think about it daily.', 'What kind of work is it?', 'I need a bit more time.', 'I led it.'])(
+    'hears none in %s',
+    (sentence) => {
+      expect(hedges(sentence)).toEqual([])
+    },
+  )
 })
 
 describe('who did what', () => {

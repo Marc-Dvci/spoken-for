@@ -18,7 +18,8 @@ export function Band({ meeting, hearing, signingSince, now }: Props) {
   const frame = useRef<HTMLDivElement>(null)
   const strip = useRef<HTMLDivElement>(null)
   useFrames(() => {
-    if (strip.current && frame.current) strip.current.style.transform = `translate3d(${frame.current.clientWidth * SYNC - now() * PX}px,0,0)`
+    if (strip.current && frame.current)
+      strip.current.style.transform = `translate3d(${frame.current.clientWidth * SYNC - now() * PX}px,0,0)`
   })
   const [hearingSince, setHearingSince] = useState(0)
   const talking = hearing !== ''
@@ -40,7 +41,16 @@ export function Band({ meeting, hearing, signingSince, now }: Props) {
     <div className="band" ref={frame} aria-hidden="true">
       <div className="band-strip" ref={strip}>
         {meeting.lines.map((l) => (
-          <Cell key={l.signed.id} className="signed" start={l.signed.start} end={l.signed.end} room={after(meeting.lines.map((x) => x.signed.start), l.signed.start)}>
+          <Cell
+            key={l.signed.id}
+            className="signed"
+            start={l.signed.start}
+            end={l.signed.end}
+            room={after(
+              meeting.lines.map((x) => x.signed.start),
+              l.signed.start,
+            )}
+          >
             <Marked text={l.signed.text} findings={l.status === 'check' ? l.findings : []} side="signedWords" />
           </Cell>
         ))}
@@ -49,7 +59,16 @@ export function Band({ meeting, hearing, signingSince, now }: Props) {
           const l = matched.get(v.id)
           const wrong = l !== undefined && l.findings.length > 0 && !l.fixedBy.includes(v.id)
           return (
-            <Cell key={v.id} className={`voiced ${!l ? 'other' : wrong ? 'wrong' : ''}`} start={v.start} end={v.end} room={after(grouped.map((x) => x.start), v.start)}>
+            <Cell
+              key={v.id}
+              className={`voiced ${!l ? 'other' : wrong ? 'wrong' : ''}`}
+              start={v.start}
+              end={v.end}
+              room={after(
+                grouped.map((x) => x.start),
+                v.start,
+              )}
+            >
               <Marked text={v.text} findings={wrong ? l.findings : []} side="voicedWords" />
             </Cell>
           )

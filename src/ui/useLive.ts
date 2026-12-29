@@ -16,7 +16,8 @@ const PROBLEM: Record<string, string> = {
 }
 export const problem = (e: unknown): string => {
   const message = e instanceof Error ? e.message : ''
-  if (e instanceof DOMException && e.name === 'NotAllowedError') return 'The browser needs your permission to use the camera or the sound. Allow it, then start again.'
+  if (e instanceof DOMException && e.name === 'NotAllowedError')
+    return 'The browser needs your permission to use the camera or the sound. Allow it, then start again.'
   if (e instanceof DOMException && e.name === 'NotFoundError') return 'No camera was found on this device.'
   return PROBLEM[message] ?? (message.includes(' ') ? message : 'Sign-Speak did not open the session. Try again in a moment.')
 }

@@ -19,7 +19,8 @@ export function fastStart(sdp: string): string {
     const format = video && /^a=fmtp:(\d+) (.*)$/.exec(line)
     if (format && isCodec(lines, format[1]!)) out.push(`${line};x-google-start-bitrate=${START_KBPS}`)
     else out.push(line)
-    if (codec && !lines.some((l) => l.startsWith(`a=fmtp:${codec[1]} `))) out.push(`a=fmtp:${codec[1]} x-google-start-bitrate=${START_KBPS}`)
+    if (codec && !lines.some((l) => l.startsWith(`a=fmtp:${codec[1]} `)))
+      out.push(`a=fmtp:${codec[1]} x-google-start-bitrate=${START_KBPS}`)
   }
   return out.join('\r\n')
 }

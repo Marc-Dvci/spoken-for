@@ -4,7 +4,12 @@ type Incoming<R extends Role> = Here | (R extends 'signer' ? FromInterpreter : F
 export type RoomLink<R extends Role> = { send: (m: R extends 'signer' ? FromSigner : FromInterpreter) => void; close: () => void }
 
 /** Joins a room and comes back by itself when the connection drops. */
-export function joinRoom<R extends Role>(room: string, role: R, code: string, onMessage: (m: Incoming<R>) => void, onLink: (up: boolean) => void): RoomLink<R> {
+export function joinRoom<R extends Role>(
+  room: string,
+  role: R,
+  onMessage: (m: Incoming<R>) => void,
+  onLink: (up: boolean) => void,
+): RoomLink<R> {
   let ws: WebSocket | null = null
   let closed = false
   let tries = 0
@@ -13,7 +18,6 @@ export function joinRoom<R extends Role>(room: string, role: R, code: string, on
     const url = new URL(`/api/room/${room}`, location.href)
     url.protocol = url.protocol === 'https:' ? 'wss:' : 'ws:'
     url.searchParams.set('role', role)
-    if (code) url.searchParams.set('code', code)
     ws = new WebSocket(url)
     ws.onopen = () => {
       tries = 0

@@ -4,14 +4,30 @@ import type { Segment, Stamped } from '../src/live/events.ts'
 import { readAll } from '../src/live/items.ts'
 import { HEARING_DELAY, NOTICING_DELAY, Reader } from '../src/live/reader.ts'
 
-const seg = (start: number, end: number, text: string, status?: Segment['status']): Segment => ({ id: `seg_${start}`, start, end, text, status })
+const seg = (start: number, end: number, text: string, status?: Segment['status']): Segment => ({
+  id: `seg_${start}`,
+  start,
+  end,
+  text,
+  status,
+})
 const delta = (t: number, ...segments: Segment[]): Stamped => ({ t, type: 'slr.transcript.delta', item_id: 'i', text: '', segments })
-const spoken = (t: number, id: string, start: number, end: number, text: string): Stamped => ({ t, type: 'asr.transcript.done', item_id: id, text, segments: [seg(start, end, text)] })
+const spoken = (t: number, id: string, start: number, end: number, text: string): Stamped => ({
+  t,
+  type: 'asr.transcript.done',
+  item_id: id,
+  text,
+  segments: [seg(start, end, text)],
+})
 const read = (...events: Stamped[]) => events.reduce((r, e) => (r.take(e), r), new Reader()).reading
 
 describe('the reader', () => {
   it('never shows a line before IRIS 5 has locked it', () => {
-    const r = read({ t: 0, type: 'slr.started' }, delta(5, seg(0, 4, "I've been a teacher for 20 years.", 'finalizing')), delta(5.5, seg(0, 4, 'I led the program.', 'tentative')))
+    const r = read(
+      { t: 0, type: 'slr.started' },
+      delta(5, seg(0, 4, "I've been a teacher for 20 years.", 'finalizing')),
+      delta(5.5, seg(0, 4, 'I led the program.', 'tentative')),
+    )
     expect(r.signed).toEqual([])
   })
 
@@ -21,12 +37,19 @@ describe('the reader', () => {
   })
 
   it('drops the sentence IRIS 5 makes up from a scrap of movement', () => {
-    const r = read({ t: 0, type: 'slr.started' }, { t: 3, type: 'slr.transcript.done', item_id: 'i', text: 'x', segments: [seg(0.3, 0.8, 'The new law will make it easier.')] })
+    const r = read(
+      { t: 0, type: 'slr.started' },
+      { t: 3, type: 'slr.transcript.done', item_id: 'i', text: 'x', segments: [seg(0.3, 0.8, 'The new law will make it easier.')] },
+    )
     expect(r.signed).toEqual([])
   })
 
   it('dates a line from the moment the hands came up', () => {
-    const r = read({ t: 0, type: 'slr.started' }, { t: 7, type: 'sign_activity_detection.activity', state: 'signing' }, delta(14, seg(0, 9, 'I led the program.', 'final')))
+    const r = read(
+      { t: 0, type: 'slr.started' },
+      { t: 7, type: 'sign_activity_detection.activity', state: 'signing' },
+      delta(14, seg(0, 9, 'I led the program.', 'final')),
+    )
     expect(r.signed[0]?.start).toBeCloseTo(7 - NOTICING_DELAY)
   })
 
@@ -39,11 +62,18 @@ describe('the reader', () => {
   it('shows words while they are being spoken and clears them after', () => {
     const during = read({ t: 1, type: 'asr.transcript.delta', item_id: 'a', text: 'I helped', segments: [] })
     expect(during.hearing).toBe('I helped')
-    expect(read({ t: 1, type: 'asr.transcript.delta', item_id: 'a', text: 'I helped', segments: [] }, spoken(3, 'a', 0, 2, 'I helped.')).hearing).toBe('')
+    expect(
+      read({ t: 1, type: 'asr.transcript.delta', item_id: 'a', text: 'I helped', segments: [] }, spoken(3, 'a', 0, 2, 'I helped.')).hearing,
+    ).toBe('')
   })
 
   it('keeps the lines of an earlier stretch when recognition starts again', () => {
-    const r = read({ t: 0, type: 'slr.started' }, delta(6, seg(0, 4, 'One.', 'final')), { t: 10, type: 'slr.started' }, delta(16, seg(0, 4, 'Two.', 'final')))
+    const r = read(
+      { t: 0, type: 'slr.started' },
+      delta(6, seg(0, 4, 'One.', 'final')),
+      { t: 10, type: 'slr.started' },
+      delta(16, seg(0, 4, 'Two.', 'final')),
+    )
     expect(r.signed.map((s) => [s.text, s.start])).toEqual([
       ['One.', 0],
       ['Two.', 10],

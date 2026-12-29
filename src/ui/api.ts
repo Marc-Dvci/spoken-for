@@ -2,21 +2,12 @@ import type { Answer } from '../core/prompt.ts'
 import type { Question } from '../core/session.ts'
 import type { Grant } from '../live/call.ts'
 
-const CODE = 'spoken-for-code'
-
-/** While the site is closed, the word in `?code=` is kept for the visit. */
-export function rememberCode(): void {
-  const code = new URLSearchParams(location.search).get('code')
-  if (code) sessionStorage.setItem(CODE, code)
-}
-export const accessCode = (): string => sessionStorage.getItem(CODE) ?? ''
-
 export class ApiError extends Error {}
 
 async function post(path: string, body: unknown, ms = 25_000): Promise<Response> {
   const r = await fetch(path, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...(accessCode() ? { 'X-Access-Code': accessCode() } : {}) },
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(ms),
   }).catch(() => {
@@ -27,7 +18,7 @@ async function post(path: string, body: unknown, ms = 25_000): Promise<Response>
   throw new ApiError(e?.error?.message ?? 'Something went wrong on the server. Try again in a moment.')
 }
 
-export const openSession = async (mode: 'meeting' | 'example' | 'alone', agreed: boolean, signedBack = false): Promise<Grant> =>
+export const openSession = async (mode: 'meeting' | 'alone' | 'sample', agreed: boolean, signedBack = false): Promise<Grant> =>
   (await post('/api/session', { mode, agreed, signedBack })).json() as Promise<Grant>
 
 /** The model reads the meaning. Without an answer in time, the fixed rules decide alone. */

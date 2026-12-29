@@ -95,7 +95,9 @@ export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSign
                 ) : (
                   <span className="actions">
                     <strong>{headline(l.findings)}</strong>
-                    <button className="soft" onClick={() => onAsk(l)}>Ask to say it again</button>
+                    <button className="soft" onClick={() => onAsk(l)}>
+                      Ask to say it again
+                    </button>
                     <button className="link" onClick={() => onDismiss(l)}>
                       It was fine
                     </button>

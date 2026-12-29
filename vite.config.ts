@@ -8,6 +8,9 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     testTimeout: 5000,
-    coverage: { include: ['src/core/**', 'src/live/reader.ts', 'src/live/items.ts', 'worker/budget.ts'], thresholds: { lines: 90, branches: 85 } },
+    coverage: {
+      include: ['src/core/**', 'src/live/reader.ts', 'src/live/items.ts', 'worker/budget.ts'],
+      thresholds: { lines: 90, branches: 85 },
+    },
   },
 })

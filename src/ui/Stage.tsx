@@ -22,7 +22,21 @@ type Props = {
 }
 
 /** The working screen, the same for the example and for a real meeting. */
-export function Stage({ picture, aside, meeting, hearing, signing, now, replies, idle, onAsk, onDismiss, onReplay, onSignedBack, onCorrect }: Props) {
+export function Stage({
+  picture,
+  aside,
+  meeting,
+  hearing,
+  signing,
+  now,
+  replies,
+  idle,
+  onAsk,
+  onDismiss,
+  onReplay,
+  onSignedBack,
+  onCorrect,
+}: Props) {
   const last = meeting.heard.at(-1)
   const source = last && meeting.lines.find((l) => isOpen(l) && l.voiced.includes(last.id))
   const next = [...meeting.lines].reverse().find((l) => isOpen(l) && !replies[l.signed.id])
@@ -36,7 +50,12 @@ export function Stage({ picture, aside, meeting, hearing, signing, now, replies,
         <div className="hears">
           <h2>The room hears</h2>
           <p className="loud" aria-live="polite">
-            {hearing || (last ? <Marked text={last.text} findings={source?.findings ?? []} side="voicedWords" /> : <span className="none">{idle}</span>)}
+            {hearing ||
+              (last ? (
+                <Marked text={last.text} findings={source?.findings ?? []} side="voicedWords" />
+              ) : (
+                <span className="none">{idle}</span>
+              ))}
           </p>
           <div className="next" role="status">
             {next && (
@@ -53,7 +72,15 @@ export function Stage({ picture, aside, meeting, hearing, signing, now, replies,
       </section>
       <Band meeting={meeting} hearing={hearing} signingSince={signing} now={now} />
       {meeting.lines.length > 0 && (
-        <CheckList meeting={meeting} replies={replies} onAsk={onAsk} onDismiss={onDismiss} onReplay={onReplay} onSignedBack={onSignedBack} onCorrect={onCorrect} />
+        <CheckList
+          meeting={meeting}
+          replies={replies}
+          onAsk={onAsk}
+          onDismiss={onDismiss}
+          onReplay={onReplay}
+          onSignedBack={onSignedBack}
+          onCorrect={onCorrect}
+        />
       )}
     </>
   )

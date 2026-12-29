@@ -36,12 +36,18 @@ describe('what a model may add', () => {
   const signed = "I don't want to move. I wrote the guide."
   it('needs its quotes to be in the lines', () => {
     const p = { kind: 'negation', signed_words: "don't want to move", voiced_words: 'want to move' }
-    expect(accept(p, signed, 'I want to move.')).toEqual({ kind: 'negation', signedWords: "don't want to move", voicedWords: 'want to move' })
+    expect(accept(p, signed, 'I want to move.')).toEqual({
+      kind: 'negation',
+      signedWords: "don't want to move",
+      voicedWords: 'want to move',
+    })
     expect(accept({ ...p, signed_words: 'never want to leave' }, signed, 'I want to move.')).toBeNull()
     expect(accept({ ...p, voiced_words: 'love to move' }, signed, 'I want to move.')).toBeNull()
   })
   it('cannot claim an opposite when both lines carry the same number of negations', () => {
-    expect(accept({ kind: 'negation', signed_words: 'want', voiced_words: 'would rather' }, 'I want to stay.', 'I would rather stay.')).toBeNull()
+    expect(
+      accept({ kind: 'negation', signed_words: 'want', voiced_words: 'would rather' }, 'I want to stay.', 'I would rather stay.'),
+    ).toBeNull()
   })
   it('cannot call something missing that was said', () => {
     expect(accept({ kind: 'missing', signed_words: 'I wrote the guide' }, signed, 'I wrote the guide.')).toBeNull()
@@ -78,11 +84,19 @@ describe('what a model may add', () => {
 
 describe('the words on the screens', () => {
   it.each([
-    [{ kind: 'number', signedWords: '14 weeks', voicedWords: '40 weeks' }, 'You signed 14 weeks. The room heard 40 weeks.', '14 weeks, not 40 weeks.'],
+    [
+      { kind: 'number', signedWords: '14 weeks', voicedWords: '40 weeks' },
+      'You signed 14 weeks. The room heard 40 weeks.',
+      '14 weeks, not 40 weeks.',
+    ],
     [{ kind: 'number', signedWords: 'Monday', voicedWords: 'Friday' }, 'You signed Monday. The room heard Friday.', 'Monday, not Friday.'],
     [{ kind: 'negation', signedWords: "don't", voicedWords: '' }, 'The room heard the opposite.', 'The whole line.'],
     [{ kind: 'hedge', signedWords: '', voicedWords: 'I guess' }, '“I guess” was added.', 'The whole line.'],
-    [{ kind: 'smaller', signedWords: 'I led', voicedWords: 'helped with' }, 'The room heard a smaller part: “helped with”.', 'The whole line.'],
+    [
+      { kind: 'smaller', signedWords: 'I led', voicedWords: 'helped with' },
+      'The room heard a smaller part: “helped with”.',
+      'The whole line.',
+    ],
     [{ kind: 'missing', signedWords: 'one more thing.', voicedWords: '' }, 'The room has not heard this.', 'One more thing.'],
   ] as const)('are plain for %o', (finding, top, say) => {
     expect(headline([finding])).toBe(top)

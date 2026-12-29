@@ -57,7 +57,9 @@ export function step(m: Meeting, e: Event): Meeting {
   switch (e.type) {
     case 'signed': {
       const known = new Map(m.lines.map((l) => [l.signed.id, l]))
-      const lines = e.lines.map((s) => known.get(s.id) ?? { signed: s, status: 'waiting' as const, voiced: [], findings: [], asked: false, fixedBy: [] })
+      const lines = e.lines.map(
+        (s) => known.get(s.id) ?? { signed: s, status: 'waiting' as const, voiced: [], findings: [], asked: false, fixedBy: [] },
+      )
       // Lines from an earlier stretch of signing stay, in order.
       const kept = m.lines.filter((l) => !e.lines.some((s) => s.id === l.signed.id))
       return { ...m, lines: [...kept, ...lines].sort((a, b) => a.signed.start - b.signed.start) }
@@ -82,7 +84,10 @@ export function step(m: Meeting, e: Event): Meeting {
   }
 }
 
-const change = (m: Meeting, id: string, f: (l: Line) => Line): Meeting => ({ ...m, lines: m.lines.map((l) => (l.signed.id === id ? f(l) : l)) })
+const change = (m: Meeting, id: string, f: (l: Line) => Line): Meeting => ({
+  ...m,
+  lines: m.lines.map((l) => (l.signed.id === id ? f(l) : l)),
+})
 
 function settle(m: Meeting, line: Line, e: Extract<Event, { type: 'answer' }>): Line {
   const candidates = m.heard.filter((v) => e.key.split('|').includes(v.id))
@@ -103,12 +108,21 @@ const byWords = (signed: string, heard: Voiced[]): string[] => heard.filter((v) 
 function candidates(m: Meeting, line: Line): Voiced[] {
   const taken = new Set(m.lines.filter((l) => l !== line).flatMap((l) => [...l.voiced, ...l.fixedBy]))
   if (line.status === 'check' || line.status === 'unsaid') {
-    const last = Math.max(line.signed.end + (line.status === 'unsaid' ? LONGEST_LAG : 0), ...m.heard.filter((v) => line.voiced.includes(v.id)).map((v) => v.end))
+    const last = Math.max(
+      line.signed.end + (line.status === 'unsaid' ? LONGEST_LAG : 0),
+      ...m.heard.filter((v) => line.voiced.includes(v.id)).map((v) => v.end),
+    )
     return m.heard.filter((v) => v.start >= last && !taken.has(v.id))
   }
   const next = m.lines[m.lines.indexOf(line) + 1]
   const until = line.signed.end + LONGEST_LAG
-  return m.heard.filter((v) => v.start >= line.signed.start - EARLIEST && v.start <= until && !taken.has(v.id) && (!next || v.start <= next.signed.end + LONGEST_LAG))
+  return m.heard.filter(
+    (v) =>
+      v.start >= line.signed.start - EARLIEST &&
+      v.start <= until &&
+      !taken.has(v.id) &&
+      (!next || v.start <= next.signed.end + LONGEST_LAG),
+  )
 }
 
 /** The questions to ask now. `asked` remembers the ones already sent, so each is asked once. */

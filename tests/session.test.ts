@@ -7,7 +7,12 @@ const none = new Set<string>()
 const sign = (id: string, at: number, text: string) => ({ id, start: at, end: at + 3, text })
 const hear = (id: string, at: number, text: string): Event => ({ type: 'heard', line: { id, start: at, end: at + 2, text } })
 const run = (...events: Event[]): Meeting => events.reduce(step, start())
-const answer = (id: string, key: string, a: Partial<Answer> | null): Event => ({ type: 'answer', id, key, answer: a && { voiced: [], differences: [], ...a } })
+const answer = (id: string, key: string, a: Partial<Answer> | null): Event => ({
+  type: 'answer',
+  id,
+  key,
+  answer: a && { voiced: [], differences: [], ...a },
+})
 
 const led = sign('s1', 4, 'I led the school program.')
 
@@ -21,7 +26,11 @@ describe('a meeting', () => {
   })
 
   it('does not offer speech from long before or long after the line', () => {
-    const m = run({ type: 'signed', lines: [led] }, hear('v0', 1, 'Tell me about your year.'), hear('v9', 7 + LONGEST_LAG + 1, 'Something else.'))
+    const m = run(
+      { type: 'signed', lines: [led] },
+      hear('v0', 1, 'Tell me about your year.'),
+      hear('v9', 7 + LONGEST_LAG + 1, 'Something else.'),
+    )
     expect(questions(m, none)).toEqual([])
   })
 
@@ -32,7 +41,11 @@ describe('a meeting', () => {
   })
 
   it('marks a line that came out smaller, then clears it when it is said again', () => {
-    let m = run({ type: 'signed', lines: [led] }, hear('v1', 5.5, 'I helped with the school program.'), answer('s1', 'v1', { voiced: ['v1'] }))
+    let m = run(
+      { type: 'signed', lines: [led] },
+      hear('v1', 5.5, 'I helped with the school program.'),
+      answer('s1', 'v1', { voiced: ['v1'] }),
+    )
     expect(m.lines[0]).toMatchObject({ status: 'check', findings: [{ kind: 'smaller' }] })
     m = step(m, hear('v2', 20, 'Sorry, I led the school program.'))
     expect(questions(m, none)).toEqual([])
@@ -65,7 +78,12 @@ describe('a meeting', () => {
   })
 
   it('matches by words when the model does not answer', () => {
-    const m = run({ type: 'signed', lines: [led] }, hear('v0', 4, 'And how was that?'), hear('v1', 5.5, 'I led the school program.'), answer('s1', 'v0|v1', null))
+    const m = run(
+      { type: 'signed', lines: [led] },
+      hear('v0', 4, 'And how was that?'),
+      hear('v1', 5.5, 'I led the school program.'),
+      answer('s1', 'v0|v1', null),
+    )
     expect(m.lines[0]).toMatchObject({ status: 'same', voiced: ['v1'] })
   })
 
@@ -76,7 +94,12 @@ describe('a meeting', () => {
 
   it('does not give one heard line to two signed lines', () => {
     const next = sign('s2', 8, 'I trained three people.')
-    const m = run({ type: 'signed', lines: [led, next] }, hear('v1', 5.5, 'I led the school program.'), answer('s1', 'v1', { voiced: ['v1'] }), hear('v2', 9, 'I trained 3 people.'))
+    const m = run(
+      { type: 'signed', lines: [led, next] },
+      hear('v1', 5.5, 'I led the school program.'),
+      answer('s1', 'v1', { voiced: ['v1'] }),
+      hear('v2', 9, 'I trained 3 people.'),
+    )
     expect(questions(m, none)).toMatchObject([{ id: 's2', key: 'v2' }])
   })
 
@@ -86,10 +109,17 @@ describe('a meeting', () => {
   })
 
   it('lets the signer clear a line, or write what they signed', () => {
-    const wrong = run({ type: 'signed', lines: [sign('s1', 4, 'We finished in 14 weeks.')] }, hear('v1', 5.5, 'We finished in 40 weeks.'), answer('s1', 'v1', { voiced: ['v1'] }))
+    const wrong = run(
+      { type: 'signed', lines: [sign('s1', 4, 'We finished in 14 weeks.')] },
+      hear('v1', 5.5, 'We finished in 40 weeks.'),
+      answer('s1', 'v1', { voiced: ['v1'] }),
+    )
     expect(wrong.lines[0]?.status).toBe('check')
     expect(step(wrong, { type: 'dismiss', id: 's1' }).lines[0]?.status).toBe('same')
-    expect(step(wrong, { type: 'correct', id: 's1', text: 'We finished in 40 weeks.' }).lines[0]).toMatchObject({ status: 'same', findings: [] })
+    expect(step(wrong, { type: 'correct', id: 's1', text: 'We finished in 40 weeks.' }).lines[0]).toMatchObject({
+      status: 'same',
+      findings: [],
+    })
     expect(step(wrong, { type: 'correct', id: 's1', text: 'We finished in 4 weeks.' }).lines[0]?.status).toBe('check')
   })
 })
@@ -97,7 +127,11 @@ describe('a meeting', () => {
 describe('the text to go over together', () => {
   it('puts every line beside what the room heard', () => {
     const m = expire(
-      run({ type: 'signed', lines: [led, sign('s2', 70, 'I asked for a raise.')] }, hear('v1', 5.5, 'I helped with the school program.'), answer('s1', 'v1', { voiced: ['v1'] })),
+      run(
+        { type: 'signed', lines: [led, sign('s2', 70, 'I asked for a raise.')] },
+        hear('v1', 5.5, 'I helped with the school program.'),
+        answer('s1', 'v1', { voiced: ['v1'] }),
+      ),
       200,
       none,
     )

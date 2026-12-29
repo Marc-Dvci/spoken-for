@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { isRoomCode, type Request } from '../core/room.ts'
 import { joinRoom, type RoomLink } from '../live/room-link.ts'
-import { accessCode } from './api.ts'
 import { Phone } from './Phone.tsx'
 
 const add = (set: ReadonlySet<string>, id: string): ReadonlySet<string> => new Set([...set, id])
@@ -22,7 +21,6 @@ export function Interpreter({ code }: { code: string }) {
     const room = joinRoom(
       code,
       'interpreter',
-      accessCode(),
       (m) => {
         if (m.type === 'here') setSigner(m.signer)
         if (m.type === 'hello') setName(m.name || 'the signer')

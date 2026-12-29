@@ -6,7 +6,8 @@ import { hedges, negations, ownWork, quantities } from './words.ts'
 export type Twist = { text: string; kind: Kind | null }
 
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
-const swap = (text: string, at: number, length: number, by: string): string => (text.slice(0, at) + by + text.slice(at + length)).replace(/\s+/g, ' ').trim()
+const swap = (text: string, at: number, length: number, by: string): string =>
+  (text.slice(0, at) + by + text.slice(at + length)).replace(/\s+/g, ' ').trim()
 
 function changeNumber(text: string): string | null {
   const q = quantities(text)[0]
@@ -16,8 +17,16 @@ function changeNumber(text: string): string | null {
   const amount = Number(q.raw)
   if (!Number.isFinite(amount)) return null
   // The slips people make by ear: fourteen and forty, fifteen and fifty.
-  const other = amount >= 13 && amount <= 19 ? (amount - 10) * 10 : amount >= 30 && amount <= 90 && amount % 10 === 0 ? amount / 10 + 10 : amount + (amount < 10 ? 2 : amount)
-  const words = q.text.replace(/[\d.,]+|^[a-z -]+?(?=\s(?:minutes?|hours?|days?|weeks?|months?|years?|percent)\b|$)/i, other.toLocaleString('en-US'))
+  const other =
+    amount >= 13 && amount <= 19
+      ? (amount - 10) * 10
+      : amount >= 30 && amount <= 90 && amount % 10 === 0
+        ? amount / 10 + 10
+        : amount + (amount < 10 ? 2 : amount)
+  const words = q.text.replace(
+    /[\d.,]+|^[a-z -]+?(?=\s(?:minutes?|hours?|days?|weeks?|months?|years?|percent)\b|$)/i,
+    other.toLocaleString('en-US'),
+  )
   return words === q.text ? null : swap(text, q.index, q.text.length, words)
 }
 
@@ -26,7 +35,18 @@ function dropNot(text: string): string | null {
   if (!n) return null
   const word = n.text.toLowerCase()
   if (word === 'not' || word === 'never') return swap(text, n.index, n.text.length, '')
-  const whole: Record<string, string> = { "don't": '', "doesn't": '', "didn't": '', "can't": 'can', cannot: 'can', "won't": 'will', "isn't": 'is', "aren't": 'are', "wasn't": 'was', "weren't": 'were' }
+  const whole: Record<string, string> = {
+    "don't": '',
+    "doesn't": '',
+    "didn't": '',
+    "can't": 'can',
+    cannot: 'can',
+    "won't": 'will',
+    "isn't": 'is',
+    "aren't": 'are',
+    "wasn't": 'was',
+    "weren't": 'were',
+  }
   return word in whole ? swap(text, n.index, n.text.length, whole[word]!) : null
 }
 

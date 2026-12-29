@@ -51,7 +51,15 @@ function Playing({ scene }: { scene: Scene }) {
         picture={
           <>
             <video ref={s.picture} src="/example/signer.mp4" muted playsInline preload="auto" aria-label="Dana signing" />
-            <video className={s.resting ? 'resting on' : 'resting'} src="/example/resting.mp4" muted loop autoPlay playsInline aria-hidden="true" />
+            <video
+              className={s.resting ? 'resting on' : 'resting'}
+              src="/example/resting.mp4"
+              muted
+              loop
+              autoPlay
+              playsInline
+              aria-hidden="true"
+            />
           </>
         }
         aside={
@@ -68,7 +76,15 @@ function Playing({ scene }: { scene: Scene }) {
         idle="Nobody has spoken yet."
         onAsk={s.ask}
         onDismiss={s.dismiss}
-        onReplay={(l) => setClip({ title: 'What Dana signed', caption: l.signed.text, src: '/example/signer.mp4', from: l.signed.start - 0.6, to: l.signed.end })}
+        onReplay={(l) =>
+          setClip({
+            title: 'What Dana signed',
+            caption: l.signed.text,
+            src: '/example/signer.mp4',
+            from: l.signed.start - 0.6,
+            to: l.signed.end,
+          })
+        }
         onSignedBack={(l) => {
           const heard = heardFor(s.meeting, l)
           const file = scene.signedBack[heard]

@@ -8,7 +8,14 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 type Case = { id: string; signed: string; faithful: string[]; altered: { kind: string; text: string }[] }
-type Job = { id: string; status: string; text?: string; confidence?: number; output?: { url?: string; download_url?: string }; error?: unknown }
+type Job = {
+  id: string
+  status: string
+  text?: string
+  confidence?: number
+  output?: { url?: string; download_url?: string }
+  error?: unknown
+}
 const API = 'https://api.sign-speak.com/v1'
 const key = process.env.SIGN_SPEAK_API_KEY
 if (!key) throw new Error('Set SIGN_SPEAK_API_KEY.')
@@ -50,7 +57,10 @@ async function sign(c: Case): Promise<void> {
     const made = await job('/sign/generations', { model: 'slg.3.md', avatar: 'v2-subject-2', input: { text: c.signed } })
     writeFileSync(path, Buffer.from(await (await fetch((made.output!.download_url ?? made.output!.url)!)).arrayBuffer()))
   }
-  const read = await job('/sign/translations', { model: 'iris.5.gaze', input: { data: readFileSync(path).toString('base64'), mime_type: 'video/mp4' } })
+  const read = await job('/sign/translations', {
+    model: 'iris.5.gaze',
+    input: { data: readFileSync(path).toString('base64'), mime_type: 'video/mp4' },
+  })
   kept[`${c.id}/signed`] = { text: read.text ?? '', confidence: read.confidence }
 }
 async function say(id: string, text: string): Promise<void> {
@@ -67,7 +77,8 @@ const work = [
     ...c.altered.map((a, i) => () => say(`${c.id}/altered/${i}`, a.text)),
   ]),
 ]
-const save = () => writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(kept).sort(([a], [b]) => a.localeCompare(b))), null, 1) + '\n')
+const save = () =>
+  writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(kept).sort(([a], [b]) => a.localeCompare(b))), null, 1) + '\n')
 let next = 0
 let failed = 0
 const timer = setInterval(save, 5000)

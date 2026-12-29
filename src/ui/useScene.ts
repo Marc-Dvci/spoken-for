@@ -29,12 +29,18 @@ export function useScene(scene: Scene) {
 
   const sceneTime = useCallback(() => picture.current?.currentTime ?? 0, [])
   const toClock = useCallback((t: number) => t + stops.current.filter((s) => s.at <= t).reduce((sum, s) => sum + s.length, 0), [])
-  const now = useCallback(() => toClock(sceneTime()) + (stopped.current === null ? 0 : (performance.now() - stopped.current) / 1000), [sceneTime, toClock])
+  const now = useCallback(
+    () => toClock(sceneTime()) + (stopped.current === null ? 0 : (performance.now() - stopped.current) / 1000),
+    [sceneTime, toClock],
+  )
 
-  const answer = useCallback(async (q: Question): Promise<Answer | null> => {
-    await new Promise((r) => setTimeout(r, 500))
-    return scene.answers[questionKey(q)] ?? null
-  }, [scene])
+  const answer = useCallback(
+    async (q: Question): Promise<Answer | null> => {
+      await new Promise((r) => setTimeout(r, 500))
+      return scene.answers[questionKey(q)] ?? null
+    },
+    [scene],
+  )
   const { meeting, tell, reset } = useMeeting(answer, now)
 
   const show = useCallback(
@@ -121,7 +127,10 @@ export function useScene(scene: Scene) {
   const ask = useCallback(
     (line: Line) => {
       const id = line.signed.id
-      setAsks((a) => [...a, { type: 'ask', id, kind: line.findings[0]!.kind, say: request(line.signed.text, line.findings), heard: heardFor(meeting, line) }])
+      setAsks((a) => [
+        ...a,
+        { type: 'ask', id, kind: line.findings[0]!.kind, say: request(line.signed.text, line.findings), heard: heardFor(meeting, line) },
+      ])
       setReplies((r) => ({ ...r, [id]: 'sent' }))
       tell({ type: 'ask', id })
       // The visitor can press the interpreter's button. If they don't, the interpreter does.
@@ -148,5 +157,23 @@ export function useScene(scene: Scene) {
 
   const done = useMemo(() => new Set(meeting.lines.filter((l) => l.status === 'fixed').map((l) => l.signed.id)), [meeting])
   const saying = useMemo(() => new Set(Object.keys(replies).filter((id) => replies[id] === 'saying')), [replies])
-  return { picture, meeting, hearing, signing, now, asks, replies, done, saying, resting, ended, sounds, setSounds, ask, dismiss, sayAgain, again }
+  return {
+    picture,
+    meeting,
+    hearing,
+    signing,
+    now,
+    asks,
+    replies,
+    done,
+    saying,
+    resting,
+    ended,
+    sounds,
+    setSounds,
+    ask,
+    dismiss,
+    sayAgain,
+    again,
+  }
 }

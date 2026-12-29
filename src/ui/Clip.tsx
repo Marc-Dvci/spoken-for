@@ -11,7 +11,13 @@ export function Clip({ clip, onClose }: { clip: ClipOf; onClose: () => void }) {
   }, [])
   const { from = 0, to } = clip
   return (
-    <dialog ref={dialog} className="clip" onClose={onClose} onClick={(e) => e.target === dialog.current && dialog.current.close()} aria-label={clip.title}>
+    <dialog
+      ref={dialog}
+      className="clip"
+      onClose={onClose}
+      onClick={(e) => e.target === dialog.current && dialog.current.close()}
+      aria-label={clip.title}
+    >
       <h2>{clip.title}</h2>
       <video
         ref={video}

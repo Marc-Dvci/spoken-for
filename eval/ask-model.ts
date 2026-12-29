@@ -42,4 +42,6 @@ await Promise.all(
 )
 writeFileSync(file, JSON.stringify(Object.fromEntries(Object.entries(kept).sort(([a], [b]) => a.localeCompare(b))), null, 1) + '\n')
 times.sort((a, b) => a - b)
-console.log(`${todo.length} asked, median ${Math.round(times[times.length >> 1]!)} ms, 95% under ${Math.round(times[Math.floor(times.length * 0.95)]!)} ms, no answer: ${todo.filter((i) => !kept[i.id]).length}`)
+console.log(
+  `${todo.length} asked, median ${Math.round(times[times.length >> 1]!)} ms, 95% under ${Math.round(times[Math.floor(times.length * 0.95)]!)} ms, no answer: ${todo.filter((i) => !kept[i.id]).length}`,
+)

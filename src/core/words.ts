@@ -5,23 +5,61 @@ export type Span = { text: string; index: number }
 export type Quantity = Span & { value: string; unit: string; raw: string; group: 'number' | 'day' | 'month' }
 
 const UNITS: Record<string, number> = {
-  zero: 0, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12,
-  thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, dozen: 12,
+  zero: 0,
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  seven: 7,
+  eight: 8,
+  nine: 9,
+  ten: 10,
+  eleven: 11,
+  twelve: 12,
+  thirteen: 13,
+  fourteen: 14,
+  fifteen: 15,
+  sixteen: 16,
+  seventeen: 17,
+  eighteen: 18,
+  nineteen: 19,
+  dozen: 12,
 }
 const TENS: Record<string, number> = {
-  twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
+  twenty: 20,
+  thirty: 30,
+  forty: 40,
+  fifty: 50,
+  sixty: 60,
+  seventy: 70,
+  eighty: 80,
+  ninety: 90,
 }
 const SCALES: Record<string, number> = { hundred: 100, thousand: 1000, million: 1_000_000, k: 1000 }
 const ORDINALS: Record<string, number> = {
-  first: 1, second: 2, third: 3, fourth: 4, fifth: 5, sixth: 6, seventh: 7, eighth: 8, ninth: 9, tenth: 10,
+  first: 1,
+  second: 2,
+  third: 3,
+  fourth: 4,
+  fifth: 5,
+  sixth: 6,
+  seventh: 7,
+  eighth: 8,
+  ninth: 9,
+  tenth: 10,
 }
 const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']
-const MONTHS = [
-  'january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december',
-]
+const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december']
 /** Units of time are folded into the smaller one, so "two weeks" equals "14 days". */
 const TIME: Record<string, [string, number]> = {
-  minute: ['min', 1], hour: ['min', 60], day: ['day', 1], week: ['day', 7], month: ['month', 1], year: ['month', 12],
+  minute: ['min', 1],
+  hour: ['min', 60],
+  day: ['day', 1],
+  week: ['day', 7],
+  month: ['month', 1],
+  year: ['month', 12],
 }
 
 const WORD = /[$€£]?\d[\d,]*(?:\.\d+)?(?::\d\d)?%?|[a-z]+(?:'[a-z]+)?/gi
@@ -101,7 +139,14 @@ export function quantities(text: string): Quantity[] {
       continue
     }
     if (word in ORDINALS && t[i + 1]?.text !== 'of' && word !== 'second' && word !== 'first') {
-      out.push({ text: slice(i, i), index: t[i]!.index, value: String(ORDINALS[word]), unit: '#', raw: String(ORDINALS[word]), group: 'number' })
+      out.push({
+        text: slice(i, i),
+        index: t[i]!.index,
+        value: String(ORDINALS[word]),
+        unit: '#',
+        raw: String(ORDINALS[word]),
+        group: 'number',
+      })
       continue
     }
     const article = (word === 'a' || word === 'an') && t[i + 1] !== undefined
@@ -199,7 +244,8 @@ export function ownWork(text: string): Span | null {
 /** First person singular, as the subject. */
 export const saysI = (text: string): boolean => /\b(?:I|I'm|I've|I'd|I'll|my|me|myself)\b/.test(text.replace(/[’‘]/g, "'"))
 
-const OTHERS = /\b(?:we|they|(?:the|our|my) (?:team|group|manager|boss|company|office|department|colleagues?|coworkers?)|somebody|someone|people)\b/i
+const OTHERS =
+  /\b(?:we|they|(?:the|our|my) (?:team|group|manager|boss|company|office|department|colleagues?|coworkers?)|somebody|someone|people)\b/i
 /** The subject a claim was handed to, when it is no longer "I". */
 export function otherSubject(text: string): Span | null {
   const m = OTHERS.exec(text)
@@ -219,7 +265,11 @@ const stem = (w: string): string =>
 
 /** The words that carry the content of a sentence, cut to their stems. */
 export const content = (text: string): Set<string> =>
-  new Set(tokens(text).filter((t) => !STOP.has(t.text) && !/\d/.test(t.text)).map((t) => stem(t.text)))
+  new Set(
+    tokens(text)
+      .filter((t) => !STOP.has(t.text) && !/\d/.test(t.text))
+      .map((t) => stem(t.text)),
+  )
 
 /** How much of the shorter sentence's content the other one shares, from 0 to 1. */
 export function overlap(a: string, b: string): number {

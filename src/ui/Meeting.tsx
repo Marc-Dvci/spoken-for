@@ -6,7 +6,7 @@ import { roomCode } from '../core/room.ts'
 import { heardFor, type Line } from '../core/session.ts'
 import { joinRoom, type RoomLink } from '../live/room-link.ts'
 import { Agree } from './Agree.tsx'
-import { accessCode, openSession, reportMisreading } from './api.ts'
+import { openSession, reportMisreading } from './api.ts'
 import { openCamera, openMicrophone, openTabSound } from './camera.ts'
 import { CheckList, isOpen, type Reply } from './CheckList.tsx'
 import { Clip, type ClipOf } from './Clip.tsx'
@@ -33,7 +33,7 @@ export function Meeting() {
   const tape = useRef<{ recorder: MediaRecorder; parts: Blob[]; zero: number } | null>(null)
   const tracks = useRef<MediaStreamTrack[]>([])
 
-  const address = `${location.origin}/i/${code}${accessCode() ? `?code=${encodeURIComponent(accessCode())}` : ''}`
+  const address = `${location.origin}/i/${code}`
   const qr = useMemo(() => renderSVG(address, { border: 1 }), [address])
   const running = live.state === 'on' || live.state === 'opening' || live.state === 'waiting'
   const { meeting, stop } = live
@@ -43,7 +43,6 @@ export function Meeting() {
     const room = joinRoom(
       code,
       'signer',
-      accessCode(),
       (m) => {
         if (m.type === 'here') {
           setThere(m.interpreter)
@@ -107,7 +106,13 @@ export function Meeting() {
 
   const ask = (line: Line) => {
     const id = line.signed.id
-    link.current?.send({ type: 'ask', id, kind: line.findings[0]!.kind, say: request(line.signed.text, line.findings), heard: heardFor(meeting, line) })
+    link.current?.send({
+      type: 'ask',
+      id,
+      kind: line.findings[0]!.kind,
+      say: request(line.signed.text, line.findings),
+      heard: heardFor(meeting, line),
+    })
     setReplies((r) => ({ ...r, [id]: 'sent' }))
     live.tell({ type: 'ask', id })
   }
@@ -120,7 +125,13 @@ export function Meeting() {
     const t = tape.current
     if (!t?.parts.length) return
     const src = URL.createObjectURL(new Blob(t.parts, { type: t.recorder.mimeType }))
-    setClip({ title: 'What you signed', caption: line.signed.text, src, from: Math.max(0, line.signed.start - t.zero - 0.5), to: line.signed.end - t.zero + 0.3 })
+    setClip({
+      title: 'What you signed',
+      caption: line.signed.text,
+      src,
+      from: Math.max(0, line.signed.start - t.zero - 0.5),
+      to: line.signed.end - t.zero + 0.3,
+    })
   }
   const save = () => {
     const a = document.createElement('a')
@@ -141,7 +152,11 @@ export function Meeting() {
             {meeting.lines.length ? (
               <>
                 <h1>Go over it with your interpreter while you both remember it.</h1>
-                <p>{open ? `${open} of ${meeting.lines.length} lines are still open.` : `The room heard all ${meeting.lines.length} lines as you signed them.`}</p>
+                <p>
+                  {open
+                    ? `${open} of ${meeting.lines.length} lines are still open.`
+                    : `The room heard all ${meeting.lines.length} lines as you signed them.`}
+                </p>
               </>
             ) : (
               <>
@@ -188,7 +203,8 @@ export function Meeting() {
               </label>
             </fieldset>
             <label>
-              <input type="checkbox" checked={signedBack} onChange={(e) => setSignedBack(e.target.checked)} /> Sign the room’s words back to me
+              <input type="checkbox" checked={signedBack} onChange={(e) => setSignedBack(e.target.checked)} /> Sign the room’s words back to
+              me
             </label>
             <Agree agreed={agreed} onChange={setAgreed} />
             <button disabled={!agreed || !name.trim()}>Start</button>
@@ -231,7 +247,7 @@ export function Meeting() {
             </>
           ) : (
             <>
-              <h2>{there ? 'Your interpreter is connected' : 'Your interpreter opens this on their phone'}</h2>
+              <h2>{there ? 'Your interpreter is connected' : 'For your interpreter’s phone'}</h2>
               {there ? (
                 <div className="phone small">
                   <p>They see what you ask for, and nothing else.</p>

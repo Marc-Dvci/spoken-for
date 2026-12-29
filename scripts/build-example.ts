@@ -63,7 +63,11 @@ const corrections: Record<string, Correction> = {}
 for (const [n, [at, seconds]] of Object.entries(raw.correctionsAt)) {
   const mine: Item[] = said
     .filter((i) => i.t >= at && i.t < at + seconds + 2 && (i.kind === 'hearing' || i.kind === 'heard'))
-    .map((i) => (i.kind === 'heard' ? { ...i, t: i.t - at, line: { ...i.line, start: i.line.start - at, end: i.line.end - at } } : { ...i, t: i.t - at }))
+    .map((i) =>
+      i.kind === 'heard'
+        ? { ...i, t: i.t - at, line: { ...i.line, start: i.line.start - at, end: i.line.end - at } }
+        : { ...i, t: i.t - at },
+    )
   corrections[meeting.lines[Number(n)]!.signed.id] = { sound: `again-${n}.mp3`, seconds, items: mine }
 }
 
@@ -75,6 +79,19 @@ meeting.lines.forEach((l, n) => {
 })
 
 const scene: Scene = { seconds: SECONDS, items, answers, corrections, signedBack }
-writeFileSync('public/example/scene.json', JSON.stringify(scene, (_, v: unknown) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v)))
-for (const l of meeting.lines) console.log(l.status.padEnd(7), l.signed.start.toFixed(1), l.signed.end.toFixed(1), l.signed.text, '|', heardFor(meeting, l), '|', JSON.stringify(l.findings))
+writeFileSync(
+  'public/example/scene.json',
+  JSON.stringify(scene, (_, v: unknown) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v)),
+)
+for (const l of meeting.lines)
+  console.log(
+    l.status.padEnd(7),
+    l.signed.start.toFixed(1),
+    l.signed.end.toFixed(1),
+    l.signed.text,
+    '|',
+    heardFor(meeting, l),
+    '|',
+    JSON.stringify(l.findings),
+  )
 console.log(Object.keys(corrections), signedBack)

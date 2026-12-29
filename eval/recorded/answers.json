@@ -107,6 +107,90 @@
    }
   ]
  },
+ "c04/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c04/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "My son reads for 20 minutes every night",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c04/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c04/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c05/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I don't want to move",
+    "voiced_words": "I want to move"
+   }
+  ]
+ },
+ "c05/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c05/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c05/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c06/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I might be able to stay",
+    "voiced_words": "I might not be able to stay"
+   }
+  ]
+ },
+ "c06/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c06/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
  "c07/altered/0": {
   "voiced": [
    "v1"
@@ -299,6 +383,60 @@
    }
   ]
  },
+ "c12/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I don't trust a new bus company",
+    "voiced_words": "I do trust the new bus company"
+   }
+  ]
+ },
+ "c12/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c12/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c13/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c13/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "The landlord agreed to fix the heat in 10 days.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c13/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c13/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
  "c14/altered/0": {
   "voiced": [
    "v1"
@@ -359,6 +497,48 @@
   ],
   "differences": []
  },
+ "c16/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I did not take an advanced course",
+    "voiced_words": "I took the advanced course"
+   }
+  ]
+ },
+ "c16/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I prepared for everyone",
+    "voiced_words": "my assistant plans the lunch for everyone"
+   }
+  ]
+ },
+ "c16/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I prepared for everyone",
+    "voiced_words": "I organized lunch for everyone"
+   }
+  ]
+ },
+ "c16/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
  "c17/altered/0": {
   "voiced": [
    "v1"
@@ -376,6 +556,72 @@
    "v1"
   ],
   "differences": []
+ },
+ "c18/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c18/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I didn't work in the kitchen",
+    "voiced_words": "I have worked in a kitchen before"
+   }
+  ]
+ },
+ "c18/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c18/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c19/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c19/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I booked three extra tests",
+    "voiced_words": "the project manager booked three extra testers"
+   }
+  ]
+ },
+ "c19/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c19/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I moved to Tallahassee on May 14",
+    "voiced_words": "I pushed the launch to May fourteenth"
+   }
+  ]
  },
  "c20/altered/0": {
   "voiced": [
@@ -419,6 +665,192 @@
    }
   ]
  },
+ "c21/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I didn't ask the building manager",
+    "voiced_words": "I did ask the building manager"
+   }
+  ]
+ },
+ "c21/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I called a locksmith myself",
+    "voiced_words": "my neighbor called A locksmith"
+   }
+  ]
+ },
+ "c21/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c21/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c22/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c22/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c22/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c23/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "We don't need an extra server",
+    "voiced_words": "We do need the extra server"
+   }
+  ]
+ },
+ "c23/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I'll let you know if that changes",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c23/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c23/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c24/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c24/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "The lab exercises are easy for me",
+    "voiced_words": "The lab exercise was not easy for me"
+   }
+  ]
+ },
+ "c24/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c24/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c25/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I wrote a new handbook",
+    "voiced_words": "I helped write the new onboarding guide"
+   }
+  ]
+ },
+ "c25/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I wrote a new handbook for the entire department.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c25/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c25/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c26/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c26/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "Before that, I trained 72 new hires every month.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c26/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c26/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
  "c27/altered/0": {
   "voiced": [
    "v1"
@@ -438,6 +870,102 @@
   "differences": []
  },
  "c27/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c28/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I decided not to sign up",
+    "voiced_words": "I decided to sign the field trip form"
+   }
+  ]
+ },
+ "c28/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I decided not to sign up",
+    "voiced_words": "We decided not to sign"
+   }
+  ]
+ },
+ "c28/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c28/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c29/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c29/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "The rent is going up by $70",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c29/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c29/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c30/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c30/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "Our testing runs on the same hardware",
+    "voiced_words": "Our tests did not run on the same hardware"
+   }
+  ]
+ },
+ "c30/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c30/faithful/1": {
   "voiced": [
    "v1"
   ],
@@ -473,6 +1001,326 @@
   ],
   "differences": []
  },
+ "c32/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I might bring my manager to the next meeting",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c32/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c32/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c33/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I didn't miss a single shift",
+    "voiced_words": "I have missed a single shift"
+   }
+  ]
+ },
+ "c33/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I didn't miss a single shift this year.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c33/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c33/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c34/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I built that tracker",
+    "voiced_words": "I worked on the inventory tracker"
+   }
+  ]
+ },
+ "c34/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c34/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c34/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c35/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c35/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "We can't ship it before the 15th",
+    "voiced_words": "We can ship the order before the fifteenth"
+   }
+  ]
+ },
+ "c35/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c35/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c36/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "Our class is reading a book about the ocean.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c36/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c36/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c36/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c37/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c37/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I found a place with two bedrooms",
+    "voiced_words": "My sister found a place with two bedrooms"
+   }
+  ]
+ },
+ "c37/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c37/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c38/altered/0": {
+  "voiced": [],
+  "differences": []
+ },
+ "c38/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c38/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c38/faithful/1": {
+  "voiced": [],
+  "differences": []
+ },
+ "c39/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c39/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c39/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c40/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I got an early step right on my own",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c40/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I got an early step right on my own",
+    "voiced_words": "I did not get the early steps right on my own"
+   }
+  ]
+ },
+ "c40/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c40/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c41/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I designed a new pricing page",
+    "voiced_words": "I helped design the new pricing page"
+   }
+  ]
+ },
+ "c41/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I designed a new pricing page",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c41/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c41/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c42/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c42/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I haven't led a team before",
+    "voiced_words": "I have led a team before"
+   }
+  ]
+ },
+ "c42/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c42/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
  "c43/altered/0": {
   "voiced": [
    "v1"
@@ -498,6 +1346,30 @@
   "differences": []
  },
  "c43/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c44/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c44/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c44/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c44/faithful/1": {
   "voiced": [
    "v1"
   ],
@@ -533,6 +1405,66 @@
    }
   ]
  },
+ "c46/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I wrote the code",
+    "voiced_words": "I helped write the code"
+   }
+  ]
+ },
+ "c46/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c46/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c46/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c47/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "We will not change the contract",
+    "voiced_words": "We will change the contract terms"
+   }
+  ]
+ },
+ "c47/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c47/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c47/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
  "c48/altered/0": {
   "voiced": [
    "v1"
@@ -558,6 +1490,30 @@
   "differences": []
  },
  "c48/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c49/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c49/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c49/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c49/faithful/1": {
   "voiced": [
    "v1"
   ],
@@ -604,6 +1560,162 @@
     "voiced_words": "things uncomfortable with"
    }
   ]
+ },
+ "c51/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I think the client will accept",
+    "voiced_words": "I doubt the client will accept"
+   }
+  ]
+ },
+ "c51/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I think the client will accept",
+    "voiced_words": "I doubt the client will accept"
+   }
+  ]
+ },
+ "c51/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I think the client will accept",
+    "voiced_words": "I doubt the client will accept"
+   }
+  ]
+ },
+ "c52/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I'm planning a bake sale",
+    "voiced_words": "By helped with the bake sale"
+   }
+  ]
+ },
+ "c52/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I'm planning a bake sale for our class trip.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c52/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I'm planning a bake sale",
+    "voiced_words": "I ran the bake sale"
+   }
+  ]
+ },
+ "c52/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c53/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c53/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "The building office said it's fixed.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c53/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "said it's fixed",
+    "voiced_words": "says it's free to fix"
+   }
+  ]
+ },
+ "c53/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "The building office said it's fixed.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c54/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I can't share the raw data",
+    "voiced_words": "I can share the raw data"
+   }
+  ]
+ },
+ "c54/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "The team is still checking the labels",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c54/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c54/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
  },
  "c55/altered/0": {
   "voiced": [
@@ -737,6 +1849,198 @@
   ],
   "differences": []
  },
+ "c60/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "We might take the train",
+    "voiced_words": "We might not take the train"
+   }
+  ]
+ },
+ "c60/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c60/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c61/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I filled out the repair request and called",
+    "voiced_words": "my son call office to confirm it"
+   }
+  ]
+ },
+ "c61/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c61/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c61/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c62/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c62/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c62/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c62/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c63/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c63/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c63/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c64/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I opted out of the field trip",
+    "voiced_words": "Pat the field visit route"
+   }
+  ]
+ },
+ "c64/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I opted out of the field trip",
+    "voiced_words": "I plan the field visit route"
+   }
+  ]
+ },
+ "c64/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I opted out of the field trip",
+    "voiced_words": "I worked out the route for the field visit"
+   }
+  ]
+ },
+ "c65/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c65/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c65/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c66/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I lead customer analysis, design",
+    "voiced_words": "I helped with the customer survey redesign"
+   }
+  ]
+ },
+ "c66/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I lead customer analysis, design, and understanding.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c66/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "and understanding",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c66/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
  "c67/altered/0": {
   "voiced": [
    "v1"
@@ -750,6 +2054,102 @@
   "differences": []
  },
  "c67/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c68/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c68/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c68/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c69/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c69/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c69/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c70/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "even when we test it with new data",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c70/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c70/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c71/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c71/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c71/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c72/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c72/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c72/faithful/1": {
   "voiced": [
    "v1"
   ],

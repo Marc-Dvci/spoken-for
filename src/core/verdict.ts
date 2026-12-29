@@ -5,7 +5,11 @@ import { negations, overlap, plain, reduced, saysI } from './words.ts'
 /** What a language model proposes for one signed line. Nothing in it is trusted until `accept` has checked it. */
 export type Proposal = { kind: string; signed_words?: string; voiced_words?: string }
 
-const squash = (s: string): string => plain(s).replace(/[^a-z0-9$%:' ]+/g, ' ').replace(/\s+/g, ' ').trim()
+const squash = (s: string): string =>
+  plain(s)
+    .replace(/[^a-z0-9$%:' ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
 const quoted = (words: string | undefined, text: string): boolean => {
   const w = squash(words ?? '')
   return w.length > 0 && ` ${squash(text)} `.includes(` ${w} `)

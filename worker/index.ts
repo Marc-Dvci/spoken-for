@@ -8,14 +8,16 @@ export { Room } from './room.ts'
 
 const SIGN_SPEAK = 'https://api.sign-speak.com/v1'
 
-/** The three ways the app opens a live session, and the longest each may last. */
+/** The ways the app opens a live session, and the longest each may last. */
 const SESSIONS = {
   // A meeting: read continuously, line by line, while the room is heard in the same call.
-  meeting: { minutes: 10, slr: { model: 'iris.5.gaze', fps: 30, continuous: true, sign_activity_detection: { enabled: true, autotrigger: false } } },
-  // The example scene, sent through the API again on request.
-  example: { minutes: 1, slr: { model: 'iris.5.gaze', fps: 30, continuous: true, sign_activity_detection: { enabled: true, autotrigger: false } } },
-  // One sentence at a time, between a start and a stop.
+  meeting: {
+    minutes: 10,
+    slr: { model: 'iris.5.gaze', fps: 30, continuous: true, sign_activity_detection: { enabled: true, autotrigger: false } },
+  },
+  // One sentence at a time, between a start and a stop: by the visitor, or by the sample signer.
   alone: { minutes: 1, slr: { model: 'iris.5.gaze', fps: 30 } },
+  sample: { minutes: 1, slr: { model: 'iris.5.gaze', fps: 30 } },
 } as const
 type Mode = keyof typeof SESSIONS
 
@@ -29,16 +31,14 @@ const refuse = (status: number, code: string, message: string): Response => json
 export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url)
-    if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request)
-    if (env.ACCESS_CODE && url.pathname !== '/api/health' && !hasCode(request, url, env.ACCESS_CODE))
-      return refuse(401, 'access_code', 'This page is not open yet.')
     const route = `${request.method} ${url.pathname}`
     try {
       if (request.method === 'POST') {
         const { success } = await env.LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? 'local' })
         if (!success) return refuse(429, 'slow_down', 'Too many requests. Wait a minute.')
       }
-      if (route === 'GET /api/health') return json({ status: 'ok', live: Boolean(env.SIGN_SPEAK_API_KEY), meaning: Boolean(env.MODEL_API_KEY) })
+      if (route === 'GET /api/health')
+        return json({ status: 'ok', live: Boolean(env.SIGN_SPEAK_API_KEY), meaning: Boolean(env.MODEL_API_KEY) })
       if (route === 'POST /api/session') return await openSession(request, env)
       if (route === 'POST /api/meaning') return await readMeaning(request, env)
       if (route === 'POST /api/speech') return await speak(request, env)
@@ -51,10 +51,6 @@ export default {
     return refuse(404, 'not_found', 'No such address.')
   },
 } satisfies ExportedHandler<Env>
-
-function hasCode(request: Request, url: URL, code: string): boolean {
-  return request.headers.get('X-Access-Code') === code || url.searchParams.get('code') === code
-}
 
 async function body(request: Request): Promise<Record<string, unknown>> {
   const text = await request.text()
@@ -80,7 +76,7 @@ async function openSession(request: Request, env: Env): Promise<Response> {
   if (!env.SIGN_SPEAK_API_KEY) return refuse(503, 'no_key', 'Live reading needs a Sign-Speak key on the server.')
   const { mode, agreed, signedBack } = await body(request)
   if (typeof mode !== 'string' || !(mode in SESSIONS)) return refuse(400, 'mode', 'Unknown kind of session.')
-  if (mode !== 'example' && agreed !== true) return refuse(400, 'agreement', "Agree to Sign-Speak's terms first.")
+  if (mode !== 'sample' && agreed !== true) return refuse(400, 'agreement', "Agree to Sign-Speak's terms first.")
   const { minutes, slr } = SESSIONS[mode as Mode]
   const visitor = request.headers.get('CF-Connecting-IP') ?? 'local'
   const meter = env.METER.get(env.METER.idFromName('all'))
@@ -89,12 +85,17 @@ async function openSession(request: Request, env: Env): Promise<Response> {
     return refuse(
       429,
       left.reason ?? 'day',
-      left.reason === 'visitor' ? 'You have used your live minutes for today.' : "Today's live minutes are used up. They start again at midnight UTC.",
+      left.reason === 'visitor'
+        ? 'You have used your live minutes for today.'
+        : "Today's live minutes are used up. They start again at midnight UTC.",
     )
   const r = await signSpeak(
     env,
     '/realtime/client_secrets',
-    { expires_after_seconds: 120, session: signedBack === true ? { modalities: ['slr', 'asr', 'slg'], slr, slg: AVATAR } : { modalities: ['slr', 'asr'], slr } },
+    {
+      expires_after_seconds: 120,
+      session: signedBack === true ? { modalities: ['slr', 'asr', 'slg'], slr, slg: AVATAR } : { modalities: ['slr', 'asr'], slr },
+    },
     { 'Sign-Speak-Beta': 'slr-continuous, sign-activity-detection' },
   )
   if (!r.ok) {
@@ -110,7 +111,8 @@ async function readMeaning(request: Request, env: Env): Promise<Response> {
   if (!env.MODEL_API_KEY) return refuse(503, 'no_model', 'No model is set up. The fixed rules still run.')
   const { signed, heard } = await body(request)
   const lines = readLines(heard)
-  if (typeof signed !== 'string' || !signed || signed.length > 600 || !lines) return refuse(400, 'lines', 'Send one signed line and up to 12 heard lines.')
+  if (typeof signed !== 'string' || !signed || signed.length > 600 || !lines)
+    return refuse(400, 'lines', 'Send one signed line and up to 12 heard lines.')
   const r = await fetch(`${env.MODEL_URL}/chat/completions`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.MODEL_API_KEY}`, 'Content-Type': 'application/json' },
@@ -158,7 +160,8 @@ async function reportMisreading(request: Request, env: Env): Promise<Response> {
   if (!env.SIGN_SPEAK_API_KEY) return refuse(503, 'no_key', 'Feedback needs a Sign-Speak key on the server.')
   const { segment, correction } = await body(request)
   if (typeof segment !== 'string' || !/^seg_[A-Za-z0-9]{1,80}$/.test(segment)) return refuse(400, 'segment', 'Unknown line.')
-  if (typeof correction !== 'string' || !correction.trim() || correction.length > 300) return refuse(400, 'correction', 'Write up to 300 characters.')
+  if (typeof correction !== 'string' || !correction.trim() || correction.length > 300)
+    return refuse(400, 'correction', 'Write up to 300 characters.')
   const r = await signSpeak(env, '/feedback', { segment_id: segment, rating: 'bad', correction: correction.trim() })
   return r.ok ? json({ ok: true }) : refuse(502, 'sign_speak', 'Sign-Speak did not take the correction.')
 }

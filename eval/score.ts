@@ -12,7 +12,11 @@ export function score(set: string, withModel: boolean): Score {
   const altered = all.filter((v) => v.kind)
   const faithful = all.filter((v) => !v.kind)
   const count = (vs: typeof all): [number, number] => [vs.filter((v) => v.found.length).length, vs.length]
-  return { caught: Object.fromEntries(KINDS.map((k) => [k, count(altered.filter((v) => v.kind === k))])), all: count(altered), false: count(faithful) }
+  return {
+    caught: Object.fromEntries(KINDS.map((k) => [k, count(altered.filter((v) => v.kind === k))])),
+    all: count(altered),
+    false: count(faithful),
+  }
 }
 if (process.argv[1]?.endsWith('score.ts')) {
   for (const withModel of [false, true]) {
@@ -24,6 +28,9 @@ if (process.argv[1]?.endsWith('score.ts')) {
   if (process.argv.includes('--list'))
     for (const i of items().filter((i) => i.set === which)) {
       const v = verdict(i, model[i.id] ?? null, true)
-      if (Boolean(v.found.length) !== Boolean(v.kind)) console.log(`\n${v.kind ? `MISSED ${v.kind}` : `FALSE ${v.found}`} ${v.id}\n  script ${v.script}\n  read   ${v.signed}\n  heard  ${v.voiced}\n  model  ${JSON.stringify(model[i.id])}`)
+      if (Boolean(v.found.length) !== Boolean(v.kind))
+        console.log(
+          `\n${v.kind ? `MISSED ${v.kind}` : `FALSE ${v.found}`} ${v.id}\n  script ${v.script}\n  read   ${v.signed}\n  heard  ${v.voiced}\n  model  ${JSON.stringify(model[i.id])}`,
+        )
     }
 }

@@ -1,5 +1,6 @@
 import type { Signed, Voiced } from '../core/types.ts'
 import type { Segment, Stamped } from './events.ts'
+import { sentences } from './sentences.ts'
 
 /** Seconds between the end of a spoken line and the moment its final text arrives, measured on live calls. */
 export const HEARING_DELAY = 0.75
@@ -7,6 +8,8 @@ export const HEARING_DELAY = 0.75
 export const NOTICING_DELAY = 1.7
 /** Below this length a "line" of signing is a scrap of movement: IRIS 5 tends to invent a sentence for it. */
 export const SHORTEST_LINE = 0.9
+/** Seconds to wait for the rest of an unfinished sentence once the hands are down. */
+export const PATIENCE = 7
 
 export type Reading = {
   /** Lines IRIS 5 has locked. Earlier drafts are never shown: they can say something else entirely. */
@@ -46,6 +49,8 @@ export class Reader {
   private soundLag = Infinity
   private tight = new Map<string, number>()
   private handsUp: number[] = []
+  private locked: Segment[] = []
+  private complete = false
 
   take(e: Stamped): Reading {
     const r = this.reading
@@ -64,17 +69,23 @@ export class Reader {
         this.stretch++
         this.tight.clear()
         this.handsUp = []
+        this.locked = []
+        this.complete = false
         return r
       case 'slr.stopped':
         return this.set({ signing: false, signingSince: null })
       case 'sign_activity_detection.activity':
         if (e.state === 'signing') this.handsUp.push(e.t - NOTICING_DELAY - this.signZero)
-        return this.set({ signing: e.state === 'signing', signingSince: e.state === 'signing' ? e.t : null })
+        this.set({ signing: e.state === 'signing', signingSince: e.state === 'signing' ? e.t : null })
+        return this.set({ signed: this.lines(e.t) })
       case 'slr.transcript.delta':
       case 'slr.transcript.done': {
         for (const s of e.segments) if (s.status === 'finalizing') this.tight.set(s.end.toFixed(1), s.start)
-        const locked = e.segments.filter((s) => (e.type === 'slr.transcript.done' || s.status === 'final') && s.text.trim())
-        return this.set({ signed: [...this.earlier, ...locked.flatMap((s) => this.signedLine(s))] })
+        this.locked = e.segments.filter(
+          (s) => (e.type === 'slr.transcript.done' || s.status === 'final') && s.end - s.start >= SHORTEST_LINE,
+        )
+        this.complete = e.type === 'slr.transcript.done'
+        return this.set({ signed: this.lines(e.t) })
       }
       case 'asr.transcript.delta':
         return this.set({ hearing: e.text })
@@ -86,20 +97,42 @@ export class Reader {
         this.soundLag = Math.min(this.soundLag, e.t - last.end)
         const zero = this.soundLag - HEARING_DELAY
         const line = { id: e.item_id, text: e.text.trim(), start: first.start + zero, end: last.end + zero }
-        return this.set({ hearing: '', heard: [...r.heard.filter((h) => h.id !== line.id), line] })
+        const signed = this.lines(e.t)
+        return this.set({
+          hearing: '',
+          heard: [...r.heard.filter((h) => h.id !== line.id), line],
+          ...(signed.length === r.signed.length ? {} : { signed }),
+        })
       }
       default:
         return r
     }
   }
 
-  private signedLine(s: Segment): Signed[] {
-    // A locked line is dated from the end of the one before it, rest included. The draft just before the lock, or the moment the hands
-    // came up, tells when the signing really started.
-    const raised = this.handsUp.find((t) => t > s.start && t < s.end - SHORTEST_LINE)
-    const start = Math.max(s.start, this.tight.get(s.end.toFixed(1)) ?? raised ?? s.start)
-    if (s.end - s.start < SHORTEST_LINE) return []
-    return [{ id: `${this.stretch}-${s.start.toFixed(1)}`, start: start + this.signZero, end: s.end + this.signZero, text: s.text.trim(), segment: s.id }]
+  /** Every signed sentence so far, on the clock of the call. */
+  private lines(now: number): Signed[] {
+    const last = this.locked.at(-1)
+    const waited = last !== undefined && !this.reading.signing && now > last.end + this.signZero + PATIENCE
+    const segments = this.locked.map((s) => ({ ...s, start: this.raised(s) }))
+    return [
+      ...this.earlier,
+      ...sentences(segments, this.complete || waited).map((s) => ({
+        id: `${this.stretch}-${s.segment}-${s.text.length}`,
+        start: s.start + this.signZero,
+        end: s.end + this.signZero,
+        text: s.text,
+        segment: s.segment,
+      })),
+    ]
+  }
+
+  /**
+   * A locked segment is dated from the end of the one before it, rest included. The draft just before the lock, or the moment the hands
+   * came up, tells when the signing really started.
+   */
+  private raised(s: Segment): number {
+    const hands = this.handsUp.find((t) => t > s.start && t < s.end - SHORTEST_LINE)
+    return Math.max(s.start, this.tight.get(s.end.toFixed(1)) ?? hands ?? s.start)
   }
 
   private set(change: Partial<Reading>): Reading {
