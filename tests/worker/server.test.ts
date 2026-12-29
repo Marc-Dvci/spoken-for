@@ -134,7 +134,7 @@ describe('reading the meaning', () => {
     const e = env()
     counters.length = 0
     await send('/api/meaning', lines, e)
-    expect(counters).toEqual(['questions'])
+    expect(counters).toEqual(['questions-apac'])
     expect(meter.take).toHaveBeenCalledWith('203.0.113.7', 1, 2000, true)
     calls = []
     meter.take.mockResolvedValue({ ok: false, reason: 'day' })
