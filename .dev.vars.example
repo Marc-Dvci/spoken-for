@@ -1,0 +1,7 @@
+# Copy to .dev.vars for local work. Without them the example still plays.
+# A secret key from https://client.sign-speak.com
+SIGN_SPEAK_API_KEY=
+# A key for the OpenAI-compatible endpoint in wrangler.jsonc (MODEL_URL, MODEL_NAME)
+MODEL_API_KEY=
+# Optional: a word visitors must have in ?code=... before anything live opens
+ACCESS_CODE=

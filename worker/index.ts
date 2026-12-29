@@ -19,6 +19,9 @@ const SESSIONS = {
 } as const
 type Mode = keyof typeof SESSIONS
 
+/** With speech recognition and the avatar in one session, the avatar signs what the room hears, as it is heard. */
+const AVATAR = { model: 'slg.3.sm', avatar: 'v2-subject-3', quality: 'veryfast' } as const
+
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}): Response =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } })
 const refuse = (status: number, code: string, message: string): Response => json({ error: { code, message } }, status)
@@ -39,6 +42,7 @@ export default {
       if (route === 'POST /api/session') return await openSession(request, env)
       if (route === 'POST /api/meaning') return await readMeaning(request, env)
       if (route === 'POST /api/speech') return await speak(request, env)
+      if (route === 'POST /api/misreading') return await reportMisreading(request, env)
       if (request.method === 'GET' && url.pathname.startsWith('/api/room/')) return joinRoom(request, url, env)
     } catch (error) {
       console.error(route, error instanceof Error ? error.message : error)
@@ -74,7 +78,7 @@ const signSpeak = (env: Env, path: string, payload: unknown, headers: Record<str
 /** Mints a one-use secret for one live call. The key itself never leaves the server. */
 async function openSession(request: Request, env: Env): Promise<Response> {
   if (!env.SIGN_SPEAK_API_KEY) return refuse(503, 'no_key', 'Live reading needs a Sign-Speak key on the server.')
-  const { mode, agreed } = await body(request)
+  const { mode, agreed, signedBack } = await body(request)
   if (typeof mode !== 'string' || !(mode in SESSIONS)) return refuse(400, 'mode', 'Unknown kind of session.')
   if (mode !== 'example' && agreed !== true) return refuse(400, 'agreement', "Agree to Sign-Speak's terms first.")
   const { minutes, slr } = SESSIONS[mode as Mode]
@@ -90,7 +94,7 @@ async function openSession(request: Request, env: Env): Promise<Response> {
   const r = await signSpeak(
     env,
     '/realtime/client_secrets',
-    { expires_after_seconds: 120, session: { modalities: ['slr', 'asr'], slr } },
+    { expires_after_seconds: 120, session: signedBack === true ? { modalities: ['slr', 'asr', 'slg'], slr, slg: AVATAR } : { modalities: ['slr', 'asr'], slr } },
     { 'Sign-Speak-Beta': 'slr-continuous, sign-activity-detection' },
   )
   if (!r.ok) {
@@ -147,6 +151,16 @@ async function speak(request: Request, env: Env): Promise<Response> {
   const r = await signSpeak(env, '/audio/speech', { input: text, voice: 'default-female' })
   if (!r.ok) return refuse(502, 'sign_speak', 'The voice did not answer.')
   return new Response(r.body, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } })
+}
+
+/** Passes the signer's own wording to Sign-Speak as feedback on the segment it misread. */
+async function reportMisreading(request: Request, env: Env): Promise<Response> {
+  if (!env.SIGN_SPEAK_API_KEY) return refuse(503, 'no_key', 'Feedback needs a Sign-Speak key on the server.')
+  const { segment, correction } = await body(request)
+  if (typeof segment !== 'string' || !/^seg_[A-Za-z0-9]{1,80}$/.test(segment)) return refuse(400, 'segment', 'Unknown line.')
+  if (typeof correction !== 'string' || !correction.trim() || correction.length > 300) return refuse(400, 'correction', 'Write up to 300 characters.')
+  const r = await signSpeak(env, '/feedback', { segment_id: segment, rating: 'bad', correction: correction.trim() })
+  return r.ok ? json({ ok: true }) : refuse(502, 'sign_speak', 'Sign-Speak did not take the correction.')
 }
 
 function joinRoom(request: Request, url: URL, env: Env): Response | Promise<Response> {

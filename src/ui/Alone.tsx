@@ -1,0 +1,258 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { headline } from '../core/ask.ts'
+import { heardFor } from '../core/session.ts'
+import { twist, type Twist } from '../core/twist.ts'
+import { Agree } from './Agree.tsx'
+import { openSession, speech } from './api.ts'
+import { filmTrack, openCamera } from './camera.ts'
+import { Live } from './Live.tsx'
+import { Marked } from './Marked.tsx'
+import { problem, useLive } from './useLive.ts'
+
+type Step = 'choose' | 'ready' | 'signing' | 'reading' | 'speaking' | 'guess' | 'answer'
+
+const SAMPLES = [
+  ['two', 'I finished the report in two weeks.'],
+  ['move', 'I do not want to move to another team.'],
+  ['camp', 'I planned the summer camp for the children.'],
+] as const
+
+/** One signed sentence, said aloud by the app with one thing changed on the way. It shows what signing through a voice is like. */
+export function Alone() {
+  const live = useLive()
+  const [step, setStep] = useState<Step>('choose')
+  const [agreed, setAgreed] = useState(false)
+  const [camera, setCamera] = useState<MediaStream | null>(null)
+  const [sample, setSample] = useState<string | null>(null)
+  const [said, setSaid] = useState<Twist | null>(null)
+  const [guess, setGuess] = useState<boolean | null>(null)
+  const [note, setNote] = useState<string | null>(null)
+  const film = useRef<HTMLVideoElement>(null)
+  const audio = useRef<{ context: AudioContext; out: MediaStreamAudioDestinationNode } | null>(null)
+  const cleanup = useRef<(() => void)[]>([])
+
+  const close = useCallback(() => {
+    live.stop()
+    cleanup.current.splice(0).forEach((f) => f())
+    void audio.current?.context.close()
+    audio.current = null
+  }, [live])
+  const closing = useRef(close)
+  useEffect(() => {
+    closing.current = close
+  })
+  useEffect(() => () => closing.current(), [])
+
+  const signed = live.meeting.lines.at(-1)
+  const finished = live.reading.signed.length > 0
+
+  const speak = useCallback(async (text: string) => {
+    const t = twist(text, Math.random)
+    setSaid(t)
+    setStep('speaking')
+    try {
+      const { context, out } = audio.current!
+      const sound = await context.decodeAudioData(await speech(t.text))
+      const source = context.createBufferSource()
+      source.buffer = sound
+      // The visitor's speakers and the call's microphone get the same sound, so speech recognition really hears it.
+      source.connect(context.destination)
+      source.connect(out)
+      source.onended = () => setStep('guess')
+      source.start()
+    } catch (e) {
+      setNote(problem(e))
+      setStep('ready')
+    }
+  }, [])
+
+  // The signed line arrives once recognition stops: that is when the voice speaks.
+  useEffect(() => {
+    if (step === 'reading' && finished && signed) void speak(signed.signed.text)
+  }, [step, finished, signed, speak])
+  useEffect(() => {
+    if (step !== 'reading' || finished) return
+    const timer = setTimeout(() => {
+      close()
+      setNote('IRIS 5 could not read that one. Keep your face and both hands in the picture, and sign it again.')
+      setStep('ready')
+    }, 14_000)
+    return () => clearTimeout(timer)
+  }, [step, finished, close])
+
+  const chooseCamera = async () => {
+    try {
+      setCamera(await openCamera())
+      setSample(null)
+      setStep('ready')
+      setNote(null)
+    } catch (e) {
+      setNote(problem(e))
+    }
+  }
+
+  const begin = async () => {
+    setNote(null)
+    setSaid(null)
+    setGuess(null)
+    const context = new AudioContext()
+    const out = context.createMediaStreamDestination()
+    audio.current = { context, out }
+    let picture = camera?.getVideoTracks()[0]
+    if (sample && film.current) {
+      const f = filmTrack(film.current)
+      cleanup.current.push(f.stop)
+      picture = f.track
+      film.current.currentTime = 0
+      film.current.pause()
+    }
+    if (!picture) return
+    setStep('signing')
+    const call = await live.start(() => openSession('alone', agreed), picture, out.stream.getAudioTracks()[0]!)
+    if (!call) return setStep('ready')
+    call.send({ type: 'slr.start' })
+    if (sample && film.current) {
+      film.current.onended = () => finish()
+      void film.current.play()
+    }
+  }
+  const finish = () => {
+    setTimeout(() => {
+      live.call.current?.send({ type: 'slr.stop' })
+      setStep('reading')
+    }, 350)
+  }
+  const again = () => {
+    close()
+    setStep('ready')
+    setSaid(null)
+    setGuess(null)
+  }
+
+  const right = said ? (said.kind === null) === guess : false
+  const heard = signed ? heardFor(live.meeting, signed) || live.reading.heard.map((h) => h.text).join(' ') : ''
+
+  return (
+    <>
+      <header className="top">
+        <div>
+          <h1>Sign one sentence. The app says it aloud, and it may change something on the way.</h1>
+          <p>Hearing people in a meeting only get the voice. Here you find out what it said.</p>
+        </div>
+      </header>
+      <section className="solo">
+        <div className="picture">
+          {sample ? (
+            <video ref={film} src={`/samples/${sample}.mp4`} muted playsInline preload="auto" aria-label="The sample signer" />
+          ) : camera ? (
+            <Live stream={camera} label="Your camera" mirror />
+          ) : (
+            <video src="/example/resting.mp4" muted loop autoPlay playsInline aria-hidden="true" />
+          )}
+          {step === 'signing' && <span className="state on">{live.state === 'on' ? 'Reading' : 'Connecting'}</span>}
+        </div>
+        <div className="solo-side" aria-live="polite">
+          {step === 'choose' && (
+            <>
+              <Agree agreed={agreed} onChange={setAgreed} />
+              <div className="choice">
+                <button disabled={!agreed} onClick={() => void chooseCamera()}>
+                  Use my camera
+                </button>
+              </div>
+              <h2>Or let the sample signer sign one of these</h2>
+              <ul className="samples">
+                {SAMPLES.map(([id, text]) => (
+                  <li key={id}>
+                    <button
+                      className="soft"
+                      disabled={!agreed}
+                      onClick={() => {
+                        setSample(id)
+                        setCamera(null)
+                        setStep('ready')
+                      }}
+                    >
+                      {text}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {step === 'ready' && (
+            <>
+              <p className="loud">{sample ? 'The sample signer is ready.' : 'Sign one sentence, with a number or a “not” in it if you like.'}</p>
+              <div className="choice">
+                <button onClick={() => void begin()}>{sample ? 'Sign it' : 'Start signing'}</button>
+                <button className="soft" onClick={() => setStep('choose')}>
+                  Choose something else
+                </button>
+              </div>
+            </>
+          )}
+          {step === 'signing' && (
+            <>
+              <p className="loud">{live.state === 'on' ? 'Sign now.' : live.state === 'waiting' ? 'Waiting for a free place…' : 'Opening the session…'}</p>
+              {!sample && (
+                <div className="choice">
+                  <button disabled={live.state !== 'on'} onClick={finish}>
+                    I’m done
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+          {step === 'reading' && <p className="loud">IRIS 5 is reading it…</p>}
+          {step === 'speaking' && <p className="loud">The app is speaking for you.</p>}
+          {step === 'guess' && (
+            <>
+              <p className="loud">Did it say what you signed?</p>
+              <div className="choice">
+                {(
+                  [
+                    [true, 'Yes, the same'],
+                    [false, 'No, something changed'],
+                  ] as const
+                ).map(([value, name]) => (
+                  <button
+                    key={name}
+                    className="soft"
+                    onClick={() => {
+                      setGuess(value)
+                      setStep('answer')
+                    }}
+                  >
+                    {name}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+          {step === 'answer' && signed && (
+            <>
+              <p className="loud">
+                <Marked text={heard || said!.text} findings={signed.findings} side="voicedWords" />
+              </p>
+              <p>
+                <strong>{signed.findings.length ? headline(signed.findings) : 'The room heard it as you signed it.'}</strong>
+              </p>
+              <p>
+                IRIS 5 read your signing as <span className="hand">{signed.signed.text}</span>
+              </p>
+              <p className="none">{right ? 'You were right.' : 'With only the voice, there was no way to know.'}</p>
+              <div className="choice">
+                <button onClick={again}>Try another sentence</button>
+              </div>
+            </>
+          )}
+          {(note ?? live.error) && (
+            <p className="problem" role="alert">
+              {note ?? live.error}
+            </p>
+          )}
+        </div>
+      </section>
+    </>
+  )
+}

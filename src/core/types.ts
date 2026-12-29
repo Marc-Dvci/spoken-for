@@ -1,5 +1,12 @@
 /** A line IRIS 5 has locked: what the hands said, with times in seconds from the start of the session. */
-export type Signed = { id: string; start: number; end: number; text: string }
+export type Signed = {
+  id: string
+  start: number
+  end: number
+  text: string
+  /** Sign-Speak's id for the segment, so a misreading can be reported. */
+  segment?: string
+}
 
 /** A line of speech heard in the room. */
 export type Voiced = { id: string; start: number; end: number; text: string }

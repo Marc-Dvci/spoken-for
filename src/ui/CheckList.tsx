@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { headline } from '../core/ask.ts'
 import { heardFor, type Line, type Meeting } from '../core/session.ts'
 import { Marked } from './Marked.tsx'
@@ -12,6 +13,8 @@ type Props = {
   onReplay?: (line: Line) => void
   /** Shows what the room heard, signed by the avatar. */
   onSignedBack?: (line: Line) => void
+  /** The signer writes what they signed, when IRIS 5 misread it. */
+  onCorrect?: (line: Line, text: string) => void
 }
 
 const STATE: Record<Line['status'], string> = {
@@ -30,7 +33,8 @@ const REPLY: Record<Reply, string> = {
 export const isOpen = (l: Line): boolean => l.status === 'check' || l.status === 'unsaid'
 
 /** Every signed line beside what the room heard, newest first. The ones to check carry their action. */
-export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSignedBack }: Props) {
+export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSignedBack, onCorrect }: Props) {
+  const [editing, setEditing] = useState<string | null>(null)
   return (
     <table className="lines">
       <thead>
@@ -47,12 +51,27 @@ export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSign
           return (
             <tr key={l.signed.id} className={l.status}>
               <td>
-                <span className="hand">
-                  <Marked text={l.signed.text} findings={isOpen(l) ? l.findings : []} side="signedWords" />
-                </span>
+                {editing === l.signed.id ? (
+                  <Rewrite
+                    text={l.signed.text}
+                    onDone={(text) => {
+                      setEditing(null)
+                      if (text && text !== l.signed.text) onCorrect?.(l, text)
+                    }}
+                  />
+                ) : (
+                  <span className="hand">
+                    <Marked text={l.signed.text} findings={isOpen(l) ? l.findings : []} side="signedWords" />
+                  </span>
+                )}
                 {onReplay && (
                   <button className="link" onClick={() => onReplay(l)}>
                     Replay
+                  </button>
+                )}
+                {onCorrect && editing !== l.signed.id && (
+                  <button className="link" onClick={() => setEditing(l.signed.id)}>
+                    I signed something else
                   </button>
                 )}
               </td>
@@ -60,7 +79,7 @@ export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSign
                 {heard ? (
                   <Marked text={heard} findings={isOpen(l) ? l.findings : []} side="voicedWords" />
                 ) : (
-                  <span className="none">{l.status === 'waiting' ? '…' : 'Nothing'}</span>
+                  <span className="none">{l.status === 'waiting' ? '…' : 'Nothing yet'}</span>
                 )}
                 {heard && onSignedBack && (
                   <button className="link" onClick={() => onSignedBack(l)}>
@@ -76,7 +95,7 @@ export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSign
                 ) : (
                   <span className="actions">
                     <strong>{headline(l.findings)}</strong>
-                    <button onClick={() => onAsk(l)}>Ask to say it again</button>
+                    <button className="soft" onClick={() => onAsk(l)}>Ask to say it again</button>
                     <button className="link" onClick={() => onDismiss(l)}>
                       It was fine
                     </button>
@@ -88,5 +107,21 @@ export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSign
         })}
       </tbody>
     </table>
+  )
+}
+
+function Rewrite({ text, onDone }: { text: string; onDone: (text: string) => void }) {
+  const [value, setValue] = useState(text)
+  return (
+    <form
+      className="rewrite"
+      onSubmit={(e) => {
+        e.preventDefault()
+        onDone(value.trim())
+      }}
+    >
+      <input autoFocus aria-label="What you signed" value={value} maxLength={300} onChange={(e) => setValue(e.target.value)} />
+      <button>Save</button>
+    </form>
   )
 }

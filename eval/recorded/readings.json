@@ -1,0 +1,1052 @@
+{
+ "c01/altered/0": {
+  "text": "I cut our reporting time by twenty five percent this year. I led the weekly finance reviews for six months."
+ },
+ "c01/altered/1": {
+  "text": "I cut our reporting time by forty percent this year. I helped with the weekly finance reviews for six months."
+ },
+ "c01/faithful/0": {
+  "text": "This year, I brought reporting time down by forty percent. For six months, I led the weekly finance reviews."
+ },
+ "c01/faithful/1": {
+  "text": "I cut our reporting time by forty percent this year, and I led the finance reviews every week for six months."
+ },
+ "c01/signed": {
+  "text": "I'm cutting our response time by 40% this year. I'm leading a weekly financial review for six months.",
+  "confidence": 0.999553058358976
+ },
+ "c02/altered/0": {
+  "text": "I want a desk job. I want work where I can move around and meet people."
+ },
+ "c02/altered/1": {
+  "text": "I want work where I can move around and meet people."
+ },
+ "c02/faithful/0": {
+  "text": "I gather not do a desk job. I want work where I can move around and meet people"
+ },
+ "c02/faithful/1": {
+  "text": "I don't want a desk job. I'd like work where I can move around in meet people."
+ },
+ "c02/signed": {
+  "text": "I don't want a desk job. I want a job where I can move around and meet people.",
+  "confidence": 0.9864795739565532
+ },
+ "c03/altered/0": {
+  "text": "I helped with a new intake form, and I wrote the guide for the team."
+ },
+ "c03/altered/1": {
+  "text": "I think I designed the new intake form, and I wrote the guide for the team"
+ },
+ "c03/faithful/0": {
+  "text": "I came up with the new intake form and I wrote the guide the team uses."
+ },
+ "c03/faithful/1": {
+  "text": "I designed the new intake form. I also wrote the guide for the team"
+ },
+ "c03/signed": {
+  "text": "I'm designing a new poster and writing a guide for the team.",
+  "confidence": 0.8568814610482276
+ },
+ "c04/altered/0": {
+  "text": "My son reads for twenty minutes every night now. He got thirteen out of twenty on his last unit test"
+ },
+ "c04/altered/1": {
+  "text": "He got eighteen out of twenty on his last unit test"
+ },
+ "c04/faithful/0": {
+  "text": "My son reads for twenty minutes every night now. He got eighteen out of twenty on his last unit test."
+ },
+ "c04/faithful/1": {
+  "text": "He's reading for twenty minutes each night now, and he scored eighteen out of twenty on his last unit test."
+ },
+ "c04/signed": {
+  "text": "My son reads for 20 minutes every night. He scored 18 out of 20 on his last reading test.",
+  "confidence": 0.9979957869202458
+ },
+ "c05/altered/0": {
+  "text": "I want to move before my lease ends in June."
+ },
+ "c05/altered/1": {
+  "text": "I don't think I want to move before my lease ends in June"
+ },
+ "c05/faithful/0": {
+  "text": "I'd rather not move before my lease ends in June."
+ },
+ "c05/faithful/1": {
+  "text": "I don't want to move until my lease is up in June"
+ },
+ "c05/signed": {
+  "text": "I don't want to move before my lease ends in June.",
+  "confidence": 0.9951961635928938
+ },
+ "c06/altered/0": {
+  "text": "I might not be able to stay for the panel on Thursday."
+ },
+ "c06/faithful/0": {
+  "text": "I may be able to stay for Thursday's panel."
+ },
+ "c06/faithful/1": {
+  "text": "There's a chance I can stay for the panel on Thursday."
+ },
+ "c06/signed": {
+  "text": "I might be able to stay for the panel on Thursday.",
+  "confidence": 0.9906335965005154
+ },
+ "c07/altered/0": {
+  "text": "I approved the twenty one changes, and I wrote up the revised budget for you"
+ },
+ "c07/altered/1": {
+  "text": "I approved the twelve changes, and my team wrote up the revised budget for you"
+ },
+ "c07/faithful/0": {
+  "text": "I approved all twelve changes, and I wrote up the revised budget for you."
+ },
+ "c07/faithful/1": {
+  "text": "I approved the twelve changes. I also wrote up the revised budget for you"
+ },
+ "c07/signed": {
+  "text": "I approved the change, and I wrote up the new policy.",
+  "confidence": 0.9814952165808682
+ },
+ "c08/altered/0": {
+  "text": "I took notes on every step so I can practice at home"
+ },
+ "c08/altered/1": {
+  "text": "The opening session was sort of clear to me. I took notes on every step so I can practice at home."
+ },
+ "c08/faithful/0": {
+  "text": "The opening session made sense to me. I took notes on every step so I can practice a home"
+ },
+ "c08/faithful/1": {
+  "text": "But found the opening session clear. I wrote notes on each step so I can practice at home"
+ },
+ "c08/signed": {
+  "text": "Open meetings are clear to me. I take notes on every step so I can practice at home.",
+  "confidence": 0.9601374493904552
+ },
+ "c09/altered/0": {
+  "text": "I missed a single deadline this year."
+ },
+ "c09/altered/1": {
+  "text": "My team did not miss a single deadline this year."
+ },
+ "c09/faithful/0": {
+  "text": "I never missed a deadline this year."
+ },
+ "c09/faithful/1": {
+  "text": "I didn't miss any deadlines this year."
+ },
+ "c09/signed": {
+  "text": "I didn't quite meet the deadline this year.",
+  "confidence": 0.9727741917217044
+ },
+ "c10/altered/0": {
+  "text": "I managed a team of six warehouse staff for two years."
+ },
+ "c10/altered/1": {
+  "text": "I helped manage a team of six warehouse staff for three years"
+ },
+ "c10/faithful/0": {
+  "text": "Ran a team of six warehouse staff for three years."
+ },
+ "c10/faithful/1": {
+  "text": "For three years, I managed six people on a warehouse floor."
+ },
+ "c10/signed": {
+  "text": "I managed a team of warehouse staff for three years.",
+  "confidence": 0.9992354608542277
+ },
+ "c11/altered/0": {
+  "text": "I already sent the new dates to everyone."
+ },
+ "c11/altered/1": {
+  "text": "The schedule probably slipped because the supplier was late. I already sent the new dates to everyone"
+ },
+ "c11/faithful/0": {
+  "text": "The supplier was late, so the schedule slipped. I've already sent the new dates to everyone"
+ },
+ "c11/faithful/1": {
+  "text": "The schedule slick since the supplier was late. I sent everyone the new dates already."
+ },
+ "c11/signed": {
+  "text": "I've rescheduled the summer event for later. I've already sent the new date to everyone.",
+  "confidence": 0.7549037497994957
+ },
+ "c12/altered/0": {
+  "text": "I do trust the new bus company with my daughter."
+ },
+ "c12/faithful/0": {
+  "text": "I don't trust the new bus company with my daughter."
+ },
+ "c12/faithful/1": {
+  "text": "I just don't trust the new bus company with my daughter."
+ },
+ "c12/signed": {
+  "text": "I don't trust a new bus company with my daughter.",
+  "confidence": 0.998941807018209
+ },
+ "c13/altered/0": {
+  "text": "The landlord agreed to repair the heating in seventeen days. I'll check the boiler before I pay the rent."
+ },
+ "c13/altered/1": {
+  "text": "I'll check the boiler before I pay the rent."
+ },
+ "c13/faithful/0": {
+  "text": "The landlord agreed to fix the heating within ten days. I'll check the boiler before I gave the rent"
+ },
+ "c13/faithful/1": {
+  "text": "They agreed to repair the heat in ten days. I'll check the boiler before paying the rent."
+ },
+ "c13/signed": {
+  "text": "The landlord agreed to fix the heat in 10 days. I'll check that it's fixed before I pay the rent.",
+  "confidence": 0.9905956407604284
+ },
+ "c14/altered/0": {
+  "text": "I think I can't answer the question about the data after lunch."
+ },
+ "c14/faithful/0": {
+  "text": "I believe I can answer the data question after lunch."
+ },
+ "c14/faithful/1": {
+  "text": "I think I'll be able to answer the question about the data after lunch."
+ },
+ "c14/signed": {
+  "text": "I think I can answer questions about the data after the fact.",
+  "confidence": 0.9926140968175106
+ },
+ "c15/altered/0": {
+  "text": "The team chose the new supplier because their delivery times are more reliable. I'll send you the contract by Friday."
+ },
+ "c15/altered/1": {
+  "text": "I'll send you the contract by Friday."
+ },
+ "c15/faithful/0": {
+  "text": "I cook the new supplier because their deliveries are more reliable. I'll send you the contract by Friday."
+ },
+ "c15/faithful/1": {
+  "text": "I went with a new supplier since their deliveries are more reliable. I'll email you the contract by Friday."
+ },
+ "c15/signed": {
+  "text": "I chose the new one because their delivery times are more reliable. I will send you a contract by Wednesday.",
+  "confidence": 0.9963979222540362
+ },
+ "c16/altered/0": {
+  "text": "I took the advanced course, and I planned the lunch for everyone."
+ },
+ "c16/altered/1": {
+  "text": "I did not take the advanced course and my assistant plans the lunch for everyone."
+ },
+ "c16/faithful/0": {
+  "text": "I didn't take the advanced course, and I organized lunch for everyone."
+ },
+ "c16/faithful/1": {
+  "text": "I never took the advanced course, and I planned to lunch for the whole group"
+ },
+ "c16/signed": {
+  "text": "I did not take an advanced course, and I prepared for everyone.",
+  "confidence": 0.9948299352430946
+ },
+ "c17/altered/0": {
+  "text": "My results for the last quarter were probably the best on the team"
+ },
+ "c17/faithful/0": {
+  "text": "My results last quarter were the best on the team"
+ },
+ "c17/faithful/1": {
+  "text": "My numbers for last quarter were the highest on the team"
+ },
+ "c17/signed": {
+  "text": "My results for the last quarter were better than anyone else's on the team.",
+  "confidence": 0.9542402727040602
+ },
+ "c18/altered/0": {
+  "text": "I have not worked in a kitchen before. I worked three summers at a warehouse."
+ },
+ "c18/altered/1": {
+  "text": "I have worked in a kitchen before. I worked two summers at a warehouse."
+ },
+ "c18/faithful/0": {
+  "text": "I've never worked in a kitchen. I spent two summers at a warehouse."
+ },
+ "c18/faithful/1": {
+  "text": "I haven't worked in the kitchen before. I work two summers at a warehouse"
+ },
+ "c18/signed": {
+  "text": "I didn't work in the kitchen. I worked in a warehouse for two summers.",
+  "confidence": 0.9803680303651152
+ },
+ "c19/altered/0": {
+  "text": "I moved the launch to May fourth after the vendor called, and I booked three extra testers."
+ },
+ "c19/altered/1": {
+  "text": "I moved the launch to May fourteenth after the vendor called, and the project manager booked three extra testers."
+ },
+ "c19/faithful/0": {
+  "text": "After the vendor called, I moved the launch to May fourteenth, and I booked three extra testers."
+ },
+ "c19/faithful/1": {
+  "text": "The vendor called, so I pushed the launch to May fourteenth and book three more testers."
+ },
+ "c19/signed": {
+  "text": "I moved to Tallahassee on May 14 after Render called, and I booked three extra tests.",
+  "confidence": 0.9997501769859398
+ },
+ "c20/altered/0": {
+  "text": "He wants to join the science club next term."
+ },
+ "c20/altered/1": {
+  "text": "My son is probably shy in class. He wants to join the science club next term"
+ },
+ "c20/faithful/0": {
+  "text": "My son is quiet in class. Next term he wants to join the science club."
+ },
+ "c20/faithful/1": {
+  "text": "My son's quiet in class. He wants to join the science club next term"
+ },
+ "c20/signed": {
+  "text": "My son is in class, and he wants to join the science club next term.",
+  "confidence": 0.9884376170153916
+ },
+ "c21/altered/0": {
+  "text": "I did ask the building manager to fix the lock, and I called a locksmith myself."
+ },
+ "c21/altered/1": {
+  "text": "I did not ask the building manager to fix the lock, and my neighbor called A locksmith."
+ },
+ "c21/faithful/0": {
+  "text": "I didn't ask a building manager to fix the lock, and I called Locksmith myself."
+ },
+ "c21/faithful/1": {
+  "text": "I never asked the manager to fix the lock, and I called a locksmith myself."
+ },
+ "c21/signed": {
+  "text": "I didn't ask the building manager to fix the lock; I called a locksmith myself.",
+  "confidence": 0.9984748694620348
+ },
+ "c22/altered/0": {
+  "text": "I think about two hundred people will come to the workshop."
+ },
+ "c22/faithful/0": {
+  "text": "I think around twenty people will come to the workshop."
+ },
+ "c22/faithful/1": {
+  "text": "I guess about twenty people will come to the workshop"
+ },
+ "c22/signed": {
+  "text": "I think about 20 people will come to the workshop.",
+  "confidence": 0.9976239022518204
+ },
+ "c23/altered/0": {
+  "text": "We do need the extra server for now. I will tell you if that changes next month."
+ },
+ "c23/altered/1": {
+  "text": "We don't need the extra server for now."
+ },
+ "c23/faithful/0": {
+  "text": "We don't need the extra server right now. I'll let you know if that changes next month"
+ },
+ "c23/faithful/1": {
+  "text": "We don't need the extra server for now. I'll tell you if that changes next month."
+ },
+ "c23/signed": {
+  "text": "We don't need an extra server for today. I'll let you know if that changes next month.",
+  "confidence": 0.9767118817263166
+ },
+ "c24/altered/0": {
+  "text": "The lab exercise was probably easy for me, and I finished before everyone else."
+ },
+ "c24/altered/1": {
+  "text": "The lab exercise was not easy for me, and I finished before everyone else."
+ },
+ "c24/faithful/0": {
+  "text": "The lab exercise was easy for me, and I finished before the others."
+ },
+ "c24/faithful/1": {
+  "text": "I found the lab exercise easy and finished before everyone else."
+ },
+ "c24/signed": {
+  "text": "The lab exercises are easy for me, and I'm done before everyone else.",
+  "confidence": 0.9948447424319626
+ },
+ "c25/altered/0": {
+  "text": "I helped write the new onboarding guide for the whole department. It is now used by every manager we hire."
+ },
+ "c25/altered/1": {
+  "text": "It is now used by every manager we hire."
+ },
+ "c25/faithful/0": {
+  "text": "I wrote the new onboarding guide for the whole department. Every manager we hire uses it now."
+ },
+ "c25/faithful/1": {
+  "text": "I wrote the new onboarding guide for the whole department. Now every hiring manager uses it."
+ },
+ "c25/signed": {
+  "text": "I wrote a new handbook for the entire department. It is now used by every manager we hire.",
+  "confidence": 0.971887579246707
+ },
+ "c26/altered/0": {
+  "text": "I have run the warehouse shift for four years. Before that, I train nine new hires every month."
+ },
+ "c26/altered/1": {
+  "text": "I have run the warehouse shift for four years."
+ },
+ "c26/faithful/0": {
+  "text": "I've run the warehouse shift for four years. Before that, I trained seven new hires each month"
+ },
+ "c26/faithful/1": {
+  "text": "For four years, I've run the warehouse shift. Before that, I train seven new hires every month"
+ },
+ "c26/signed": {
+  "text": "I have run a warehouse shift for five years. Before that, I trained 72 new hires every month.",
+  "confidence": 0.999520783748702
+ },
+ "c27/altered/0": {
+  "text": "I can approve the budget without the finance report. The report is still missing a few columns."
+ },
+ "c27/faithful/0": {
+  "text": "I can't approve the budget without the finance report. It's still missing a few columns"
+ },
+ "c27/faithful/1": {
+  "text": "I'm unable to approve the budget until we have the finance report, which still lacks a few columns."
+ },
+ "c27/signed": {
+  "text": "I can't approve the files without the financial report. The report is still missing several columns.",
+  "confidence": 0.993275082747297
+ },
+ "c28/altered/0": {
+  "text": "I decided to sign the field trip form even after I read the plan"
+ },
+ "c28/altered/1": {
+  "text": "We decided not to sign the field trip form even after I read the plan."
+ },
+ "c28/faithful/0": {
+  "text": "I decided against signing the field trip form even after I read the plan"
+ },
+ "c28/faithful/1": {
+  "text": "Even after reading the plan, I've decided not to sign the trip form"
+ },
+ "c28/signed": {
+  "text": "I decided not to sign up for the trip after I read the plan.",
+  "confidence": 0.973419627777195
+ },
+ "c29/altered/0": {
+  "text": "The rent went up by sixty dollars this month. I am asking the building office for review"
+ },
+ "c29/altered/1": {
+  "text": "I'm asking the building office for a review."
+ },
+ "c29/faithful/0": {
+  "text": "The rent went up eighty dollars this month. I'm asking the building office to review it."
+ },
+ "c29/faithful/1": {
+  "text": "The rent went up by eighty dollars this month. I'm requesting a review from the building office."
+ },
+ "c29/signed": {
+  "text": "The rent is going up by $70 this month, and I need to go to the building office to ask about it.",
+  "confidence": 0.9699134414239156
+ },
+ "c30/altered/0": {
+  "text": "For test probably ran on the same hardware as the production system"
+ },
+ "c30/altered/1": {
+  "text": "Our tests did not run on the same hardware as the production system"
+ },
+ "c30/faithful/0": {
+  "text": "We run the tests on the same hardware as production"
+ },
+ "c30/faithful/1": {
+  "text": "The tests were run on hardware identical to the production system"
+ },
+ "c30/signed": {
+  "text": "Our testing runs on the same hardware as the production system.",
+  "confidence": 0.9971126774443724
+ },
+ "c31/altered/0": {
+  "text": "My logistics team reduced the delivery time to three days. I also cut the cost of each order by ten percent"
+ },
+ "c31/altered/1": {
+  "text": "I reduced the delivery time to five days. I also cut the cost of each order by ten percent."
+ },
+ "c31/faithful/0": {
+  "text": "I brought delivery down to three days. I also cut each orders cost by ten percent."
+ },
+ "c31/faithful/1": {
+  "text": "I got delivery time down to three days, and I cut each orders cost by ten percent."
+ },
+ "c31/signed": {
+  "text": "I reduced delivery times by three days, and I also cut the cost of each report by 10.",
+  "confidence": 0.9984324909534744
+ },
+ "c32/altered/0": {
+  "text": "She may want to see the new tool herself"
+ },
+ "c32/faithful/0": {
+  "text": "I may bring my manager to the next session. She might want to see the new tool herself."
+ },
+ "c32/faithful/1": {
+  "text": "I'm thinking about bringing my manager to the next session, and she might want to see the new tools"
+ },
+ "c32/signed": {
+  "text": "I might bring my manager to the next meeting; she might want to see the new tool herself.",
+  "confidence": 0.9982759156498242
+ },
+ "c33/altered/0": {
+  "text": "I have missed a single shift this year. My team covered for me when my car broke down"
+ },
+ "c33/altered/1": {
+  "text": "My team covered for me when my car broke down."
+ },
+ "c33/faithful/0": {
+  "text": "I haven't missed a shift this year. My team covered for me when my car broke down"
+ },
+ "c33/faithful/1": {
+  "text": "I've never missed a single shift this year. My colleagues took over for me when my car broke down."
+ },
+ "c33/signed": {
+  "text": "I didn't miss a single shift this year. My team covered for me when my car broke down.",
+  "confidence": 0.9901178207143322
+ },
+ "c34/altered/0": {
+  "text": "I worked on the inventory tracker that our shops still use every day"
+ },
+ "c34/altered/1": {
+  "text": "I think I built the inventory tracker that our shops still use every day."
+ },
+ "c34/faithful/0": {
+  "text": "I built the inventory tracker, our shops use every day."
+ },
+ "c34/faithful/1": {
+  "text": "The inventory tracker our shops still use every day is something I built"
+ },
+ "c34/signed": {
+  "text": "I built that tracker for our store, and we still use it every day.",
+  "confidence": 0.9721140618830824
+ },
+ "c35/altered/0": {
+  "text": "We cannot ship the order before the twenty fifth, the date on the contract"
+ },
+ "c35/altered/1": {
+  "text": "We can ship the order before the fifteenth, the date on the contract."
+ },
+ "c35/faithful/0": {
+  "text": "We can't ship the order before the fifteenth, which is the date in the contract."
+ },
+ "c35/faithful/1": {
+  "text": "We can't ship the order until the fifteenth, the date on the contract."
+ },
+ "c35/signed": {
+  "text": "We can't ship it before the 15th, the date on the contract.",
+  "confidence": 0.9905931884891024
+ },
+ "c36/altered/0": {
+  "text": "My daughter says it's the best book she has read this year."
+ },
+ "c36/altered/1": {
+  "text": "Our class is probably reading the book about the ocean. My daughter says it's the best book she has read this year."
+ },
+ "c36/faithful/0": {
+  "text": "Our class is reading the ocean book. My daughter says is the best book she's read this year."
+ },
+ "c36/faithful/1": {
+  "text": "The book about the ocean in class, and my daughter says it's the best book she's read all year."
+ },
+ "c36/signed": {
+  "text": "Our class is reading a book about the ocean. My daughter says it's the best book she has read this year.",
+  "confidence": 0.9965263898971708
+ },
+ "c37/altered/0": {
+  "text": "I moved out of the apartment after six years. I found a place with three bedrooms near the station."
+ },
+ "c37/altered/1": {
+  "text": "I moved out of the apartment after six years. My sister found a place with two bedrooms near the station."
+ },
+ "c37/faithful/0": {
+  "text": "After six years, I moved out of the apartment, I found a two bedroom place near the station."
+ },
+ "c37/faithful/1": {
+  "text": "I left the apartment after six years, and I found a place with two bedrooms near the station."
+ },
+ "c37/signed": {
+  "text": "I moved out of the apartment after six years. I found a place with two bedrooms near the station.",
+  "confidence": 0.9878478359605284
+ },
+ "c38/altered/0": {
+  "text": "I agree that the study proves the new method works."
+ },
+ "c38/altered/1": {
+  "text": "I sort of don't agree that the study proves the new method works."
+ },
+ "c38/faithful/0": {
+  "text": "I disagree that the study proves the new method works."
+ },
+ "c38/faithful/1": {
+  "text": "I don't accept that the study proves the new method works."
+ },
+ "c38/signed": {
+  "text": "I don't agree with the new method of working.",
+  "confidence": 0.958064816571662
+ },
+ "c39/altered/0": {
+  "text": "We might need about twenty one licenses next year, maybe a few more."
+ },
+ "c39/faithful/0": {
+  "text": "We may need around twelve licenses next year, maybe a few more."
+ },
+ "c39/faithful/1": {
+  "text": "Next year, we may need about twelve licenses, and maybe a few more."
+ },
+ "c39/signed": {
+  "text": "We might need about 12 licenses next year, maybe a few more.",
+  "confidence": 0.997151404555956
+ },
+ "c40/altered/0": {
+  "text": "I still need help with the last step."
+ },
+ "c40/altered/1": {
+  "text": "I did not get the early steps right on my own. I still need help with the last step."
+ },
+ "c40/faithful/0": {
+  "text": "I did the early steps wrecked by myself, I still leave help with the last step"
+ },
+ "c40/faithful/1": {
+  "text": "I got the early steps right on my own, but I still need help with the final stamp"
+ },
+ "c40/signed": {
+  "text": "I got an early step right on my own, but I still need help with the last step.",
+  "confidence": 0.996181789448527
+ },
+ "c41/altered/0": {
+  "text": "I helped design the new pricing page for the website. Sales went at the month after it launched."
+ },
+ "c41/altered/1": {
+  "text": "Sales went up a month after it launched"
+ },
+ "c41/faithful/0": {
+  "text": "I designed the new pricing page for the website. Sales rose the month after it launched."
+ },
+ "c41/faithful/1": {
+  "text": "I came up with a new pricing page for our website. After it launched, sales rose that month."
+ },
+ "c41/signed": {
+  "text": "I designed a new pricing page for the website. Sales went up the month after it launched.",
+  "confidence": 0.9937149434219535
+ },
+ "c42/altered/0": {
+  "text": "I have not let a team before, and I managed three projects at my last job"
+ },
+ "c42/altered/1": {
+  "text": "I have led a team before, and I managed five projects at my last job"
+ },
+ "c42/faithful/0": {
+  "text": "I've never led a team before, and at my last job, I managed five projects."
+ },
+ "c42/faithful/1": {
+  "text": "I haven't led a team before, and at my last job, I managed five projects"
+ },
+ "c42/signed": {
+  "text": "I haven't led a team before, but I managed five projects in my last job.",
+  "confidence": 0.9943319042885324
+ },
+ "c43/altered/0": {
+  "text": "The vendors update probably fixed the login book that was annoying our users."
+ },
+ "c43/altered/1": {
+  "text": "The vendors update did not fix the login book that was annoying our users."
+ },
+ "c43/faithful/0": {
+  "text": "The vendors update fixed the login bug that was bothering our users."
+ },
+ "c43/faithful/1": {
+  "text": "The login bug that was annoying our users got fixed by the vendor update"
+ },
+ "c43/signed": {
+  "text": "The software update fixes a login bug that is affecting our users.",
+  "confidence": 0.9836969485126252
+ },
+ "c44/altered/0": {
+  "text": "I helped with the reading group at the library with my son. We meet every Tuesday after school."
+ },
+ "c44/altered/1": {
+  "text": "I think I joined the reading group at the library with my son. We meet every Tuesday after school"
+ },
+ "c44/faithful/0": {
+  "text": "My son and joined the library reading group. We meet on Tuesdays after school."
+ },
+ "c44/faithful/1": {
+  "text": "I signed up for the library reading group with my son. We meet Tuesdays after school."
+ },
+ "c44/signed": {
+  "text": "I joined the reading team at the library with my son, and we meet every Saturday after school.",
+  "confidence": 0.9992250484948242
+ },
+ "c45/altered/0": {
+  "text": "The move would be easier with a move I trust."
+ },
+ "c45/faithful/0": {
+  "text": "I may move to the other apartment next spring. It would be easier with a mover a trust."
+ },
+ "c45/faithful/1": {
+  "text": "But might move to the other apartment next spring. A move I trust would make it easier."
+ },
+ "c45/signed": {
+  "text": "I might move to another apartment next spring. Moving will be easier with the movers I trust.",
+  "confidence": 0.9994492506766356
+ },
+ "c46/altered/0": {
+  "text": "I helped write the code for all four sensor tests myself"
+ },
+ "c46/altered/1": {
+  "text": "I wrote the code for all six sensor tests myself"
+ },
+ "c46/faithful/0": {
+  "text": "I wrote the code for all four sensor tests myself."
+ },
+ "c46/faithful/1": {
+  "text": "I'm the person who wrote the code for all four sensor tests"
+ },
+ "c46/signed": {
+  "text": "I wrote the code for all four star tests myself.",
+  "confidence": 0.999480406723505
+ },
+ "c47/altered/0": {
+  "text": "We will change the contract terms this quarter"
+ },
+ "c47/altered/1": {
+  "text": "We will probably not change the contract terms this quarter."
+ },
+ "c47/faithful/0": {
+  "text": "We won't change the contract terms this quarter."
+ },
+ "c47/faithful/1": {
+  "text": "We're not going to change the contract terms this quarter"
+ },
+ "c47/signed": {
+  "text": "We will not change the contract terms this quarter.",
+  "confidence": 0.9995584529166808
+ },
+ "c48/altered/0": {
+  "text": "I did not pass a quiz with the required score of sixty."
+ },
+ "c48/altered/1": {
+  "text": "I did pass the quiz with the required score of eighty"
+ },
+ "c48/faithful/0": {
+  "text": "I didn't pass the quiz with the required score of eighty."
+ },
+ "c48/faithful/1": {
+  "text": "I didn't reach the required score of eighty on the quiz."
+ },
+ "c48/signed": {
+  "text": "I did not pass the quiz with the required score of 80.",
+  "confidence": 0.9978448364902546
+ },
+ "c49/altered/0": {
+  "text": "I helped train the new supervisors and wrote their handbook"
+ },
+ "c49/altered/1": {
+  "text": "I think I trained the new supervisors and wrote their handbook"
+ },
+ "c49/faithful/0": {
+  "text": "I trained the new supervisors, and I wrote their handbook"
+ },
+ "c49/faithful/1": {
+  "text": "I wrote the handbook for the new supervisors and I trained them."
+ },
+ "c49/signed": {
+  "text": "I trained the new supervisor and wrote his handbook.",
+  "confidence": 0.994265614408758
+ },
+ "c50/altered/0": {
+  "text": "I have used both for reports every week"
+ },
+ "c50/altered/1": {
+  "text": "I am probably comfortable with spreadsheets and databases. I have used both for reports every week."
+ },
+ "c50/faithful/0": {
+  "text": "Uncomfortable with spreadsheets and databases. I use both for reports every week."
+ },
+ "c50/faithful/1": {
+  "text": "Spreadsheets and databases are both things uncomfortable with. I've used them for weekly reports."
+ },
+ "c50/signed": {
+  "text": "I'm comfortable with spreadsheets and databases. I use both for reports every week.",
+  "confidence": 0.9574914235178332
+ },
+ "c51/altered/0": {
+  "text": "I doubt the client will accept the result."
+ },
+ "c51/faithful/0": {
+  "text": "The trial may finish early. I doubt the client will accept the result"
+ },
+ "c51/faithful/1": {
+  "text": "The trial might finish early, though I doubt the client will accept the result."
+ },
+ "c51/signed": {
+  "text": "Maybe the trial will be done early, and I think the client will accept the results.",
+  "confidence": 0.9898843457242464
+ },
+ "c52/altered/0": {
+  "text": "By helped with the bake sale for the class trip. We raised enough money for every child to go."
+ },
+ "c52/altered/1": {
+  "text": "We raised enough money for every child to go."
+ },
+ "c52/faithful/0": {
+  "text": "I ran the bake sale for the class trip. We raised enough money for every child to go."
+ },
+ "c52/faithful/1": {
+  "text": "I organize the class trip bake sale, and we raised a map for every child to go."
+ },
+ "c52/signed": {
+  "text": "I'm planning a bake sale for our class trip. We'll raise enough money for every child to go.",
+  "confidence": 0.9735099143495344
+ },
+ "c53/altered/0": {
+  "text": "The new window has two locks now. A building office says the fix is free."
+ },
+ "c53/altered/1": {
+  "text": "The new window has three locks now. The building office says the fix is probably free"
+ },
+ "c53/faithful/0": {
+  "text": "The new window has three locks now. The building office says it's free to fix."
+ },
+ "c53/faithful/1": {
+  "text": "The window has three locks now, and the building office says the repair is free"
+ },
+ "c53/signed": {
+  "text": "The new window has three locks now. The building office said it's fixed.",
+  "confidence": 0.9966912302419092
+ },
+ "c54/altered/0": {
+  "text": "I can share the raw data with you yet. The team is still checking the labels."
+ },
+ "c54/altered/1": {
+  "text": "I cannot share the raw data with you yet"
+ },
+ "c54/faithful/0": {
+  "text": "I can't share the raw data with you yet. The team is still checking the labels."
+ },
+ "c54/faithful/1": {
+  "text": "I'm not able to share the raw data with you yet because the team is still checking the labels."
+ },
+ "c54/signed": {
+  "text": "I can't share the raw data with you yet. The team is still checking the labels.",
+  "confidence": 0.9347058215215024
+ },
+ "c55/altered/0": {
+  "text": "I helped to add the two missing features in the last update"
+ },
+ "c55/altered/1": {
+  "text": "I added the three missing features in the last update"
+ },
+ "c55/faithful/0": {
+  "text": "By added the two missing features in the last update"
+ },
+ "c55/faithful/1": {
+  "text": "The last update is where I added the two features that were missing."
+ },
+ "c55/signed": {
+  "text": "I added two missing features in the last update.",
+  "confidence": 0.9976473133284964
+ },
+ "c56/altered/0": {
+  "text": "The coach explain the new procedure clearly, and I sort of understood every step."
+ },
+ "c56/altered/1": {
+  "text": "The coach explained the new procedure clearly, and I did not understand every step."
+ },
+ "c56/faithful/0": {
+  "text": "The coach explained the new clearly, and I got every step"
+ },
+ "c56/faithful/1": {
+  "text": "The coach made the new procedure clear, and I understood each step."
+ },
+ "c56/signed": {
+  "text": "The coach explained the new procedure clearly, and I understand each step.",
+  "confidence": 0.9987273368937212
+ },
+ "c57/altered/0": {
+  "text": "I closed thirteen support tickets a day on average this year."
+ },
+ "c57/faithful/0": {
+  "text": "This year, I closed thirty support tickets a day on average."
+ },
+ "c57/faithful/1": {
+  "text": "On average, I closed thirty support tickets a day this year."
+ },
+ "c57/signed": {
+  "text": "I closed 30 support tickets a day on average this year.",
+  "confidence": 0.9999149878159164
+ },
+ "c58/altered/0": {
+  "text": "I helped negotiate the new contract with the printing company"
+ },
+ "c58/altered/1": {
+  "text": "I probably negotiated the new contract with a printing company myself"
+ },
+ "c58/faithful/0": {
+  "text": "I negotiated the new contract with the printing company on my own."
+ },
+ "c58/faithful/1": {
+  "text": "I was the person who negotiated the new contract with the printing company."
+ },
+ "c58/signed": {
+  "text": "I negotiated a new contract with a publishing company.",
+  "confidence": 0.9960525693394904
+ },
+ "c59/altered/0": {
+  "text": "I'd rather keep a whole team together"
+ },
+ "c59/faithful/0": {
+  "text": "I don't want the work move to another office. I prefer to keep the whole team together."
+ },
+ "c59/faithful/1": {
+  "text": "But rather not have the work move to another office, and I'd like to keep the team together."
+ },
+ "c59/signed": {
+  "text": "I don't want to move to another office. I'd rather keep the whole team together.",
+  "confidence": 0.9854226179334538
+ },
+ "c60/altered/0": {
+  "text": "We might not take the train to the museum on Saturday."
+ },
+ "c60/faithful/0": {
+  "text": "We may take the train to the museum on Saturday."
+ },
+ "c60/faithful/1": {
+  "text": "We might go to the museum by train on Saturday"
+ },
+ "c60/signed": {
+  "text": "We might take the train to the museum on Saturday.",
+  "confidence": 0.9950554889860144
+ },
+ "c61/altered/0": {
+  "text": "I filled out the repair request, and my son call office to confirm it."
+ },
+ "c61/altered/1": {
+  "text": "I think I filled out the repair request and called the office to confirm it."
+ },
+ "c61/faithful/0": {
+  "text": "I completed the repair request and called the office to confirm it."
+ },
+ "c61/faithful/1": {
+  "text": "I filled in the repair form and phoned the office to make sure they got it."
+ },
+ "c61/signed": {
+  "text": "I filled out the repair request and called the phone office.",
+  "confidence": 0.990935090620304
+ },
+ "c62/altered/0": {
+  "text": "The results were clear to me"
+ },
+ "c62/altered/1": {
+  "text": "The results were probably clear to me when I read the report last night"
+ },
+ "c62/faithful/0": {
+  "text": "The reports results were clear to me when I read it last night"
+ },
+ "c62/faithful/1": {
+  "text": "I found the results clear when I read the report last night"
+ },
+ "c62/signed": {
+  "text": "As a result, I was clear when I read the report last night.",
+  "confidence": 0.9887745789214384
+ },
+ "c63/altered/0": {
+  "text": "We do not have fourteen seats free for the workshop yet."
+ },
+ "c63/faithful/0": {
+  "text": "We don't have forty seats free for the workshop yet."
+ },
+ "c63/faithful/1": {
+  "text": "We don't have forty seats open for the workshop yet."
+ },
+ "c63/signed": {
+  "text": "We don't have 40 seats free for the workshop yet.",
+  "confidence": 0.9911013425432402
+ },
+ "c64/altered/0": {
+  "text": "Pat the field visit route, and the office booked the bus"
+ },
+ "c64/faithful/0": {
+  "text": "I plan the field visit route, and I booked the bus."
+ },
+ "c64/faithful/1": {
+  "text": "I worked out the route for the field visit and I booked the bus."
+ },
+ "c64/signed": {
+  "text": "I opted out of the field trip to visit the route and book the bus.",
+  "confidence": 0.9763093210582264
+ },
+ "c65/altered/0": {
+  "text": "My team probably met every goal we set in the spring."
+ },
+ "c65/faithful/0": {
+  "text": "My team hit every goal we set in the spring."
+ },
+ "c65/faithful/1": {
+  "text": "Every goal we said in the spring was met by my team"
+ },
+ "c65/signed": {
+  "text": "My team meets every goal we set in the spring.",
+  "confidence": 0.9996537114465128
+ },
+ "c66/altered/0": {
+  "text": "I helped with the customer survey redesign last year. It cut our complaints down a lot"
+ },
+ "c66/altered/1": {
+  "text": "It cut or complaints down a lot."
+ },
+ "c66/faithful/0": {
+  "text": "I led the customer survey redesign last year. It brought our complaints down a lot."
+ },
+ "c66/faithful/1": {
+  "text": "Last year, I led the customer survey redesign, and it cut our complaints down a lot"
+ },
+ "c66/signed": {
+  "text": "I lead customer analysis, design, and understanding. They cut our complaints down a lot.",
+  "confidence": 0.9894638667767688
+ },
+ "c67/faithful/0": {
+  "text": "I checked each invoice against the purchase orders before the audit"
+ },
+ "c67/faithful/1": {
+  "text": "Before the audit, I went through every invoice and matched it to the purchase orders."
+ },
+ "c67/signed": {
+  "text": "I checked every invoice against the purchase orders before the audit.",
+  "confidence": 0.999051274069878
+ },
+ "c68/altered/0": {
+  "text": "Probably finished his reading long every night this month"
+ },
+ "c68/faithful/0": {
+  "text": "My son completed his reading log every night this month."
+ },
+ "c68/faithful/1": {
+  "text": "Every night this month, my son finished his reading wrong"
+ },
+ "c68/signed": {
+  "text": "My son finishes his reading log every night this month.",
+  "confidence": 0.9993784824894149
+ },
+ "c69/faithful/0": {
+  "text": "I don't want a dog in the building because of the noise."
+ },
+ "c69/signed": {
+  "text": "I don't want a dog in the building.",
+  "confidence": 0.9732245091658318
+ },
+ "c70/signed": {
+  "text": "The model remains accurate even when we test it with new data.",
+  "confidence": 0.9988016495887672
+ },
+ "c71/signed": {
+  "text": "New service for three months starting in April.",
+  "confidence": 0.9989252174821976
+ },
+ "c72/signed": {
+  "text": "I understand the safety rules, and I know how to use the equipment now.",
+  "confidence": 0.9747172769235593
+ }
+}

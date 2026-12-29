@@ -39,4 +39,9 @@ export const readMeaning = async (q: Question): Promise<Answer | null> => {
   }
 }
 
+/** Tells Sign-Speak what a misread line should have said. */
+export const reportMisreading = async (segment: string, correction: string): Promise<void> => {
+  await post('/api/misreading', { segment, correction }).catch(() => undefined)
+}
+
 export const speech = async (text: string): Promise<ArrayBuffer> => (await post('/api/speech', { text })).arrayBuffer()

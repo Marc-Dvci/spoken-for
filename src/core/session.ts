@@ -36,6 +36,8 @@ export type Event =
   | { type: 'answer'; id: string; key: string; answer: Answer | null }
   | { type: 'ask'; id: string }
   | { type: 'dismiss'; id: string }
+  /** IRIS 5 misread the line and the signer wrote what they signed. */
+  | { type: 'correct'; id: string; text: string }
 
 /** A question for the model: which of these heard lines say this signed line, and what changed? */
 export type Question = { id: string; key: string; signed: string; heard: Voiced[] }
@@ -66,6 +68,13 @@ export function step(m: Meeting, e: Event): Meeting {
       return m.speaking === e.now ? m : { ...m, speaking: e.now }
     case 'ask':
       return change(m, e.id, (l) => ({ ...l, asked: true }))
+    case 'correct':
+      return change(m, e.id, (l) => {
+        const signed = { ...l.signed, text: e.text }
+        if (!l.voiced.length) return { ...l, signed, findings: l.findings.map((f) => ({ ...f, signedWords: e.text })) }
+        const findings = judge(e.text, spoken(m, l.voiced), null)
+        return { ...l, signed, findings, status: findings.length ? 'check' : 'same' }
+      })
     case 'dismiss':
       return change(m, e.id, (l) => ({ ...l, status: 'same', findings: [] }))
     case 'answer':

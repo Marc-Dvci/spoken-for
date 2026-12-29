@@ -3,6 +3,8 @@ import type { Segment, Stamped } from './events.ts'
 
 /** Seconds between the end of a spoken line and the moment its final text arrives, measured on live calls. */
 export const HEARING_DELAY = 0.75
+/** Seconds between the first movement of the hands and the `signing` event, measured on live calls. */
+export const NOTICING_DELAY = 1.7
 /** Below this length a "line" of signing is a scrap of movement: IRIS 5 tends to invent a sentence for it. */
 export const SHORTEST_LINE = 0.9
 
@@ -43,6 +45,7 @@ export class Reader {
   private earlier: Signed[] = []
   private soundLag = Infinity
   private tight = new Map<string, number>()
+  private handsUp: number[] = []
 
   take(e: Stamped): Reading {
     const r = this.reading
@@ -60,8 +63,12 @@ export class Reader {
         this.earlier = r.signed
         this.stretch++
         this.tight.clear()
+        this.handsUp = []
         return r
+      case 'slr.stopped':
+        return this.set({ signing: false, signingSince: null })
       case 'sign_activity_detection.activity':
+        if (e.state === 'signing') this.handsUp.push(e.t - NOTICING_DELAY - this.signZero)
         return this.set({ signing: e.state === 'signing', signingSince: e.state === 'signing' ? e.t : null })
       case 'slr.transcript.delta':
       case 'slr.transcript.done': {
@@ -87,10 +94,12 @@ export class Reader {
   }
 
   private signedLine(s: Segment): Signed[] {
-    // A locked line is dated from the end of the one before it. The draft just before the lock knows when the hands really started.
-    const start = Math.max(s.start, this.tight.get(s.end.toFixed(1)) ?? s.start)
-    if (s.end - start < SHORTEST_LINE) return []
-    return [{ id: `${this.stretch}-${s.start.toFixed(1)}`, start: start + this.signZero, end: s.end + this.signZero, text: s.text.trim() }]
+    // A locked line is dated from the end of the one before it, rest included. The draft just before the lock, or the moment the hands
+    // came up, tells when the signing really started.
+    const raised = this.handsUp.find((t) => t > s.start && t < s.end - SHORTEST_LINE)
+    const start = Math.max(s.start, this.tight.get(s.end.toFixed(1)) ?? raised ?? s.start)
+    if (s.end - s.start < SHORTEST_LINE) return []
+    return [{ id: `${this.stretch}-${s.start.toFixed(1)}`, start: start + this.signZero, end: s.end + this.signZero, text: s.text.trim(), segment: s.id }]
   }
 
   private set(change: Partial<Reading>): Reading {

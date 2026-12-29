@@ -1,5 +1,5 @@
 import type { Finding } from './types.ts'
-import { plain } from './words.ts'
+import { capital, capitalless } from './wording.ts'
 
 /** The sentence at the top of a line that needs checking, addressed to the signer. */
 export function headline(findings: Finding[]): string {
@@ -22,10 +22,7 @@ export function headline(findings: Finding[]): string {
 /** What the interpreter is asked to say. It names the change and leaves the wording to them. */
 export function request(signed: string, findings: Finding[]): string {
   const f = findings[0]
-  if (f?.kind === 'number') return `${capital(f.signedWords)}, not ${lower(f.voicedWords)}.`
+  if (f?.kind === 'number') return `${capital(f.signedWords)}, not ${capitalless(f.voicedWords)}.`
   if (f?.kind === 'missing' && f.signedWords) return capital(f.signedWords)
   return signed
 }
-
-const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1)
-const lower = (s: string): string => (plain(s) === s.toLowerCase() && !/^[A-Z][a-z]+day|^I\b/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s)
