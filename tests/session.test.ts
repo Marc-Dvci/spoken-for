@@ -154,7 +154,7 @@ describe('the text to go over together', () => {
         '',
         '0:04  Signed: I led the school program.',
         '       Heard:  I helped with the school program.',
-        '       The room heard a smaller part: “helped with”.',
+        '       You signed “I led”. The room heard “helped with”.',
         '1:10  Signed: I asked for a raise.',
         '       Heard:  nothing',
         '       The room has not heard this.',

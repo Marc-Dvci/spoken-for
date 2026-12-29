@@ -22,8 +22,11 @@ const SESSIONS = {
 } as const
 type Mode = keyof typeof SESSIONS
 
-/** With speech recognition and the avatar in one session, the avatar signs what the room hears, as it is heard. */
-const AVATAR = { model: 'slg.3.sm', avatar: 'v2-subject-3', quality: 'veryfast' } as const
+/** The avatar that signs a heard line. The room's words get another signer than the sample's, so nobody takes one for the other. */
+const AVATAR = { model: 'slg.3.sm', avatar: 'v2-subject-3' } as const
+/** What a clip and a spoken line take from the day's minutes: a few seconds of Sign-Speak's time each. */
+const CLIP_MINUTES = 0.1
+const VOICE_MINUTES = 0.05
 
 const json = (body: unknown, status = 200, headers: Record<string, string> = {}): Response =>
   Response.json(body, { status, headers: { 'Cache-Control': 'no-store', ...headers } })
@@ -44,6 +47,7 @@ export default {
       if (route === 'POST /api/session/end') return await endSession(request, env)
       if (route === 'POST /api/meaning') return await readMeaning(request, env)
       if (route === 'POST /api/speech') return await speak(request, env)
+      if (route === 'POST /api/signed') return await signLine(request, env)
       if (route === 'POST /api/misreading') return await reportMisreading(request, env)
       if (request.method === 'GET' && url.pathname.startsWith('/api/room/')) return joinRoom(request, url, env)
     } catch (error) {
@@ -76,27 +80,18 @@ const signSpeak = (env: Env, path: string, payload: unknown, headers: Record<str
 /** Mints a one-use secret for one live call. The key itself never leaves the server. */
 async function openSession(request: Request, env: Env): Promise<Response> {
   if (!env.SIGN_SPEAK_API_KEY) return refuse(503, 'no_key', 'Live reading needs a Sign-Speak key on the server.')
-  const { mode, agreed, signedBack } = await body(request)
+  const { mode, agreed } = await body(request)
   if (typeof mode !== 'string' || !Object.hasOwn(SESSIONS, mode)) return refuse(400, 'mode', 'Unknown kind of session.')
   if (mode !== 'sample' && agreed !== true) return refuse(400, 'agreement', "Agree to Sign-Speak's terms first.")
   const { minutes, slr } = SESSIONS[mode as Mode]
-  const visitor = request.headers.get('CF-Connecting-IP') ?? 'local'
-  const meter = env.METER.get(env.METER.idFromName('all'))
-  const left = await meter.take(visitor, minutes, Number(env.MINUTES_PER_DAY))
-  if (!left.ok)
-    return refuse(
-      429,
-      left.reason ?? 'day',
-      left.reason === 'visitor'
-        ? 'You have used your live minutes for today.'
-        : "Today's live minutes are used up. They start again at midnight UTC.",
-    )
+  const left = await take(request, env, minutes)
+  if (left instanceof Response) return left
   const r = await signSpeak(
     env,
     '/realtime/client_secrets',
     {
       expires_after_seconds: 120,
-      session: signedBack === true ? { modalities: ['slr', 'asr', 'slg'], slr, slg: AVATAR } : { modalities: ['slr', 'asr'], slr },
+      session: { modalities: ['slr', 'asr'], slr },
     },
     { 'Sign-Speak-Beta': 'slr-continuous, sign-activity-detection' },
   )
@@ -106,6 +101,20 @@ async function openSession(request: Request, env: Env): Promise<Response> {
   }
   const { client_secret, ice_servers } = (await r.json()) as { client_secret: { value: string }; ice_servers: unknown }
   return json({ secret: client_secret.value, iceServers: ice_servers, seconds: minutes * 60, ticket: left.ticket })
+}
+
+/** Takes minutes from the day's allowance, or says why not. What a clip or a voice takes is `spent` at once. */
+async function take(request: Request, env: Env, minutes: number, spent = false): Promise<{ ticket: string } | Response> {
+  const visitor = request.headers.get('CF-Connecting-IP') ?? 'local'
+  const left = await env.METER.get(env.METER.idFromName('all')).take(visitor, minutes, Number(env.MINUTES_PER_DAY), spent)
+  if (left.ok) return left
+  return refuse(
+    429,
+    left.reason ?? 'day',
+    left.reason === 'visitor'
+      ? 'You have used your live minutes for today.'
+      : "Today's live minutes are used up. They start again at midnight UTC.",
+  )
 }
 
 async function endSession(request: Request, env: Env): Promise<Response> {
@@ -163,9 +172,32 @@ async function speak(request: Request, env: Env): Promise<Response> {
   if (!env.SIGN_SPEAK_API_KEY) return refuse(503, 'no_key', 'The voice needs a Sign-Speak key on the server.')
   const { text } = await body(request)
   if (typeof text !== 'string' || !text.trim() || text.length > 300) return refuse(400, 'text', 'Send up to 300 characters.')
+  const left = await take(request, env, VOICE_MINUTES, true)
+  if (left instanceof Response) return left
   const r = await signSpeak(env, '/audio/speech', { input: text, voice: 'default-female' })
   if (!r.ok) return refuse(502, 'sign_speak', 'The voice did not answer.')
   return new Response(r.body, { headers: { 'Content-Type': 'audio/mpeg', 'Cache-Control': 'no-store' } })
+}
+
+type Clip = { id: string; status: string; output?: { url?: string; download_url?: string } }
+
+/** Has the avatar sign one line the room heard, and answers with the clip's address once it is ready. */
+async function signLine(request: Request, env: Env): Promise<Response> {
+  if (!env.SIGN_SPEAK_API_KEY) return refuse(503, 'no_key', 'The avatar needs a Sign-Speak key on the server.')
+  const { text } = await body(request)
+  if (typeof text !== 'string' || !text.trim() || text.length > 300) return refuse(400, 'text', 'Send up to 300 characters.')
+  const left = await take(request, env, CLIP_MINUTES, true)
+  if (left instanceof Response) return left
+  const asked = await signSpeak(env, '/sign/generations', { ...AVATAR, input: { text: text.trim() } })
+  if (!asked.ok) return refuse(502, 'sign_speak', 'The avatar did not answer.')
+  let clip = (await asked.json()) as Clip
+  for (let i = 0; i < 40 && (clip.status === 'queued' || clip.status === 'in_progress'); i++) {
+    await new Promise((r) => setTimeout(r, 500))
+    const r = await fetch(`${SIGN_SPEAK}/sign/generations/${clip.id}`, { headers: { Authorization: `Bearer ${env.SIGN_SPEAK_API_KEY}` } })
+    if (r.ok) clip = (await r.json()) as Clip
+  }
+  const src = clip.output?.url ?? clip.output?.download_url
+  return clip.status === 'completed' && src ? json({ src }) : refuse(502, 'sign_speak', 'The avatar could not sign that one.')
 }
 
 /** Passes the signer's own wording to Sign-Speak as feedback on the segment it misread. */

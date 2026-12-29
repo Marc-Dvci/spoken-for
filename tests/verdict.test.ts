@@ -94,7 +94,7 @@ describe('the words on the screens', () => {
     [{ kind: 'hedge', signedWords: '', voicedWords: 'I guess' }, '“I guess” was added.', 'The whole line.'],
     [
       { kind: 'smaller', signedWords: 'I led', voicedWords: 'helped with' },
-      'The room heard a smaller part: “helped with”.',
+      'You signed “I led”. The room heard “helped with”.',
       'The whole line.',
     ],
     [{ kind: 'missing', signedWords: 'one more thing.', voicedWords: '' }, 'The room has not heard this.', 'One more thing.'],

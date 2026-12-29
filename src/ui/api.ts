@@ -18,8 +18,8 @@ async function post(path: string, body: unknown, ms = 25_000): Promise<Response>
   throw new ApiError(e?.error?.message ?? 'Something went wrong on the server. Try again in a moment.')
 }
 
-export const openSession = async (mode: 'meeting' | 'alone' | 'sample', agreed: boolean, signedBack = false): Promise<Grant> =>
-  (await post('/api/session', { mode, agreed, signedBack })).json() as Promise<Grant>
+export const openSession = async (mode: 'meeting' | 'alone' | 'sample', agreed: boolean): Promise<Grant> =>
+  (await post('/api/session', { mode, agreed })).json() as Promise<Grant>
 
 /** Hands back the minutes a session did not use. It also gets through while the page is closing. */
 export const endSession = (ticket: string): void => void navigator.sendBeacon('/api/session/end', JSON.stringify({ ticket }))
@@ -37,5 +37,9 @@ export const readMeaning = async (q: Question): Promise<Answer | null> => {
 export const reportMisreading = async (segment: string, correction: string): Promise<void> => {
   await post('/api/misreading', { segment, correction }).catch(() => undefined)
 }
+
+/** The address of a clip of the avatar signing one heard line. It takes about five seconds. */
+export const signedClip = async (text: string): Promise<string> =>
+  ((await (await post('/api/signed', { text })).json()) as { src: string }).src
 
 export const speech = async (text: string): Promise<ArrayBuffer> => (await post('/api/speech', { text })).arrayBuffer()

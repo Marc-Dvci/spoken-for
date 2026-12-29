@@ -41,6 +41,9 @@ export function App() {
           ))}
         </ul>
         <button className="soft how" onClick={() => setClip(true)}>
+          <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+            <path d="M2 0.8v10.4L11 6z" fill="currentColor" />
+          </svg>
           How it works, in ASL
         </button>
       </nav>

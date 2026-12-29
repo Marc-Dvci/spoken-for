@@ -45,7 +45,7 @@ export function Stage({
       <section className="stage">
         <div className="picture">
           {picture}
-          <span className={signing === null ? 'state' : 'state on'}>{signing === null ? 'Hands resting' : 'Signing'}</span>
+          {signing !== null && <span className="state on">Signing</span>}
         </div>
         <div className="hears">
           <h2>The room hears</h2>

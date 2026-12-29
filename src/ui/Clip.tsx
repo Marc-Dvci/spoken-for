@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 
-export type ClipOf = { title: string; caption: string; src: string; from?: number; to?: number }
+/** `src` is null while the clip is being made. */
+export type ClipOf = { title: string; caption: string; src: string | null; from?: number; to?: number; problem?: string }
 
 /** A short signed clip in a dialog, played in a loop with its words underneath. */
 export function Clip({ clip, onClose }: { clip: ClipOf; onClose: () => void }) {
@@ -19,18 +20,24 @@ export function Clip({ clip, onClose }: { clip: ClipOf; onClose: () => void }) {
       aria-label={clip.title}
     >
       <h2>{clip.title}</h2>
-      <video
-        ref={video}
-        src={clip.src}
-        autoPlay
-        muted
-        playsInline
-        loop={to === undefined}
-        onLoadedMetadata={(e) => (e.currentTarget.currentTime = from)}
-        onTimeUpdate={(e) => {
-          if (to !== undefined && e.currentTarget.currentTime >= to) e.currentTarget.currentTime = from
-        }}
-      />
+      {clip.src === null ? (
+        <div className="making" role="status">
+          {clip.problem ?? 'The avatar is getting ready. It takes about five seconds.'}
+        </div>
+      ) : (
+        <video
+          ref={video}
+          src={clip.src}
+          autoPlay
+          muted
+          playsInline
+          loop={to === undefined}
+          onLoadedMetadata={(e) => (e.currentTarget.currentTime = from)}
+          onTimeUpdate={(e) => {
+            if (to !== undefined && e.currentTarget.currentTime >= to) e.currentTarget.currentTime = from
+          }}
+        />
+      )}
       <p>{clip.caption}</p>
       <button autoFocus onClick={() => dialog.current?.close()}>
         Close

@@ -5,7 +5,8 @@ export type Ledger = {
   visitors: Record<string, number>
   open: Record<string, { visitor: string; minutes: number; at: number }>
 }
-export type Ask = { day: string; visitor: string; minutes: number; perDay: number; ticket: string; at: number }
+/** `spent` minutes are gone at once: there is no session to hand any back. */
+export type Ask = { day: string; visitor: string; minutes: number; perDay: number; ticket: string; at: number; spent?: boolean }
 
 /** One address can use at most this share of a day's minutes. A whole office can sit behind one address. */
 export const VISITOR_SHARE = 0.7
@@ -19,7 +20,7 @@ export function reserve(stored: Ledger | undefined, ask: Ask): { ok: boolean; re
   if (mine + ask.minutes > ask.perDay * VISITOR_SHARE) return { ok: false, reason: 'visitor', ledger }
   ledger.used += ask.minutes
   ledger.visitors[ask.visitor] = mine + ask.minutes
-  ledger.open[ask.ticket] = { visitor: ask.visitor, minutes: ask.minutes, at: ask.at }
+  if (!ask.spent) ledger.open[ask.ticket] = { visitor: ask.visitor, minutes: ask.minutes, at: ask.at }
   return { ok: true, ledger }
 }
 

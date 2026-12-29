@@ -147,7 +147,10 @@ nav li a:hover {
 nav li a[aria-current] {
   background: #fff;
 }
-.how {
+nav .how {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
   margin-top: auto;
   background: #fff;
   white-space: normal;
@@ -483,6 +486,9 @@ aside {
   gap: var(--s2) var(--s3);
   flex-wrap: wrap;
 }
+.actions strong {
+  flex-basis: 100%;
+}
 .actions button:not(.link) {
   padding: 5px var(--s3);
   font-size: var(--text-s);
@@ -512,6 +518,15 @@ aside {
   object-fit: cover;
   background: #b9bbba;
 }
+.making {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--round);
+  background: var(--pale);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: var(--s5);
+}
 .clip p {
   font-size: var(--text-l);
   margin: var(--s3) 0;
@@ -530,6 +545,7 @@ aside {
 }
 .choice {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
   gap: var(--s2);
 }
@@ -682,7 +698,7 @@ input[type='radio'] {
     order: 3;
     width: 100%;
   }
-  .how {
+  nav .how {
     margin: 0 0 0 auto;
     position: static;
     padding: 6px var(--s3);

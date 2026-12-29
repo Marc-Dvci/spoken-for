@@ -9,8 +9,8 @@ let upstream: (c: Call) => Response | Promise<Response>
 beforeEach(() => {
   calls = []
   upstream = () => new Response('no', { status: 500 })
-  vi.stubGlobal('fetch', async (url: string, init: { headers: Record<string, string>; body: string }) => {
-    const call = { url, headers: init.headers, body: JSON.parse(init.body) as Record<string, unknown> }
+  vi.stubGlobal('fetch', async (url: string, init: { headers: Record<string, string>; body?: string }) => {
+    const call = { url, headers: init.headers, body: JSON.parse(init.body ?? '{}') as Record<string, unknown> }
     calls.push(call)
     return upstream(call)
   })
@@ -58,14 +58,10 @@ describe('opening a live session', () => {
     expect(text).not.toContain(KEY)
     expect(r.headers.get('Cache-Control')).toBe('no-store')
   })
-  it('asks for signing and speech in one session, and for the avatar only when the signer wants it', async () => {
+  it('asks for signing and speech in one session, read line by line', async () => {
     upstream = minted
     await send('/api/session', { mode: 'meeting', agreed: true })
-    await send('/api/session', { mode: 'meeting', agreed: true, signedBack: true })
-    const [plain, back] = calls.map((c) => c.body.session as { modalities: string[]; slr: { model: string; continuous: boolean } })
-    expect(plain!.modalities).toEqual(['slr', 'asr'])
-    expect(plain!.slr).toMatchObject({ model: 'iris.5.gaze', continuous: true })
-    expect(back!.modalities).toEqual(['slr', 'asr', 'slg'])
+    expect(calls[0]!.body.session).toMatchObject({ modalities: ['slr', 'asr'], slr: { model: 'iris.5.gaze', continuous: true } })
   })
   it('needs the signer’s agreement, except for the sample signer', async () => {
     upstream = minted
@@ -133,6 +129,44 @@ describe('reading the meaning', () => {
   })
   it('says no model is set up when there is no key', async () => {
     expect(await code(await send('/api/meaning', lines, env({ MODEL_API_KEY: undefined })))).toEqual([503, 'no_model'])
+  })
+})
+
+describe('a heard line, signed by the avatar', () => {
+  const clip = (status: string, output?: object) => Response.json({ id: 'gen_1', status, output })
+  it('answers with the clip’s address once it is ready', async () => {
+    vi.useFakeTimers()
+    const states = [clip('queued'), clip('in_progress'), clip('completed', { url: 'https://clips.test/a.mp4' })]
+    upstream = () => states.shift()!
+    const e = env()
+    const r = send('/api/signed', { text: ' We finished in 40 weeks. ' }, e)
+    await vi.advanceTimersByTimeAsync(2000)
+    expect(await (await r).json()).toEqual({ src: 'https://clips.test/a.mp4' })
+    expect(calls[0]!.body).toMatchObject({ input: { text: 'We finished in 40 weeks.' } })
+    expect(calls.slice(1).map((c) => c.url)).toEqual(Array(2).fill('https://api.sign-speak.com/v1/sign/generations/gen_1'))
+    expect(meter.take).toHaveBeenCalledWith('203.0.113.7', 0.1, 75, true)
+    vi.useRealTimers()
+  })
+  it('says so when the clip fails, never comes, or was refused', async () => {
+    upstream = () => clip('failed')
+    expect(await code(await send('/api/signed', { text: 'Hello.' }))).toEqual([502, 'sign_speak'])
+    upstream = () => new Response('no', { status: 500 })
+    expect(await code(await send('/api/signed', { text: 'Hello.' }))).toEqual([502, 'sign_speak'])
+    vi.useFakeTimers()
+    upstream = () => clip('queued')
+    const r = send('/api/signed', { text: 'Hello.' })
+    await vi.advanceTimersByTimeAsync(25_000)
+    expect(await code(await r)).toEqual([502, 'sign_speak'])
+    vi.useRealTimers()
+  })
+  it('spends nothing on an empty or long text, or when the day is used up', async () => {
+    const e = env()
+    for (const text of ['', ' ', 'x'.repeat(301), 7]) expect(await code(await send('/api/signed', { text }, e))).toEqual([400, 'text'])
+    expect(meter.take).not.toHaveBeenCalled()
+    meter.take.mockResolvedValue({ ok: false, reason: 'day' })
+    for (const path of ['/api/signed', '/api/speech']) expect(await code(await send(path, { text: 'Hello.' }, e))).toEqual([429, 'day'])
+    expect(calls).toHaveLength(0)
+    expect(await code(await send('/api/signed', { text: 'Hello.' }, env({ SIGN_SPEAK_API_KEY: undefined })))).toEqual([503, 'no_key'])
   })
 })
 

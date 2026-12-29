@@ -23,7 +23,6 @@ export async function openCall(
   picture: MediaStreamTrack,
   sound: MediaStreamTrack | null,
   onEvent: (e: Stamped) => void,
-  onAvatar?: (stream: MediaStream) => void,
   onOver?: () => void,
   onTooFew?: (tooFew: boolean) => void,
 ): Promise<Call> {
@@ -33,9 +32,6 @@ export async function openCall(
   else pc.addTransceiver('audio')
   picture.contentHint = 'motion'
   pc.addTrack(picture, new MediaStream([picture]))
-  pc.ontrack = (e) => {
-    if (e.track.kind === 'video') onAvatar?.(new MediaStream([e.track]))
-  }
 
   let zero = performance.now()
   const now = () => (performance.now() - zero) / 1000

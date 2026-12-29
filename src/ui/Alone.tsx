@@ -138,7 +138,7 @@ export function Alone() {
       <header className="top">
         <div>
           <h1>Sign one sentence. The app says it aloud, and it may change something on the way.</h1>
-          <p>Hearing people in a meeting only get the voice. Here you find out what it said.</p>
+          <p>Can you tell? The answer shows what you signed beside what everybody else heard.</p>
         </div>
       </header>
       <section className="solo">
@@ -155,7 +155,7 @@ export function Alone() {
         <div className="solo-side" aria-live="polite">
           {step === 'choose' && (
             <>
-              <h2>Let the sample signer sign one of these</h2>
+              <h2>Pick a sentence, and the sample signer signs it for you</h2>
               <ul className="samples">
                 {SAMPLES.map(([id, text]) => (
                   <li key={id}>

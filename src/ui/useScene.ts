@@ -78,9 +78,12 @@ export function useScene(scene: Scene) {
     const room = new Audio('/example/room.mp3')
     room.muted = true
     sound.current = room
+    // `/?at=22` opens on a moment of the scene, for links that point at one.
+    const at = Number(new URLSearchParams(location.search).get('at'))
+    if (at > 0 && at < scene.seconds && picture.current) picture.current.currentTime = at
     play()
     return () => room.pause()
-  }, [play])
+  }, [play, scene])
   useEffect(() => {
     for (const a of [sound.current, fixing.current]) if (a) a.muted = !sounds
   }, [sounds])

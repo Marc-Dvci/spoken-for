@@ -9,11 +9,12 @@ import { Agree } from './Agree.tsx'
 import { openSession, reportMisreading } from './api.ts'
 import { openCamera, openMicrophone, openTabSound } from './camera.ts'
 import { CheckList, isOpen, type Reply } from './CheckList.tsx'
-import { Clip, type ClipOf } from './Clip.tsx'
+import { Clip } from './Clip.tsx'
 import { Live } from './Live.tsx'
 import { Stage } from './Stage.tsx'
 import { TooFew } from './TooFew.tsx'
 import { problem, useLive } from './useLive.ts'
+import { useSigned } from './useSigned.ts'
 
 const random = (n: number): number => crypto.getRandomValues(new Uint32Array(1))[0]! % n
 
@@ -22,13 +23,12 @@ export function Meeting() {
   const live = useLive()
   const [name, setName] = useState('')
   const [from, setFrom] = useState<'room' | 'tab'>('room')
-  const [signedBack, setSignedBack] = useState(false)
   const [agreed, setAgreed] = useState(false)
   const [camera, setCamera] = useState<MediaStream | null>(null)
   const [note, setNote] = useState<string | null>(null)
   const [replies, setReplies] = useState<Record<string, Reply>>({})
   const [there, setThere] = useState(false)
-  const [clip, setClip] = useState<ClipOf | null>(null)
+  const { clip, setClip, sign } = useSigned()
   const [code] = useState(() => roomCode(random))
   const link = useRef<RoomLink<'signer'> | null>(null)
   const tape = useRef<{ recorder: MediaRecorder; parts: Blob[]; zero: number } | null>(null)
@@ -90,7 +90,7 @@ export function Meeting() {
       const picture = await openCamera()
       tracks.current.push(...picture.getTracks())
       setCamera(picture)
-      const call = await live.start(() => openSession('meeting', agreed, signedBack), picture.getVideoTracks()[0]!, sound)
+      const call = await live.start(() => openSession('meeting', agreed), picture.getVideoTracks()[0]!, sound)
       if (!call) return finish()
       call.send({ type: 'slr.start' })
       // The signer's own recording, for replaying a line. It stays in this tab.
@@ -143,7 +143,15 @@ export function Meeting() {
   }
 
   const open = meeting.lines.filter(isOpen).length
-  const list = { meeting, replies, onAsk: ask, onDismiss: dismiss, onReplay: replay, onCorrect: correct }
+  const list = {
+    meeting,
+    replies,
+    onAsk: ask,
+    onDismiss: dismiss,
+    onReplay: replay,
+    onCorrect: correct,
+    onSignedBack: (l: Line) => sign(heardFor(meeting, l)),
+  }
 
   if (live.state === 'off' || live.state === 'ended')
     return (
@@ -162,7 +170,7 @@ export function Meeting() {
             ) : (
               <>
                 <h1>Put this screen where you can see it, with the camera on you. It shows what your interpreter says for you.</h1>
-                <p>Your interpreter gets a link for their phone, and sees only what you ask them to say again.</p>
+                <p>Once it starts, a code appears for your interpreter’s phone. They see only what you ask them to say again.</p>
               </>
             )}
           </div>
@@ -203,12 +211,13 @@ export function Meeting() {
                 <input type="radio" name="from" checked={from === 'tab'} onChange={() => setFrom('tab')} /> In a video call, in another tab
               </label>
             </fieldset>
-            <label>
-              <input type="checkbox" checked={signedBack} onChange={(e) => setSignedBack(e.target.checked)} /> Sign the room’s words back to
-              me
-            </label>
             <Agree agreed={agreed} onChange={setAgreed} />
-            <button disabled={!agreed || !name.trim()}>Start</button>
+            <div className="choice">
+              <button disabled={!agreed || !name.trim()}>Start</button>
+              {(!agreed || !name.trim()) && (
+                <p className="none">Needs {[!name.trim() && 'your name', !agreed && 'your agreement'].filter(Boolean).join(' and ')}.</p>
+              )}
+            </div>
           </form>
         )}
         {clip && <Clip clip={clip} onClose={() => setClip(null)} />}
@@ -240,30 +249,21 @@ export function Meeting() {
         {...list}
         picture={<Live stream={camera} label="You" mirror />}
         aside={
-          signedBack && live.avatar && there ? (
-            <>
-              <h2>The room, signed</h2>
-              <div className="picture">
-                <Live stream={live.avatar} label="The room’s words, signed" />
+          <>
+            <h2>{there ? 'Your interpreter is connected' : 'For your interpreter’s phone'}</h2>
+            {there ? (
+              <div className="phone small">
+                <p>They see what you ask for, and nothing else.</p>
               </div>
-            </>
-          ) : (
-            <>
-              <h2>{there ? 'Your interpreter is connected' : 'For your interpreter’s phone'}</h2>
-              {there ? (
-                <div className="phone small">
-                  <p>They see what you ask for, and nothing else.</p>
-                </div>
-              ) : (
-                <div className="invite">
-                  <div dangerouslySetInnerHTML={{ __html: qr }} role="img" aria-label="QR code for the interpreter’s link" />
-                  <button className="soft" onClick={() => void navigator.clipboard.writeText(address)}>
-                    Copy link
-                  </button>
-                </div>
-              )}
-            </>
-          )
+            ) : (
+              <div className="invite">
+                <div dangerouslySetInnerHTML={{ __html: qr }} role="img" aria-label="QR code for the interpreter’s link" />
+                <button className="soft" onClick={() => void navigator.clipboard.writeText(address)}>
+                  Copy link
+                </button>
+              </div>
+            )}
+          </>
         }
         hearing={live.reading.hearing}
         signing={live.reading.signingSince}

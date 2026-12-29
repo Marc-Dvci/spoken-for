@@ -13,7 +13,7 @@ export function headline(findings: Finding[]): string {
     case 'hedge':
       return `“${f.voicedWords}” was added.`
     case 'smaller':
-      return `The room heard a smaller part: “${f.voicedWords}”.`
+      return `You signed “${f.signedWords}”. The room heard “${f.voicedWords}”.`
     case 'missing':
       return 'The room has not heard this.'
   }

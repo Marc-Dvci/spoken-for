@@ -22,6 +22,7 @@ export async function fakeCall(
     options.meaning ? r.fulfill({ json: options.meaning }) : r.fulfill({ status: 502, json: { error: { message: 'no' } } }),
   )
   await page.route('**/api/speech', (r) => r.fulfill({ path: 'public/example/again-1.mp3', contentType: 'audio/mpeg' }))
+  await page.route('**/api/signed', (r) => r.fulfill({ json: { src: '/example/signed-heard-1.mp4' } }))
   await page.route('https://api.sign-speak.com/**', (r) =>
     r.request().method() === 'POST'
       ? r.fulfill({

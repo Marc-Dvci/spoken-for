@@ -29,7 +29,6 @@ export function useLive() {
   const [reading, setReading] = useState<Reading>(nothingYet)
   const [state, setState] = useState<LiveState>('off')
   const [error, setError] = useState<string | null>(null)
-  const [avatar, setAvatar] = useState<MediaStream | null>(null)
   const [tooFew, setTooFew] = useState(false)
   const now = useCallback(() => call.current?.now() ?? 0, [])
   const { meeting, tell, reset } = useMeeting(readMeaning, now)
@@ -77,7 +76,6 @@ export function useLive() {
               if (i.kind === 'hearing') tell({ type: 'speaking', now: i.text !== '' })
             }
           },
-          setAvatar,
           () => endSession(granted.ticket),
           setTooFew,
         )
@@ -91,5 +89,5 @@ export function useLive() {
     },
     [reset, tell],
   )
-  return { state, error, reading, meeting, tell, avatar, tooFew, now, start, stop, call }
+  return { state, error, reading, meeting, tell, tooFew, now, start, stop, call }
 }

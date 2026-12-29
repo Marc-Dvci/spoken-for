@@ -106,7 +106,7 @@ export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSign
                       </button>
                     )}
                     <button className="link" onClick={() => onDismiss(l)}>
-                      It was fine
+                      It’s fine
                     </button>
                   </span>
                 )}

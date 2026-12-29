@@ -24,6 +24,10 @@ describe('the daily budget', () => {
       used: 6,
     })
   })
+  it('keeps no ticket for minutes that are spent at once', () => {
+    const { ledger } = reserve(undefined, ask({ minutes: 0.1, spent: true }))
+    expect([ledger.used, ledger.open]).toEqual([0.1, {}])
+  })
   it('gives back unused minutes, once', () => {
     const { ledger } = reserve(undefined, ask())
     const after = settle(ledger, 't1', 90_000)

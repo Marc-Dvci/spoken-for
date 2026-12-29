@@ -20,12 +20,31 @@ test('the example marks the four lines that came out differently and leaves the 
   await jump(page, 47.5)
   await expect(page.locator('.lines tbody tr')).toHaveCount(6)
   await expect(row(page, '14 weeks')).toContainText('You signed 14 weeks. The room heard 40 weeks.')
-  await expect(row(page, 'school program')).toContainText('The room heard a smaller part')
+  await expect(row(page, 'school program')).toContainText('The room heard “helped with”.')
   await expect(row(page, 'next project')).toContainText('“I guess” was added.')
   await expect(row(page, '5% raise')).toContainText('The room has not heard this.')
   await expect(row(page, 'trained')).toContainText('Heard as signed')
   await expect(row(page, 'another team')).toContainText('Heard as signed')
   await accessible(page)
+})
+
+test('a link can open on a moment of the example, with everything before it already read', async ({ page }) => {
+  await page.goto('/?at=22')
+  await expect(row(page, '14 weeks')).toContainText('The room heard 40 weeks.')
+  await expect(row(page, 'school program')).toContainText('helped with')
+})
+
+test('nothing jumps while the example loads and plays', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.assign(window, { shift: 0 })
+    new PerformanceObserver((list) => {
+      for (const e of list.getEntries() as unknown as { value: number; hadRecentInput: boolean }[])
+        if (!e.hadRecentInput) (window as unknown as { shift: number }).shift += e.value
+    }).observe({ type: 'layout-shift', buffered: true })
+  })
+  await page.goto('/')
+  await expect(page.locator('.loud')).toContainText('tell me about your year', { timeout: 15_000 })
+  expect(await page.evaluate(() => (window as unknown as { shift: number }).shift)).toBeLessThan(0.1)
 })
 
 test('asking sends the words to the interpreter, and the line clears once the room hears them', async ({ page }) => {
@@ -136,6 +155,10 @@ test('a meeting connects the interpreter, flags a line, and lets the signer corr
   await row(page, '14 weeks').getByRole('button', { name: 'Ask to say it again' }).click()
   await expect.poll(() => toPhone).toMatchObject([{ type: 'ask', kind: 'number', say: '14 weeks, not 40 weeks.' }])
   await accessible(page)
+
+  await row(page, '14 weeks').getByRole('button', { name: 'See it signed' }).click()
+  await expect(page.getByRole('dialog').locator('video')).toHaveAttribute('src', '/example/signed-heard-1.mp4')
+  await page.keyboard.press('Escape')
 
   await row(page, '14 weeks').getByRole('button', { name: 'I signed something else' }).click()
   await page.getByLabel('What you signed').fill('We finished in 40 weeks.')
