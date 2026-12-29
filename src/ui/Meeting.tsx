@@ -16,7 +16,13 @@ import { TooFew } from './TooFew.tsx'
 import { problem, useLive } from './useLive.ts'
 import { useSigned } from './useSigned.ts'
 
-const random = (n: number): number => crypto.getRandomValues(new Uint32Array(1))[0]! % n
+/** A fair draw below `n`, at most 32: five random bits, drawn again when they are too high. */
+const random = (n: number): number => {
+  for (;;) {
+    const bits = crypto.getRandomValues(new Uint8Array(1))[0]! & 31
+    if (bits < n) return bits
+  }
+}
 
 /** A real meeting: this screen for the signer, a phone for the interpreter. */
 export function Meeting() {
