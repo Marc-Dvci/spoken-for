@@ -1,0 +1,203 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test, type Page } from '@playwright/test'
+import { fakeCall } from './fake-call.ts'
+
+const accessible = async (page: Page) => {
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
+  expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
+}
+/** Moves the example forward: its clock is the picture's own time. */
+const jump = (page: Page, to: number) =>
+  page
+    .locator('.picture video')
+    .first()
+    .evaluate((v: HTMLVideoElement, t) => void (v.currentTime = t), to)
+const row = (page: Page, text: string) => page.locator('.lines tbody tr', { hasText: text })
+
+test('the example marks the four lines that came out differently and leaves the other two alone', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Dana signs in a yearly review')
+  await jump(page, 47.5)
+  await expect(page.locator('.lines tbody tr')).toHaveCount(6)
+  await expect(row(page, '14 weeks')).toContainText('You signed 14 weeks. The room heard 40 weeks.')
+  await expect(row(page, 'school program')).toContainText('The room heard a smaller part')
+  await expect(row(page, 'next project')).toContainText('“I guess” was added.')
+  await expect(row(page, '5% raise')).toContainText('The room has not heard this.')
+  await expect(row(page, 'trained')).toContainText('Heard as signed')
+  await expect(row(page, 'another team')).toContainText('Heard as signed')
+  await accessible(page)
+})
+
+test('asking sends the words to the interpreter, and the line clears once the room hears them', async ({ page }) => {
+  await page.goto('/')
+  await jump(page, 47.5)
+  await row(page, '5% raise').getByRole('button', { name: 'Ask to say it again' }).click()
+  const phone = page.locator('.phone')
+  await expect(phone).toContainText('I asked for a 5% raise.')
+  await phone.getByRole('button', { name: 'I’ll say it now' }).click()
+  await expect(row(page, '5% raise')).toContainText('Said again, heard as signed', { timeout: 12_000 })
+  await expect(phone).toContainText('All said.')
+})
+
+test('the interpreter answers alone if the visitor only watches', async ({ page }) => {
+  await page.goto('/')
+  await jump(page, 20)
+  await row(page, '14 weeks').getByRole('button', { name: 'Ask to say it again' }).click()
+  await expect(row(page, '14 weeks')).toContainText('Said again, heard as signed', { timeout: 25_000 })
+})
+
+test('signed clips open in a dialog and close with the keyboard', async ({ page }) => {
+  await page.goto('/')
+  await jump(page, 20)
+  await row(page, '14 weeks').getByRole('button', { name: 'See it signed' }).click()
+  await expect(page.getByRole('dialog', { name: 'What the room heard, signed' })).toContainText('We finished in 40 weeks.')
+  await accessible(page)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.getByRole('button', { name: 'How it works, in ASL' }).click()
+  await expect(page.getByRole('dialog')).toContainText('You sign, and your interpreter speaks for you.')
+})
+
+const LINE = { id: 'seg_1', start: 0, end: 3, text: 'I finished the report in two weeks.', status: 'final' }
+const ALONE = [
+  { t: 0.05, type: 'slr.started' },
+  { t: 1000.1, type: 'slr.transcript.done', item_id: 'a', text: LINE.text, segments: [LINE] },
+  {
+    t: 1001.2,
+    type: 'asr.transcript.done',
+    item_id: 'b',
+    text: 'I finished the report in 4 weeks.',
+    segments: [{ id: 'x', start: 1, end: 3, text: 'I finished the report in 4 weeks.' }],
+  },
+]
+
+test('the solo page asks first, then shows what the voice changed', async ({ page }) => {
+  await fakeCall(page, ALONE)
+  await page.goto('/alone')
+  await accessible(page)
+  await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
+  await page.getByRole('button', { name: 'Sign it' }).click()
+  await expect(page.getByText('Did it say what you signed?')).toBeVisible({ timeout: 20_000 })
+  await expect(page.locator('main')).not.toContainText('4 weeks')
+  await page.getByRole('button', { name: 'No, something changed' }).click()
+  await expect(page.locator('main')).toContainText('You signed two weeks. The room heard 4 weeks.')
+  await expect(page.locator('main')).toContainText('You were right.')
+})
+
+test('a day without live minutes says so in plain words', async ({ page }) => {
+  await fakeCall(page, [], { status: 429 })
+  await page.goto('/alone')
+  await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
+  await page.getByRole('button', { name: 'Sign it' }).click()
+  await expect(page.getByRole('alert')).toContainText("Today's live minutes are used up.")
+})
+
+const MEETING = [
+  { t: 0.05, type: 'slr.started' },
+  {
+    t: 1.2,
+    type: 'asr.transcript.done',
+    item_id: 'v1',
+    text: 'We finished in 40 weeks.',
+    segments: [{ id: 'x', start: 0.2, end: 0.9, text: 'We finished in 40 weeks.' }],
+  },
+  {
+    t: 1.6,
+    type: 'slr.transcript.delta',
+    item_id: 's',
+    text: '',
+    segments: [{ id: 'seg_a1', start: 0, end: 1.4, text: 'We finished in 14 weeks.', status: 'final' }],
+  },
+]
+
+test('a meeting connects the interpreter, flags a line, and lets the signer correct a misreading', async ({ page }) => {
+  await fakeCall(page, MEETING, { meaning: { voiced: ['v1'], differences: [] } })
+  let toPhone: Record<string, string>[] = []
+  let phone: ((m: object) => void) | undefined
+  await page.routeWebSocket(/\/api\/room\//, (ws) => {
+    phone = (m) => ws.send(JSON.stringify(m))
+    ws.onMessage((m) => void toPhone.push(JSON.parse(String(m)) as Record<string, string>))
+    phone({ type: 'here', signer: true, interpreter: false })
+  })
+  const feedback = page.waitForRequest('**/api/misreading')
+  await page.route('**/api/misreading', (r) => r.fulfill({ json: { ok: true } }))
+  await page.goto('/meeting')
+  await accessible(page)
+  await expect(page.getByRole('button', { name: 'Start' })).toBeDisabled()
+  await page.getByLabel('Your name').fill('Dana')
+  await page.getByLabel(/I agree/).check()
+  await page.getByRole('button', { name: 'Start' }).click()
+  await expect(page.getByRole('img', { name: /QR code/ })).toBeVisible()
+  await expect(row(page, '14 weeks')).toContainText('The room heard 40 weeks.')
+  phone!({ type: 'here', signer: true, interpreter: true })
+  await expect(page.getByText('Your interpreter is connected')).toBeVisible()
+  await expect.poll(() => toPhone).toContainEqual({ type: 'hello', name: 'Dana' })
+  toPhone = []
+  await row(page, '14 weeks').getByRole('button', { name: 'Ask to say it again' }).click()
+  await expect.poll(() => toPhone).toMatchObject([{ type: 'ask', kind: 'number', say: '14 weeks, not 40 weeks.' }])
+  await accessible(page)
+
+  await row(page, '14 weeks').getByRole('button', { name: 'I signed something else' }).click()
+  await page.getByLabel('What you signed').fill('We finished in 40 weeks.')
+  await page.getByRole('button', { name: 'Save', exact: true }).click()
+  await expect(page.locator('.lines tbody')).toContainText('Heard as signed')
+  expect((await feedback).postDataJSON()).toEqual({ segment: 'seg_a1', correction: 'We finished in 40 weeks.' })
+
+  await page.getByRole('button', { name: 'End meeting' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Go over it with your interpreter')
+  const download = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'Save as text' }).click()
+  expect((await download).suggestedFilename()).toBe('spoken-for.txt')
+})
+
+test('the interpreter’s phone shows one request at a time and answers it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 780 })
+  const sent: object[] = []
+  await page.routeWebSocket(/\/api\/room\/BCDFGH/, (ws) => {
+    ws.onMessage((m) => void sent.push(JSON.parse(String(m)) as object))
+    for (const m of [
+      { type: 'here', signer: true, interpreter: true },
+      { type: 'hello', name: 'Dana' },
+      { type: 'ask', id: 'a', kind: 'number', say: '14 weeks, not 40 weeks.', heard: 'We finished in 40 weeks.' },
+      { type: 'ask', id: 'b', kind: 'missing', say: 'I asked for a 5% raise.', heard: '' },
+    ])
+      ws.send(JSON.stringify(m))
+  })
+  await page.goto('/i/BCDFGH')
+  await expect(page.locator('.phone')).toContainText('Interpreting for Dana')
+  await expect(page.locator('.say')).toHaveText('14 weeks, not 40 weeks.')
+  await expect(page.locator('.more')).toHaveText('1 more after this one')
+  await accessible(page)
+  await page.getByRole('button', { name: 'In a moment' }).click()
+  await expect(page.locator('.say')).toHaveText('I asked for a 5% raise.')
+  await page.getByRole('button', { name: 'I’ll say it now' }).click()
+  expect(sent).toEqual([
+    { type: 'later', id: 'a' },
+    { type: 'saying', id: 'b' },
+  ])
+})
+
+test('a link with a broken code says what to do', async ({ page }) => {
+  await page.goto('/i/AEIOU1')
+  await expect(page.getByRole('heading')).toContainText('Ask for the link again')
+})
+
+for (const [width, height] of [
+  [1366, 650],
+  [1280, 720],
+  [1440, 900],
+  [1920, 1080],
+  [390, 844],
+] as const)
+  test(`nothing spills sideways and the main button is in the window at ${width} x ${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    await page.goto('/')
+    await jump(page, 20)
+    const ask = page.getByRole('button', { name: 'Ask to say it again' }).first()
+    await expect(ask).toBeVisible()
+    if (width > 700) await expect(ask).toBeInViewport()
+    for (const path of ['/', '/alone', '/meeting']) {
+      if (path !== '/') await page.goto(path)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+    }
+  })

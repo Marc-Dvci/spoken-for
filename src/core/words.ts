@@ -208,6 +208,8 @@ export function negations(text: string): Span[] {
   for (const m of text.replace(/[’‘]/g, "'").matchAll(NOT)) {
     // "No, I finished it" answers a question; the sentence after it is not negated.
     if (/^no$/i.test(m[0]) && /^\s*,/.test(text.slice(m.index + 2))) continue
+    // "14 weeks, not 40" corrects a detail; it does not turn the sentence around.
+    if (/^not$/i.test(m[0]) && /,\s*$/.test(text.slice(0, m.index)) && /^\s+(?:\S+\s*){1,3}$/.test(text.slice(m.index + 3))) continue
     out.push({ text: m[0], index: m.index })
   }
   return out

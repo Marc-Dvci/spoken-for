@@ -85,6 +85,8 @@ describe('negations', () => {
     ['Nobody told me.', 1],
     ['I want to move.', 0],
     ['No, I finished it.', 0],
+    ['That was 14 weeks, not 40.', 0],
+    ['It is ready, but I do not like it.', 1],
     ['I know the notes.', 0],
   ])('counts %s', (sentence, n) => {
     expect(negations(sentence)).toHaveLength(n)

@@ -56,6 +56,18 @@ describe('a meeting', () => {
     expect(heardFor(m, m.lines[0]!)).toBe('Sorry, I led the school program.')
   })
 
+  it('accepts a correction in the words people use for one, with or without a model', () => {
+    const m = run(
+      { type: 'signed', lines: [sign('s1', 4, "We're done in 14 weeks.")] },
+      hear('v1', 5.5, 'We finished in 40 weeks.'),
+      answer('s1', 'v1', { voiced: ['v1'] }),
+      { type: 'ask', id: 's1' },
+      hear('v2', 20, 'That was 14 weeks, not 40.'),
+    )
+    expect(step(m, answer('s1', 'v2', null)).lines[0]?.status).toBe('fixed')
+    expect(step(m, answer('s1', 'v2', { voiced: ['v2'] })).lines[0]?.status).toBe('fixed')
+  })
+
   it('keeps a line open when the second try is still different', () => {
     const m = run(
       { type: 'signed', lines: [led] },
