@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { hedge } from '../worker/hedge.ts'
+import { hedge } from '../../worker/hedge.ts'
 
 const never = () => new Promise<string>(() => undefined)
 

@@ -77,7 +77,7 @@ const signSpeak = (env: Env, path: string, payload: unknown, headers: Record<str
 async function openSession(request: Request, env: Env): Promise<Response> {
   if (!env.SIGN_SPEAK_API_KEY) return refuse(503, 'no_key', 'Live reading needs a Sign-Speak key on the server.')
   const { mode, agreed, signedBack } = await body(request)
-  if (typeof mode !== 'string' || !(mode in SESSIONS)) return refuse(400, 'mode', 'Unknown kind of session.')
+  if (typeof mode !== 'string' || !Object.hasOwn(SESSIONS, mode)) return refuse(400, 'mode', 'Unknown kind of session.')
   if (mode !== 'sample' && agreed !== true) return refuse(400, 'agreement', "Agree to Sign-Speak's terms first.")
   const { minutes, slr } = SESSIONS[mode as Mode]
   const visitor = request.headers.get('CF-Connecting-IP') ?? 'local'

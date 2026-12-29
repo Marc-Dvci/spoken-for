@@ -14,6 +14,7 @@ export const VISITOR_SHARE = 0.7
 export function reserve(stored: Ledger | undefined, ask: Ask): { ok: boolean; reason?: 'day' | 'visitor'; ledger: Ledger } {
   const ledger: Ledger = stored?.day === ask.day ? structuredClone(stored) : { day: ask.day, used: 0, visitors: {}, open: {} }
   const mine = ledger.visitors[ask.visitor] ?? 0
+  if (!(ask.minutes > 0)) return { ok: false, reason: 'day', ledger }
   if (ledger.used + ask.minutes > ask.perDay) return { ok: false, reason: 'day', ledger }
   if (mine + ask.minutes > ask.perDay * VISITOR_SHARE) return { ok: false, reason: 'visitor', ledger }
   ledger.used += ask.minutes

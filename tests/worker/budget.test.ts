@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { reserve, settle, VISITOR_SHARE, type Ask } from '../worker/budget.ts'
+import { reserve, settle, VISITOR_SHARE, type Ask } from '../../worker/budget.ts'
 
 const ask = (over: Partial<Ask> = {}): Ask => ({ day: '2026-12-30', visitor: 'a', minutes: 6, perDay: 60, ticket: 't1', at: 0, ...over })
 
@@ -13,6 +13,10 @@ describe('the daily budget', () => {
     const stored = { day: '2026-12-30', used: 40, visitors: { a: 60 * VISITOR_SHARE - 5 }, open: {} }
     expect(reserve(stored, ask())).toMatchObject({ ok: false, reason: 'visitor' })
     expect(reserve(stored, ask({ visitor: 'b' })).ok).toBe(true)
+  })
+  it.each([NaN, 0, -5, Infinity])('never hands out %d minutes', (minutes) => {
+    const { ok, ledger } = reserve(undefined, ask({ minutes }))
+    expect([ok, ledger.used]).toEqual([false, 0])
   })
   it('starts again the next day', () => {
     expect(reserve({ day: '2026-12-29', used: 60, visitors: { a: 60 }, open: {} }, ask()).ledger).toMatchObject({

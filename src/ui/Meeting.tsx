@@ -181,7 +181,7 @@ export function Meeting() {
           </p>
         )}
         {meeting.lines.length ? (
-          <CheckList {...list} />
+          <CheckList {...list} onAsk={undefined} />
         ) : (
           <form
             className="setup"
