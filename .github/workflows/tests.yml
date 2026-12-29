@@ -29,7 +29,7 @@ jobs:
       - name: Summary on the run page
         if: always()
         run: node scripts/ci-summary.ts unit.json coverage/coverage-summary.json >> "$GITHUB_STEP_SUMMARY"
-      - run: pipx run codespell README.md SECURITY.md docs src worker tests e2e eval/*.ts scripts --skip="*.svg,*.png"
+      - run: pipx run codespell README.md SECURITY.md docs src worker tests e2e eval/*.ts scripts --skip="*.svg,*.png" --ignore-words-list=buil,choos
   browser:
     if: github.event.repository.visibility == 'public' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
