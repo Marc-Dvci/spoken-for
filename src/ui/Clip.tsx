@@ -1,16 +1,29 @@
 import { useEffect, useRef } from 'react'
+import type { Finding } from '../core/types.ts'
+import { Marked } from './Marked.tsx'
 
 /** `src` is null while the clip is being made. */
-export type ClipOf = { title: string; caption: string; src: string | null; from?: number; to?: number; problem?: string }
+export type ClipOf = {
+  title: string
+  signed?: string
+  heard?: string
+  /** What to mark in the two lines. */
+  findings?: Finding[]
+  caption?: string
+  src: string | null
+  from?: number
+  to?: number
+  problem?: string
+}
 
-/** A short signed clip in a dialog, played in a loop with its words underneath. */
+/** A short signed clip in a dialog, played in a loop with what was signed and what was heard underneath. */
 export function Clip({ clip, onClose }: { clip: ClipOf; onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const video = useRef<HTMLVideoElement>(null)
   useEffect(() => {
     dialog.current?.showModal()
   }, [])
-  const { from = 0, to } = clip
+  const { from = 0, to, findings = [] } = clip
   return (
     <dialog
       ref={dialog}
@@ -38,7 +51,25 @@ export function Clip({ clip, onClose }: { clip: ClipOf; onClose: () => void }) {
           }}
         />
       )}
-      <p>{clip.caption}</p>
+      <dl>
+        {clip.signed && (
+          <div>
+            <dt>Signed</dt>
+            <dd className="hand">
+              <Marked text={clip.signed} findings={findings} side="signedWords" />
+            </dd>
+          </div>
+        )}
+        {clip.heard && (
+          <div>
+            <dt>Heard</dt>
+            <dd>
+              <Marked text={clip.heard} findings={findings} side="voicedWords" />
+            </dd>
+          </div>
+        )}
+      </dl>
+      {clip.caption && <p>{clip.caption}</p>}
       <button autoFocus onClick={() => dialog.current?.close()}>
         Close
       </button>

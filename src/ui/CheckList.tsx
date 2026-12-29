@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { headline } from '../core/ask.ts'
 import { heardFor, type Line, type Meeting } from '../core/session.ts'
+import type { Finding } from '../core/types.ts'
+import { Headline } from './Headline.tsx'
 import { Marked } from './Marked.tsx'
 
 export type Reply = 'sent' | 'saying' | 'later'
@@ -25,13 +26,15 @@ const STATE: Record<Line['status'], string> = {
   unsaid: '',
   fixed: 'Said again, heard as signed',
 }
-const REPLY: Record<Reply, string> = {
+export const REPLY: Record<Reply, string> = {
   sent: 'Sent to your interpreter.',
   saying: 'Your interpreter is saying it.',
   later: 'Your interpreter will say it in a moment.',
 }
 
 export const isOpen = (l: Line): boolean => l.status === 'check' || l.status === 'unsaid'
+/** The words to mark in a line, as long as it is open. */
+export const toMark = (l: Line): Finding[] => (isOpen(l) ? l.findings : [])
 
 /** Every signed line beside what the room heard, newest first. The ones to check carry their action. */
 export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSignedBack, onCorrect }: Props) {
@@ -62,7 +65,7 @@ export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSign
                   />
                 ) : (
                   <span className="hand">
-                    <Marked text={l.signed.text} findings={isOpen(l) ? l.findings : []} side="signedWords" />
+                    <Marked text={l.signed.text} findings={toMark(l)} side="signedWords" />
                   </span>
                 )}
                 <div className="links">
@@ -80,7 +83,7 @@ export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSign
               </td>
               <td>
                 {heard ? (
-                  <Marked text={heard} findings={isOpen(l) ? l.findings : []} side="voicedWords" />
+                  <Marked text={heard} findings={toMark(l)} side="voicedWords" />
                 ) : (
                   <span className="none">{l.status === 'waiting' ? '…' : 'Nothing yet'}</span>
                 )}
@@ -99,7 +102,7 @@ export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSign
                   <span role="status">{REPLY[reply]}</span>
                 ) : (
                   <span className="actions">
-                    <strong>{headline(l.findings)}</strong>
+                    <Headline findings={l.findings} />
                     {onAsk && (
                       <button className="soft" onClick={() => onAsk(l)}>
                         Ask to say it again

@@ -204,7 +204,7 @@ export function Alone() {
                 {SAMPLES.map(([id, text]) => (
                   <li key={id}>
                     <button
-                      className="soft"
+                      className="hand"
                       onClick={() => {
                         setSample(id)
                         setCamera(null)
@@ -222,14 +222,20 @@ export function Alone() {
                 <button disabled={!agreed} onClick={() => void chooseCamera()}>
                   Use my camera
                 </button>
+                {!agreed && <p className="none">Needs your agreement.</p>}
               </div>
             </>
           )}
           {step === 'ready' && (
             <>
-              <p className="loud">
-                {sample ? 'The sample signer is ready.' : 'Sign one sentence, with a number or a “not” in it if you like.'}
-              </p>
+              {sample ? (
+                <>
+                  <h2>The sample signer will sign</h2>
+                  <p className="loud hand">{SAMPLES.find(([id]) => id === sample)?.[1]}</p>
+                </>
+              ) : (
+                <p className="loud">Sign one sentence, with a number or a “not” in it if you like.</p>
+              )}
               <div className="choice">
                 <button onClick={() => void begin()}>{sample ? 'Sign it' : 'Start signing'}</button>
                 <button className="soft" onClick={() => setStep('choose')}>

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { heardFor } from '../core/session.ts'
 import type { Scene } from '../core/timeline.ts'
 import { Clip, type ClipOf } from './Clip.tsx'
-import { isOpen } from './CheckList.tsx'
+import { isOpen, toMark } from './CheckList.tsx'
 import { Phone } from './Phone.tsx'
 import { follow } from './router.ts'
 import { Stage } from './Stage.tsx'
@@ -28,11 +28,16 @@ function Playing({ scene }: { scene: Scene }) {
         <div>
           <h1>Dana signs in a yearly review, and an interpreter says it aloud. This screen shows what the room hears.</h1>
           <p>
-            {open
-              ? `${open === 1 ? 'One line' : `${open} lines`} to check. Ask for one again, and the interpreter’s phone shows what to say.`
-              : s.ended
-                ? 'The room has now heard everything as it was signed.'
-                : 'Lines that came out differently are marked a few seconds later.'}
+            {open ? (
+              <>
+                <strong className="count">{open === 1 ? 'One line' : `${open} lines`} to check.</strong> Ask for one again, and the
+                interpreter’s phone shows what to say.
+              </>
+            ) : s.ended ? (
+              'The room has now heard everything as it was signed.'
+            ) : (
+              'Lines that came out differently are marked a few seconds later.'
+            )}
           </p>
         </div>
         <div className="top-actions">
@@ -70,7 +75,7 @@ function Playing({ scene }: { scene: Scene }) {
         aside={
           <>
             <h2>The interpreter’s phone</h2>
-            <Phone small name="Dana" asks={s.asks} done={s.done} saying={s.saying} onSaying={s.sayAgain} onLater={() => undefined} />
+            <Phone small name="Dana" asks={s.asks} done={s.done} saying={s.saying} onSaying={s.sayAgain} onLater={s.later} />
           </>
         }
         meeting={s.meeting}
@@ -84,7 +89,7 @@ function Playing({ scene }: { scene: Scene }) {
         onReplay={(l) =>
           setClip({
             title: 'What Dana signed',
-            caption: l.signed.text,
+            signed: l.signed.text,
             src: '/example/signer.mp4',
             from: l.signed.start - 0.6,
             to: l.signed.end,
@@ -93,7 +98,8 @@ function Playing({ scene }: { scene: Scene }) {
         onSignedBack={(l) => {
           const heard = heardFor(s.meeting, l)
           const file = scene.signedBack[heard]
-          if (file) setClip({ title: 'What the room heard, signed', caption: heard, src: `/example/${file}` })
+          if (file)
+            setClip({ title: 'What the room heard, signed', signed: l.signed.text, heard, findings: toMark(l), src: `/example/${file}` })
         }}
       />
       <p className="source">

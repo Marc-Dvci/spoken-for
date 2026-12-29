@@ -37,7 +37,7 @@ export function Phone({ name, asks, done, saying, onSaying, onLater, small }: Pr
             <div className="feed-actions">
               <button onClick={() => onSaying(next.id)}>I’ll say it now</button>
               <button className="soft" onClick={() => onLater(next.id)}>
-                {small ? 'Later' : 'In a moment'}
+                Later
               </button>
             </div>
           )}

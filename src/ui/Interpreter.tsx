@@ -13,6 +13,7 @@ export function Interpreter({ code }: { code: string }) {
   const [saying, setSaying] = useState<ReadonlySet<string>>(new Set())
   const [up, setUp] = useState(false)
   const [signer, setSigner] = useState(false)
+  const [met, setMet] = useState(false)
   const link = useRef<RoomLink<'interpreter'> | null>(null)
   const valid = isRoomCode(code)
 
@@ -22,7 +23,10 @@ export function Interpreter({ code }: { code: string }) {
       code,
       'interpreter',
       (m) => {
-        if (m.type === 'here') setSigner(m.signer)
+        if (m.type === 'here') {
+          setSigner(m.signer)
+          if (m.signer) setMet(true)
+        }
         if (m.type === 'hello') setName(m.name || 'the signer')
         if (m.type === 'done') setDone((d) => add(d, m.id))
         if (m.type === 'ask') {
@@ -44,9 +48,14 @@ export function Interpreter({ code }: { code: string }) {
     )
   return (
     <div className="interpreter">
-      <p className="phone-link" role="status">
-        {!up ? 'Connecting…' : signer ? 'Connected' : 'Waiting for the signer to come back'}
-      </p>
+      <header>
+        <span className="mark">
+          <span className="hand">Spoken</span> For
+        </span>
+        <p className={signer && up ? 'phone-link on' : 'phone-link'} role="status">
+          {!up ? 'Connecting…' : signer ? 'Connected' : met ? 'Waiting for the signer to come back' : 'Waiting for the signer'}
+        </p>
+      </header>
       <Phone
         name={name}
         asks={asks}

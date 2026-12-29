@@ -112,11 +112,21 @@ test('the interpreter answers alone if the visitor only watches', async ({ page 
   await expect(row(page, '14 weeks')).toContainText('Said again, heard as signed', { timeout: 25_000 })
 })
 
+test('Later puts a request off, and the line is still said', async ({ page }) => {
+  await page.goto('/')
+  await jump(page, 20)
+  await row(page, '14 weeks').getByRole('button', { name: 'Ask to say it again' }).click()
+  await page.locator('.phone').getByRole('button', { name: 'Later' }).click()
+  await expect(row(page, '14 weeks')).toContainText('Your interpreter will say it in a moment.')
+  await expect(row(page, '14 weeks')).toContainText('Said again, heard as signed', { timeout: 25_000 })
+})
+
 test('signed clips open in a dialog and close with the keyboard', async ({ page }) => {
   await page.goto('/')
   await jump(page, 20)
   await row(page, '14 weeks').getByRole('button', { name: 'See it signed' }).click()
   await expect(page.getByRole('dialog', { name: 'What the room heard, signed' })).toContainText('We finished in 40 weeks.')
+  await expect(page.getByRole('dialog').locator('mark')).toHaveText(['14 weeks', '40 weeks'])
   await accessible(page)
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)
@@ -255,6 +265,8 @@ test('a meeting connects the interpreter, flags a line, and lets the signer corr
   toPhone = []
   await row(page, '14 weeks').getByRole('button', { name: 'Ask to say it again' }).click()
   await expect.poll(() => toPhone).toMatchObject([{ type: 'ask', kind: 'number', say: '14 weeks, not 40 weeks.' }])
+  await expect(page.locator('aside')).toContainText('14 weeks, not 40 weeks.')
+  await expect(page.locator('aside')).toContainText('Sent to your interpreter.')
   await accessible(page)
 
   await row(page, '14 weeks').getByRole('button', { name: 'See it signed' }).click()
@@ -308,7 +320,7 @@ test('the interpreter’s phone shows one request at a time and answers it', asy
   await expect(page.locator('.say')).toHaveText('14 weeks, not 40 weeks.')
   await expect(page.locator('.more')).toHaveText('1 more after this one')
   await accessible(page)
-  await page.getByRole('button', { name: 'In a moment' }).click()
+  await page.getByRole('button', { name: 'Later' }).click()
   await expect(page.locator('.say')).toHaveText('I asked for a 5% raise.')
   await page.getByRole('button', { name: 'I’ll say it now' }).click()
   expect(sent).toEqual([

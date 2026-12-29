@@ -8,9 +8,10 @@ import { joinRoom, type RoomLink } from '../live/room-link.ts'
 import { Agree } from './Agree.tsx'
 import { openSession, reportMisreading } from './api.ts'
 import { openCamera, openMicrophone, openTabSound } from './camera.ts'
-import { CheckList, isOpen, type Reply } from './CheckList.tsx'
+import { CheckList, isOpen, REPLY, toMark, type Reply } from './CheckList.tsx'
 import { Clip } from './Clip.tsx'
 import { Live } from './Live.tsx'
+import { Preview } from './Preview.tsx'
 import { Stage } from './Stage.tsx'
 import { TooFew } from './TooFew.tsx'
 import { problem, useLive } from './useLive.ts'
@@ -134,7 +135,7 @@ export function Meeting() {
     const src = URL.createObjectURL(new Blob(t.parts, { type: t.recorder.mimeType }))
     setClip({
       title: 'What you signed',
-      caption: line.signed.text,
+      signed: line.signed.text,
       src,
       from: Math.max(0, line.signed.start - t.zero - 0.5),
       to: line.signed.end - t.zero + 0.3,
@@ -156,7 +157,7 @@ export function Meeting() {
     onDismiss: dismiss,
     onReplay: replay,
     onCorrect: correct,
-    onSignedBack: (l: Line) => sign(heardFor(meeting, l)),
+    onSignedBack: (l: Line) => sign(l.signed.text, heardFor(meeting, l), toMark(l)),
   }
 
   if (live.state === 'off' || live.state === 'ended')
@@ -197,39 +198,44 @@ export function Meeting() {
         {meeting.lines.length ? (
           <CheckList {...list} onAsk={undefined} />
         ) : (
-          <form
-            className="setup"
-            onSubmit={(e) => {
-              e.preventDefault()
-              void begin()
-            }}
-          >
-            <label>
-              Your name
-              <input value={name} maxLength={40} required autoComplete="given-name" onChange={(e) => setName(e.target.value)} />
-            </label>
-            <fieldset>
-              <legend>Where is your interpreter’s voice?</legend>
+          <div className="setup-page">
+            <form
+              className="setup"
+              onSubmit={(e) => {
+                e.preventDefault()
+                void begin()
+              }}
+            >
               <label>
-                <input type="radio" name="from" checked={from === 'room'} onChange={() => setFrom('room')} /> In this room
+                Your name
+                <input value={name} maxLength={40} required autoComplete="given-name" onChange={(e) => setName(e.target.value)} />
               </label>
-              <label>
-                <input type="radio" name="from" checked={from === 'tab'} onChange={() => setFrom('tab')} /> In a video call, in another tab
-              </label>
-            </fieldset>
-            <Agree agreed={agreed} onChange={setAgreed} />
-            <div className="choice">
-              <button disabled={!agreed || !name.trim()}>Start</button>
-              {(!agreed || !name.trim()) && (
-                <p className="none">Needs {[!name.trim() && 'your name', !agreed && 'your agreement'].filter(Boolean).join(' and ')}.</p>
-              )}
-            </div>
-          </form>
+              <fieldset>
+                <legend>Where is your interpreter’s voice?</legend>
+                <label>
+                  <input type="radio" name="from" checked={from === 'room'} onChange={() => setFrom('room')} /> In this room
+                </label>
+                <label>
+                  <input type="radio" name="from" checked={from === 'tab'} onChange={() => setFrom('tab')} /> In a video call, in another
+                  tab
+                </label>
+              </fieldset>
+              <Agree agreed={agreed} onChange={setAgreed} />
+              <div className="choice">
+                <button disabled={!agreed || !name.trim()}>Start</button>
+                {(!agreed || !name.trim()) && (
+                  <p className="none">Needs {[!name.trim() && 'your name', !agreed && 'your agreement'].filter(Boolean).join(' and ')}.</p>
+                )}
+              </div>
+            </form>
+            <Preview />
+          </div>
         )}
         {clip && <Clip clip={clip} onClose={() => setClip(null)} />}
       </>
     )
 
+  const asked = [...meeting.lines].reverse().find((l) => isOpen(l) && replies[l.signed.id])
   return (
     <>
       <header className="top">
@@ -259,7 +265,14 @@ export function Meeting() {
             <h2>{there ? 'Your interpreter is connected' : 'For your interpreter’s phone'}</h2>
             {there ? (
               <div className="phone small">
-                <p>They see what you ask for, and nothing else.</p>
+                {asked ? (
+                  <>
+                    <p className="say">{request(asked.signed.text, asked.findings)}</p>
+                    <p>{REPLY[replies[asked.signed.id]!]}</p>
+                  </>
+                ) : (
+                  <p>They see what you ask for, and nothing else.</p>
+                )}
               </div>
             ) : (
               <div className="invite">

@@ -5,8 +5,6 @@ import { Marked } from './Marked.tsx'
 
 /** Pixels per second. */
 const PX = 56
-/** Where the sync line stands, as a share of the band's width. */
-const SYNC = 0.74
 /** Seconds between the hands coming up and the moment signing is noticed. */
 const RAISED = 1.2
 
@@ -17,11 +15,14 @@ type Props = { meeting: Meeting; hearing: string; signingSince: number | null; n
  * said, the lower lane what the voice said. A sentence nobody voiced leaves a hole.
  */
 export function Band({ meeting, hearing, signingSince, now }: Props) {
-  const frame = useRef<HTMLDivElement>(null)
+  const sync = useRef<HTMLDivElement>(null)
   const strip = useRef<HTMLDivElement>(null)
+  const names = useRef<HTMLDivElement>(null)
   useFrames(() => {
-    if (strip.current && frame.current)
-      strip.current.style.transform = `translate3d(${frame.current.clientWidth * SYNC - now() * PX}px,0,0)`
+    if (!strip.current || !sync.current || !names.current) return
+    const x = sync.current.offsetLeft - now() * PX
+    strip.current.style.transform = `translate3d(${x}px,0,0)`
+    for (const lane of ['.signed', '.voiced, .hole']) hold(strip.current.querySelectorAll<HTMLElement>(lane), x, names.current.offsetWidth)
   })
   const [hearingSince, setHearingSince] = useState(0)
   const talking = hearing !== ''
@@ -42,7 +43,7 @@ export function Band({ meeting, hearing, signingSince, now }: Props) {
   }
 
   return (
-    <div className="band" ref={frame} aria-hidden="true">
+    <div className="band" aria-hidden="true">
       <div className="band-strip" ref={strip}>
         {meeting.lines.map((l) => (
           <Cell
@@ -85,13 +86,28 @@ export function Band({ meeting, hearing, signingSince, now }: Props) {
             </div>
           ))}
       </div>
-      <div className="band-names">
-        <span className="hand">You signed</span>
-        <span>The room heard</span>
+      <div className="band-names" ref={names}>
+        <span className="hand" data-short="Signed">
+          <b>You signed</b>
+        </span>
+        <span data-short="Heard">
+          <b>The room heard</b>
+        </span>
       </div>
-      <div className="sync" />
+      <div className="sync" ref={sync} />
     </div>
   )
+}
+
+/** A line that reaches the names stops there, whole, until the next one in its lane pushes it out. */
+function hold(lane: NodeListOf<HTMLElement>, x: number, edge: number): void {
+  const items = [...lane].map((e) => ({ e, left: parseFloat(e.style.left) + x })).sort((a, b) => a.left - b.left)
+  items.forEach(({ e, left }, i) => {
+    const width = e.querySelector('span')?.offsetWidth ?? e.offsetWidth
+    const at = Math.max(left, Math.min(edge, (items[i + 1]?.left ?? Infinity) - width - 16))
+    e.style.transform = at === left ? '' : `translateX(${at - left}px)`
+    e.style.opacity = at >= edge ? '' : String(Math.max(0, 1 - (edge - at) / 40))
+  })
 }
 
 /** Runs `draw` before every repaint. */

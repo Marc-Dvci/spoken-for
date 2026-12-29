@@ -206,7 +206,7 @@ main {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr) 268px;
   gap: var(--s5);
-  min-height: 226px;
+  min-height: 236px;
 }
 .picture {
   position: relative;
@@ -274,6 +274,23 @@ main {
 .next p {
   max-width: 46ch;
 }
+.sentence {
+  display: inline-block;
+}
+.next strong,
+.next .hand {
+  display: block;
+}
+.next .hand {
+  text-wrap: balance;
+}
+.loud .none {
+  font-size: 23px;
+  font-weight: 440;
+}
+.count {
+  color: var(--mark);
+}
 aside {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -297,6 +314,10 @@ aside {
   font-size: var(--text-l);
   line-height: 1.25;
   font-weight: 700;
+  text-wrap: balance;
+}
+.phone .was {
+  text-wrap: balance;
 }
 .phone .was,
 .phone .more {
@@ -365,6 +386,9 @@ aside {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+  /* Room for the tails of the hand lettering. */
+  padding-bottom: 3px;
+  margin-bottom: -3px;
 }
 .cell > i {
   position: absolute;
@@ -390,7 +414,7 @@ aside {
   top: 62px;
 }
 .cell.other > span {
-  color: #7a818d;
+  color: #5f6673;
   font-weight: 440;
 }
 .cell.growing {
@@ -429,8 +453,8 @@ aside {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 156px;
-  background: linear-gradient(90deg, #fff 82%, #fff0);
+  width: 142px;
+  background: linear-gradient(90deg, #fff 92%, #fff0);
   padding-left: var(--s5);
   display: grid;
   grid-template-rows: 62px 62px;
@@ -440,6 +464,9 @@ aside {
 }
 .band-names .hand {
   font-size: 14px;
+}
+.band-names b {
+  font-weight: inherit;
 }
 .sync {
   position: absolute;
@@ -535,9 +562,26 @@ aside {
   text-align: center;
   padding: var(--s5);
 }
+.clip dl,
 .clip p {
   font-size: var(--text-l);
   margin: var(--s3) 0;
+}
+.clip dl > div {
+  display: grid;
+  grid-template-columns: 76px 1fr;
+  align-items: baseline;
+}
+dt {
+  font-size: var(--text-s);
+  color: var(--soft-ink);
+}
+dt.hand {
+  color: var(--sign);
+}
+dd {
+  margin: 0;
+  font-weight: 600;
 }
 
 .solo {
@@ -562,12 +606,21 @@ aside {
   padding: 0;
   display: grid;
   gap: var(--s2);
-  justify-items: start;
+  max-width: 420px;
 }
 .samples button {
+  width: 100%;
   white-space: normal;
   text-align: left;
-  font-weight: 520;
+  background: var(--pale);
+}
+.samples button:hover {
+  background: #e4e8ee;
+}
+.solo h2 {
+  font-size: var(--text);
+  font-weight: 640;
+  color: var(--ink);
 }
 .agree {
   display: flex;
@@ -585,6 +638,64 @@ input[type='radio'] {
   accent-color: var(--sign);
   margin: 2px 0 0;
   flex-shrink: 0;
+}
+.setup-page {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 560px);
+  gap: var(--s6);
+  align-items: start;
+}
+.preview {
+  margin: 0;
+  display: grid;
+  gap: var(--s2);
+  color: var(--soft-ink);
+}
+.preview figcaption {
+  font-weight: 600;
+  color: var(--ink);
+}
+.preview dl {
+  position: relative;
+  border-block: 2px solid var(--ink);
+  margin-bottom: var(--s2);
+}
+.preview dl::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  right: 9%;
+  width: 3px;
+  background: var(--mark);
+}
+.preview dl > div {
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  align-items: center;
+  min-height: 62px;
+}
+.preview dl > div + div {
+  border-top: 1px solid var(--line);
+}
+.preview dd {
+  font-size: 23px;
+  color: var(--ink);
+}
+.preview dd.hand {
+  color: var(--sign);
+}
+.preview u,
+.preview mark {
+  white-space: nowrap;
+}
+.preview u {
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+.preview .say {
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--ink);
 }
 .setup {
   display: grid;
@@ -619,7 +730,7 @@ input[type='radio'] {
 .rewrite input {
   font: inherit;
   padding: 10px var(--s3);
-  border: 0;
+  border: 1px solid #868d99;
   border-radius: var(--round);
   background: var(--pale);
   color: inherit;
@@ -671,9 +782,30 @@ input[type='radio'] {
   padding: var(--s4);
   flex: 1;
 }
+.interpreter header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+}
+.interpreter .mark {
+  padding: 0;
+}
 .phone-link {
   color: var(--soft-ink);
   font-size: var(--text-s);
+}
+.phone-link::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: var(--s2);
+  border-radius: 50%;
+  background: #aab0ba;
+}
+.phone-link.on::before {
+  background: var(--fine);
 }
 
 @media (min-width: 1700px) {
@@ -688,6 +820,9 @@ input[type='radio'] {
   }
   .stage aside {
     grid-column: 1 / -1;
+  }
+  .setup-page {
+    grid-template-columns: minmax(0, 560px);
   }
 }
 @media (max-width: 760px) {
@@ -761,6 +896,43 @@ input[type='radio'] {
   }
   .band {
     margin: 0 calc(-1 * var(--s4));
+  }
+  .sync {
+    left: 90%;
+  }
+  .cell > span {
+    max-width: calc(90vw - 80px);
+  }
+  .preview dl > div {
+    grid-template-columns: 88px 1fr;
+  }
+  .preview dd {
+    font-size: 19px;
+  }
+  .band-names {
+    width: 72px;
+    padding-left: var(--s4);
+  }
+  .band-names b {
+    display: none;
+  }
+  .band-names span::before {
+    content: attr(data-short);
+  }
+  /* The strip comes right after what the room hears, and the interpreter's phone after it. */
+  .stage {
+    display: contents;
+  }
+  .stage aside,
+  .band ~ * {
+    order: 1;
+  }
+  .button.link,
+  button.link {
+    padding-block: 10px;
+  }
+  h1 {
+    font-size: 20px;
   }
   .lines thead {
     position: absolute;

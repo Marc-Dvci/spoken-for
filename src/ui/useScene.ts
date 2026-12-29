@@ -28,6 +28,7 @@ export function useScene(scene: Scene) {
   const stopped = useRef<number | null>(null)
   const next = useRef(0)
   const begun = useRef(new Set<string>())
+  const alone = useRef(new Map<string, ReturnType<typeof setTimeout>>())
 
   const sceneTime = useCallback(() => picture.current?.currentTime ?? 0, [])
   const toClock = useCallback((t: number) => t + stops.current.filter((s) => s.at <= t).reduce((sum, s) => sum + s.length, 0), [])
@@ -142,9 +143,25 @@ export function useScene(scene: Scene) {
       setReplies((r) => ({ ...r, [id]: 'sent' }))
       tell({ type: 'ask', id })
       // The visitor can press the interpreter's button. If they don't, the interpreter does.
-      setTimeout(() => sayAgain(id), 4500)
+      alone.current.set(
+        id,
+        setTimeout(() => sayAgain(id), 4500),
+      )
     },
     [meeting, sayAgain, tell],
+  )
+  /** Later, for the interpreter: other requests go first, and this one is said a little after. */
+  const later = useCallback(
+    (id: string) => {
+      clearTimeout(alone.current.get(id))
+      alone.current.set(
+        id,
+        setTimeout(() => sayAgain(id), 6000),
+      )
+      setAsks((a) => [...a.filter((x) => x.id !== id), ...a.filter((x) => x.id === id)])
+      setReplies((r) => ({ ...r, [id]: 'later' }))
+    },
+    [sayAgain],
   )
   const dismiss = useCallback((line: Line) => tell({ type: 'dismiss', id: line.signed.id }), [tell])
 
@@ -152,6 +169,8 @@ export function useScene(scene: Scene) {
     reset()
     next.current = 0
     begun.current.clear()
+    for (const t of alone.current.values()) clearTimeout(t)
+    alone.current.clear()
     stops.current = []
     stopped.current = null
     setAsks([])
@@ -184,6 +203,7 @@ export function useScene(scene: Scene) {
     ask,
     dismiss,
     sayAgain,
+    later,
     again,
   }
 }

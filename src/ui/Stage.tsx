@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import { headline } from '../core/ask.ts'
 import type { Line, Meeting } from '../core/session.ts'
 import { Band } from './Band.tsx'
 import { CheckList, isOpen, type Reply } from './CheckList.tsx'
+import { Headline } from './Headline.tsx'
 import { Marked } from './Marked.tsx'
 
 type Props = {
@@ -61,7 +61,8 @@ export function Stage({
             {next && (
               <>
                 <p>
-                  <strong>{headline(next.findings)}</strong> <span className="hand">{next.signed.text}</span>
+                  <Headline findings={next.findings} />
+                  <span className="hand">{next.signed.text}</span>
                 </p>
                 <button onClick={() => onAsk(next)}>Ask to say it again</button>
               </>

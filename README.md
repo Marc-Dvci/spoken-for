@@ -59,7 +59,7 @@ partner who catches the slip, privately, and in time.
 
 ## How it works
 
-![The signer is seen by the camera and the interpreter is heard by the microphone. One Sign-Speak call reads the signing with IRIS 5 Gaze and hears the voice. In the signer's browser a reader puts both on one clock, fixed rules compare them, and a language model's proposals pass a quote check. A line to check goes to the interpreter's phone, and the interpreter says it again.](docs/architecture.png)
+![The signer is seen by the camera and the interpreter is heard by the microphone. One Sign-Speak call reads the signing with IRIS 5 Gaze and hears the voice. In the signer's browser a reader puts both on one clock, fixed rules compare them, and a language model's proposals pass a quote check. On request, Sign-Speak's avatar signs any line the room heard. A line to check goes to the interpreter's phone, and the interpreter says it again.](docs/architecture.png)
 
 1. The camera and the microphone go to Sign-Speak in a single call. IRIS 5 Gaze reads the signing, speech recognition hears the room.
 2. The big line on the screen is what the room is hearing right now. The strip and the list below it keep the two versions side by side.
@@ -98,7 +98,7 @@ I built a set of 72 signed lines from eight kinds of meetings, each with faithfu
 signed by the avatar and read by IRIS 5 Gaze, and every spoken version was said aloud and heard by Sign-Speak's speech recognition. I tuned the
 rules on 24 of the lines and scored the other 48 once.
 
-![Each dot is one spoken version. Changes caught: numbers and days 15 of 15, a lost or added "not" 18 of 18, added hedges 14 of 16, parts never said 14 of 17, work made smaller 11 of 15. Of 96 faithful versions, 11 were sent to check.](docs/results.png)
+![Each dot is one spoken version. Changes caught: numbers and days 15 of 15, a lost or added "not" 18 of 18, added hedges 14 of 16, parts never said 14 of 17, work made smaller 11 of 15. Of 96 faithful versions, 85 were left alone.](docs/results.png)
 
 `npm run eval` scores the recorded readings again without a key, and [a test](tests/evaluation.test.ts) fails if a figure moves.
 [docs/evaluation.md](docs/evaluation.md) has the method and the figures for the rules alone.
@@ -126,7 +126,7 @@ npm run dev:server    # in a second terminal, with your keys in .dev.vars: camer
 
 ```sh
 npm test              # 255 unit and server tests, no network, no keys
-npm run e2e           # 26 browser tests (first: npx playwright install chromium)
+npm run e2e           # 27 browser tests (first: npx playwright install chromium)
 npm run eval          # the held-out sentences
 ```
 
