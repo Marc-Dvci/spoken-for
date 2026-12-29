@@ -14,7 +14,7 @@ arrival of its text.
 ## Only locked lines count
 
 While somebody signs, IRIS 5 sends drafts about twice a second. A draft can say something else entirely, so the screen shows that signing
-is going on and waits. In three meetings of six lines each on the public site, a line locked 5 seconds after it was signed at the median, and between 2
+is going on and waits. In five meetings of six lines each on the public site, a line locked 5 seconds after it was signed at the median, and between 2
 and 11. The room's words were on screen one second after they were spoken.
 
 A segment locks phrase by phrase and can stop in the middle of a sentence. [`sentences.ts`](../src/live/sentences.ts) joins the pieces again before
