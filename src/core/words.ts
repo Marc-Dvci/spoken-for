@@ -274,11 +274,15 @@ export const content = (text: string): Set<string> =>
   )
 
 /** How much of the shorter sentence's content the other one shares, from 0 to 1. */
-export function overlap(a: string, b: string): number {
+export const overlap = (a: string, b: string): number => share(a, b, Math.min)
+/** How much of the longer sentence's content the other one shares, from 0 to 1. Half a sentence is not like the whole. */
+export const likeness = (a: string, b: string): number => share(a, b, Math.max)
+
+function share(a: string, b: string, size: (x: number, y: number) => number): number {
   const x = content(a)
   const y = content(b)
   if (!x.size || !y.size) return 0
   let shared = 0
   for (const w of x) if (y.has(w)) shared++
-  return shared / Math.min(x.size, y.size)
+  return shared / size(x.size, y.size)
 }

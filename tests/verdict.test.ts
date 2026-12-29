@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { headline, request } from '../src/core/ask.ts'
 import { compare, flipped } from '../src/core/rules.ts'
-import { accept, judge } from '../src/core/verdict.ts'
+import { accept, judge, judgeOne } from '../src/core/verdict.ts'
 
 describe('the fixed rules', () => {
   it.each([
@@ -104,5 +104,19 @@ describe('the words on the screens', () => {
   })
   it('say so when nothing is wrong', () => {
     expect(headline([])).toBe('The room heard this as you signed it.')
+  })
+})
+
+describe('one voice for one line', () => {
+  const signed = 'I finished the report in two weeks.'
+  it('finds what changed', () => {
+    expect(judgeOne(signed, 'I finished the report in 4 weeks.')).toMatchObject([{ kind: 'number' }])
+  })
+  it.each(['I finished the report in two weeks.', 'I finished the report in 2 weeks.', 'The report was finished in two weeks.'])(
+    'accepts %j',
+    (heard) => expect(judgeOne(signed, heard)).toEqual([]),
+  )
+  it.each(['I finished the recording for the.', 'I finished', 'Hello.'])('does not take %j for the line', (heard) => {
+    expect(judgeOne(signed, heard)).toEqual([{ kind: 'missing', signedWords: signed, voicedWords: '' }])
   })
 })

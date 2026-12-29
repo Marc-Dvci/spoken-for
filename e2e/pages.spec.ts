@@ -125,7 +125,7 @@ test('signed clips open in a dialog and close with the keyboard', async ({ page 
 })
 
 const LINE = { id: 'seg_1', start: 0, end: 3, text: 'I finished the report in two weeks.', status: 'final' }
-const ALONE = [
+const ALONE: ({ t: number; type: string } & Record<string, unknown>)[] = [
   { t: 0.05, type: 'slr.started' },
   { t: 1000.1, type: 'slr.transcript.done', item_id: 'a', text: LINE.text, segments: [LINE] },
   {
@@ -162,14 +162,18 @@ test('the solo page never answers for a voice nobody heard', async ({ page }) =>
   await expect(page.getByRole('button', { name: 'Sign it' })).toBeVisible()
 })
 
-test('a browser whose call carries no sound gets the voice written down another way', async ({ page }) => {
-  await openCallWith(page, ALONE.slice(0, 2), { heard: 'I finished the report in four weeks.' })
-  await page.goto('/alone')
-  await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
-  await page.getByRole('button', { name: 'Sign it' }).click()
-  await page.getByRole('button', { name: 'No, something changed' }).click({ timeout: 20_000 })
-  await expect(page.locator('main')).toContainText('You signed two weeks. The room heard four weeks.')
-})
+for (const [name, heardInCall] of [
+  ['no sound', []],
+  ['garbled sound', [{ ...ALONE[2]!, text: 'I finished the recording for the.' }]],
+] as const)
+  test(`a browser whose call carries ${name} gets the voice written down another way`, async ({ page }) => {
+    await openCallWith(page, [...ALONE.slice(0, 2), ...heardInCall], { heard: 'I finished the report in four weeks.' })
+    await page.goto('/alone')
+    await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
+    await page.getByRole('button', { name: 'Sign it' }).click()
+    await page.getByRole('button', { name: 'No, something changed' }).click({ timeout: 20_000 })
+    await expect(page.locator('main')).toContainText('You signed two weeks. The room heard four weeks.')
+  })
 
 test('the call keeps getting sound after the voice, so speech recognition can end its line', async ({ page }) => {
   await openCallWith(page, ALONE)

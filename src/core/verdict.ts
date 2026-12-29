@@ -1,6 +1,6 @@
 import { compare, flipped } from './rules.ts'
 import { KINDS, type Finding, type Kind } from './types.ts'
-import { negations, overlap, plain, reduced, saysI } from './words.ts'
+import { likeness, negations, overlap, plain, reduced, saysI } from './words.ts'
 
 /** What a language model proposes for one signed line. Nothing in it is trusted until `accept` has checked it. */
 export type Proposal = { kind: string; signed_words?: string; voiced_words?: string }
@@ -57,4 +57,11 @@ export function judge(signed: string, voiced: string, proposals: Proposal[] | nu
     if (f && !has(f.kind)) found.push(f)
   }
   return found
+}
+
+/** The verdict when there is one voice and one line, so nothing needs pairing. With too few words in common, the line was not said. */
+export function judgeOne(signed: string, heard: string): Finding[] {
+  const findings = judge(signed, heard, null)
+  if (findings.length || likeness(signed, heard) >= 0.5) return findings
+  return [{ kind: 'missing', signedWords: signed, voicedWords: '' }]
 }

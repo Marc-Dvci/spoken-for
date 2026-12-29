@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { headline } from '../core/ask.ts'
 import { twist } from '../core/twist.ts'
-import { judge } from '../core/verdict.ts'
+import { judgeOne } from '../core/verdict.ts'
+import { likeness } from '../core/words.ts'
 import { Agree } from './Agree.tsx'
 import { openSession, speech, writtenDown } from './api.ts'
 import { filmTrack, openCamera } from './camera.ts'
@@ -26,8 +27,8 @@ export function Alone() {
   const [camera, setCamera] = useState<MediaStream | null>(null)
   const [sample, setSample] = useState<string | null>(null)
   const [guess, setGuess] = useState<boolean | null>(null)
-  const [voice, setVoice] = useState<ArrayBuffer | null>(null)
-  const [written, setWritten] = useState('')
+  const [voice, setVoice] = useState<{ text: string; clip: ArrayBuffer } | null>(null)
+  const [written, setWritten] = useState<string | null>(null)
   const [note, setNote] = useState<string | null>(null)
   const film = useRef<HTMLVideoElement>(null)
   const audio = useRef<{ context: AudioContext; out: MediaStreamAudioDestinationNode } | null>(null)
@@ -50,8 +51,9 @@ export function Alone() {
     setStep('speaking')
     try {
       const { context, out } = audio.current!
-      const clip = await speech(twist(text, Math.random).text)
-      setVoice(clip.slice(0))
+      const line = twist(text, Math.random).text
+      const clip = await speech(line)
+      setVoice({ text: line, clip: clip.slice(0) })
       const sound = await context.decodeAudioData(clip)
       const source = context.createBufferSource()
       source.buffer = sound
@@ -94,7 +96,8 @@ export function Alone() {
   const begin = async () => {
     setNote(null)
     setGuess(null)
-    setWritten('')
+    setVoice(null)
+    setWritten(null)
     let context: AudioContext
     let out: MediaStreamAudioDestinationNode
     try {
@@ -140,16 +143,19 @@ export function Alone() {
   }
 
   // What speech recognition heard, compared with what IRIS 5 read. There is one voice and one line, so nothing needs pairing.
-  const heard = live.reading.heard.map((h) => h.text).join(' ') || written
-  const findings = judge(signed, heard, null)
+  const inCall = live.reading.heard.map((h) => h.text).join(' ')
+  // Some browsers send a page's own sound into a call garbled, or not at all. The same clip then goes to speech recognition by itself.
+  const clear = inCall !== '' && voice !== null && likeness(voice.text, inCall) >= 0.6
+  const heard = clear ? inCall : written === '' ? inCall : (written ?? '')
+  const findings = judgeOne(signed, heard)
   const right = (findings.length === 0) === guess
   const waiting = (step === 'guess' || step === 'answer') && !heard
-  // Some browsers don't carry a page's own sound into a call. The same clip then goes to speech recognition by itself.
+  const garbled = inCall !== ''
   useEffect(() => {
-    if (!waiting || !voice) return
-    const timer = setTimeout(() => void writtenDown(voice).then(setWritten), 2000)
+    if (!waiting || !voice || written !== null) return
+    const timer = setTimeout(() => void writtenDown(voice.clip).then(setWritten), garbled ? 0 : 2000)
     return () => clearTimeout(timer)
-  }, [waiting, voice])
+  }, [waiting, voice, written, garbled])
   useEffect(() => {
     if (step !== 'answer' || heard) return
     const timer = setTimeout(() => {
