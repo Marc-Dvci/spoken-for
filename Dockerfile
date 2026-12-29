@@ -9,6 +9,9 @@ COPY --chown=node . .
 RUN npm run build
 
 FROM build AS app
+USER root
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*
+USER node
 ENV WRANGLER_SEND_METRICS=false
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=3s CMD node -e "fetch('http://127.0.0.1:8080/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"

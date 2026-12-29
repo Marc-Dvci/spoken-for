@@ -34,4 +34,28 @@ describe('the front door', () => {
     expect(opened.headers.get('Set-Cookie')).toContain('code=word')
     expect((await door.fetch(get('/alone', { Cookie: 'a=b; code=word' }), site(page, 'word'))).status).toBe(200)
   })
+
+  describe('a video or a sound', () => {
+    const film = () => new Response(new Uint8Array([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]), { headers: { 'Content-Type': 'video/mp4' } })
+    const part = async (range: string) => {
+      const r = await door.fetch(get('/example/signer.mp4', { Range: range }), site(film))
+      return [r.status, r.headers.get('Content-Range'), [...new Uint8Array(await r.arrayBuffer())]]
+    }
+    it('is sent whole, and says that parts can be asked for', async () => {
+      const r = await door.fetch(get('/example/signer.mp4'), site(film))
+      expect([r.status, r.headers.get('Accept-Ranges'), (await r.arrayBuffer()).byteLength]).toEqual([200, 'bytes', 10])
+    })
+    it.each([
+      ['bytes=2-4', 'bytes 2-4/10', [2, 3, 4]],
+      ['bytes=0-0', 'bytes 0-0/10', [0]],
+      ['bytes=7-', 'bytes 7-9/10', [7, 8, 9]],
+      ['bytes=-2', 'bytes 8-9/10', [8, 9]],
+      ['bytes=8-99', 'bytes 8-9/10', [8, 9]],
+    ])('answers %s with that part', async (range, header, bytes) => expect(await part(range)).toEqual([206, header, bytes]))
+    it('refuses a part past the end', async () => expect(await part('bytes=10-12')).toEqual([416, 'bytes */10', []]))
+    it('says a missing one is missing, and stays shut without the code', async () => {
+      expect((await door.fetch(get('/example/none.mp4'), site(page))).status).toBe(404)
+      expect((await door.fetch(get('/example/signer.mp4'), site(film, 'word'))).status).toBe(401)
+    })
+  })
 })

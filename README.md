@@ -12,9 +12,9 @@
 In audits in the financial sector, a note written on the day counts for more than anything remembered later. A signed meeting deserves the
 same: both sides of it on one screen, while everybody who was there can still put a line right.
 
-| Open it                                                     | Made for                                                     | Built with                                                                         | On 48 sentences it had never seen                                   |
-| ----------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| [spoken-for.pages.dev](https://spoken-for.pages.dev/?at=22) | [The IRIS 5 Hackathon](https://www.sign-speak.com/hackathon) | Sign-Speak API: IRIS 5 Gaze, speech recognition and the signing avatar in one call | 72 of 81 changed versions caught, 85 of 96 faithful ones left alone |
+| Open it                                                     | Made for                                                     | Built with                                                                             | On 48 sentences it had never seen                                   |
+| ----------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| [spoken-for.pages.dev](https://spoken-for.pages.dev/?at=22) | [The IRIS 5 Hackathon](https://www.sign-speak.com/hackathon) | Sign-Speak API: IRIS 5 Gaze and speech recognition in one call, and the signing avatar | 72 of 81 changed versions caught, 85 of 96 faithful ones left alone |
 
 [For judges](#for-judges) · [See it work](#see-it-work) · [The problem](#the-problem) · [How it works](#how-it-works) · [Results](#results) ·
 [Run it](#run-it)
@@ -26,7 +26,7 @@ same: both sides of it on one screen, while everybody who was there can still pu
 | Impact on the Deaf community | [The problem](#the-problem), in the words of a Deaf academic. The signer stays in charge: they know what they signed, and every action is theirs                                                                                                                      |
 | Technical implementation     | [How Sign-Speak is used](#how-sign-speak-is-used), [the call](src/live/call.ts), [the reader](src/live/reader.ts), [the evaluation](docs/evaluation.md). To run the whole path alone, open [Try it yourself](https://spoken-for.pages.dev/alone) and press a sentence |
 | Innovation                   | IRIS 5 checks a human voice instead of replacing one: [the comparison](src/core/verdict.ts)                                                                                                                                                                           |
-| Accessibility and experience | Everything heard is on screen in large type, or signed by the avatar. [Browser tests](e2e/pages.spec.ts) run axe-core on every page, at five window sizes                                                                                                             |
+| Accessibility and experience | Everything heard is on screen in large type, and any line can be seen signed. [Browser tests](e2e/pages.spec.ts) run axe-core on every page, at five window sizes                                                                                                     |
 | Demonstration                | <!-- FILM-LINK -->[The example](https://spoken-for.pages.dev/?at=22) opens on the moment 14 weeks becomes 40                                                                                                                                                          |
 
 ## See it work
@@ -78,25 +78,24 @@ meant, and the correction goes back to Sign-Speak as feedback.
 
 ## How Sign-Speak is used
 
-| Part of the API                                       | What it does here                                                                     | Why it is needed                                                                           |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `POST /realtime/client_secrets` and `/realtime/calls` | [One WebRTC call](src/live/call.ts) carries the camera, the microphone and the avatar | Signing and speech arrive on one clock, which is what makes pairing them possible          |
-| `iris.5.gaze`, continuous                             | Reads the signing [line by line](src/live/reader.ts) while the meeting goes on        | Only lines the model has locked are compared, because a draft can still say something else |
-| Sign Activity Detection                               | Dates the start of a line, and shows "signing" on the strip                           | A locked segment is dated from the end of the one before it, rest included                 |
-| Speech recognition in the same call                   | Hears what the interpreter tells the room                                             | It keeps "um", "I guess" and "maybe", which is exactly what the signer needs to see        |
-| `slg.3` avatar in the same call                       | Signs the room's words back, for signers who prefer ASL to reading                    | It answers in the signer's own language, about a second later                              |
-| `POST /sign/generations`                              | The example's signer, the sample sentences, and "How it works, in ASL"                | Nobody's face is used without their consent                                                |
-| `POST /audio/speech`                                  | Says the sentence on the page where you try it alone                                  | It lets one person run the whole path                                                      |
-| `POST /feedback`                                      | Sends the signer's own wording for a misread line                                     | The person who signed it is the best judge of it                                           |
+| Part of the API                                       | What it does here                                                                                                                                            | Why it is needed                                                                           |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `POST /realtime/client_secrets` and `/realtime/calls` | [One WebRTC call](src/live/call.ts) carries the camera and the microphone                                                                                    | Signing and speech arrive on one clock, which is what makes pairing them possible          |
+| `iris.5.gaze`, continuous                             | Reads the signing [line by line](src/live/reader.ts) while the meeting goes on                                                                               | Only lines the model has locked are compared, because a draft can still say something else |
+| Sign Activity Detection                               | Dates the start of a line, and shows "signing" on the strip                                                                                                  | A locked segment is dated from the end of the one before it, rest included                 |
+| Speech recognition in the same call                   | Hears what the interpreter tells the room                                                                                                                    | It keeps "um", "I guess" and "maybe", which is exactly what the signer needs to see        |
+| `POST /sign/generations`                              | "See it signed": the avatar signs any line the room heard, in about five seconds. It also signs the example, the sample sentences and "How it works, in ASL" | A signer can check a line in ASL instead of written English                                |
+| `POST /audio/speech`                                  | Says the sentence on the page where you try it alone                                                                                                         | It lets one person run the whole path                                                      |
+| `POST /feedback`                                      | Sends the signer's own wording for a misread line                                                                                                            | The person who signed it is the best judge of it                                           |
 
 [docs/live-session.md](docs/live-session.md) has what I measured on real calls: how long a line takes to lock, why the first two seconds of video
 used to turn "I don't want to move" into "I really want to move", and the setting that fixed it.
 
 ## Results
 
-I had 72 sentences written for eight kinds of meetings, each with faithful spoken versions and versions with one thing changed. Every sentence was
+I built a set of 72 signed lines from eight kinds of meetings, each with faithful spoken versions and versions with one thing changed. Every sentence was
 signed by the avatar and read by IRIS 5 Gaze, and every spoken version was said aloud and heard by Sign-Speak's speech recognition. I tuned the
-rules on 24 of the sentences and scored the other 48 once.
+rules on 24 of the lines and scored the other 48 once.
 
 ![Each dot is one spoken version. Changes caught: numbers and days 15 of 15, a lost or added "not" 18 of 18, added hedges 14 of 16, parts never said 14 of 17, work made smaller 11 of 15. Of 96 faithful versions, 11 were sent to check.](docs/results.png)
 
@@ -125,12 +124,12 @@ npm run dev:server    # in a second terminal, with your keys in .dev.vars: camer
 ```
 
 ```sh
-npm test              # TEST_COUNT unit and server tests, no network, no keys
-npm run e2e           # E2E_COUNT browser tests (first: npx playwright install chromium)
+npm test              # 242 unit and server tests, no network, no keys
+npm run e2e           # 18 browser tests (first: npx playwright install chromium)
 npm run eval          # the held-out sentences
 ```
 
-The tests run in a new random order each time in CI. They cover COVER_LINES% of the lines and COVER_BRANCHES% of the branches of the comparison,
+The tests run in a new random order each time in CI. They cover 99% of the lines and 94% of the branches of the comparison,
 the reader and the server.
 
 ## Claims
