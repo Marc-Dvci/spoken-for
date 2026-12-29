@@ -46,3 +46,7 @@ took 0.77 seconds at the median and 0.98 at the longest. If it is away, the page
 "See it signed" asks for a clip of one heard line and has it in about five seconds. It is a request of its own, so the meeting's call carries only the
 camera and the microphone, and the room's words stay one second behind the voice from the first line to the last. With the avatar inside the same
 call, that delay grew to 15 seconds and more by the end of a meeting.
+
+## Browsers
+
+The example, a repaired line, the clips and a real call on the solo page work the same in Chrome, Firefox and WebKit, the engine of Safari.
