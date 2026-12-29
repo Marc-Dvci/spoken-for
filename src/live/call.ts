@@ -59,17 +59,25 @@ export async function openCall(
   await pc.setLocalDescription(await pc.createOffer())
   await gathered(pc)
   const headers = { Authorization: `Bearer ${grant.secret}` }
-  const answer = await fetch(CALLS, {
-    method: 'POST',
-    headers: { ...headers, 'Content-Type': 'application/sdp' },
-    body: pc.localDescription!.sdp,
-  })
-  if (answer.status !== 201) {
+  let url: URL
+  try {
+    const answer = await fetch(CALLS, {
+      method: 'POST',
+      headers: { ...headers, 'Content-Type': 'application/sdp' },
+      body: pc.localDescription!.sdp,
+    }).catch(() => {
+      throw new Error('connection')
+    })
+    if (answer.status !== 201)
+      throw new Error(((await answer.json().catch(() => null)) as { error?: { code?: string } } | null)?.error?.code ?? 'call')
+    url = new URL(answer.headers.get('Location')!, CALLS)
+    await pc.setRemoteDescription({ type: 'answer', sdp: fastStart(await answer.text()) })
+  } catch (error) {
+    // The minutes set aside for this call go back, although it never began.
     pc.close()
-    throw new Error(((await answer.json().catch(() => null)) as { error?: { code?: string } } | null)?.error?.code ?? 'call')
+    onOver?.()
+    throw error
   }
-  const url = new URL(answer.headers.get('Location')!, CALLS)
-  await pc.setRemoteDescription({ type: 'answer', sdp: fastStart(await answer.text()) })
 
   const rate = new PictureRate()
   const watch = setInterval(() => {

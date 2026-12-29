@@ -79,7 +79,7 @@ export function Band({ meeting, hearing, signingSince, now }: Props) {
           )
         })}
         {meeting.lines
-          .filter((l) => l.findings[0]?.kind === 'missing' && !l.voiced.length)
+          .filter((l) => (l.findings[0]?.kind === 'missing' || l.status === 'fine') && !l.voiced.length)
           .map((l) => (
             <div key={l.signed.id} className="hole" style={place(l.signed.start, l.signed.end)}>
               not said

@@ -35,6 +35,7 @@ export function Meeting() {
   const [note, setNote] = useState<string | null>(null)
   const [replies, setReplies] = useState<Record<string, Reply>>({})
   const [there, setThere] = useState(false)
+  const [copied, setCopied] = useState(false)
   const { clip, setClip, sign } = useSigned()
   const [code] = useState(() => roomCode(random))
   const link = useRef<RoomLink<'signer'> | null>(null)
@@ -64,12 +65,12 @@ export function Meeting() {
     return room.close
   }, [code, name, running, live.state])
 
-  // A line that is fixed leaves the interpreter's phone; a new one to check is felt as well as seen.
+  // A line that is settled leaves the interpreter's phone; a new one to check is felt as well as seen.
   const told = useRef(new Set<string>())
   const noticed = useRef(new Set<string>())
   useEffect(() => {
     for (const l of meeting.lines) {
-      if (l.status === 'fixed' && !told.current.has(l.signed.id)) {
+      if ((l.status === 'fixed' || l.status === 'fine') && !told.current.has(l.signed.id)) {
         told.current.add(l.signed.id)
         link.current?.send({ type: 'done', id: l.signed.id })
       }
@@ -87,6 +88,10 @@ export function Meeting() {
     tracks.current.splice(0).forEach((t) => t.stop())
   }, [stop])
   useEffect(() => () => tracks.current.splice(0).forEach((t) => t.stop()), [])
+  // A session can end by itself. The camera and the microphone go off with it.
+  useEffect(() => {
+    if (live.state === 'ended') finish()
+  }, [live.state, finish])
 
   const begin = async () => {
     setNote(null)
@@ -98,6 +103,7 @@ export function Meeting() {
       tracks.current.push(...picture.getTracks())
       setCamera(picture)
       const call = await live.start(() => openSession('meeting', agreed), picture.getVideoTracks()[0]!, sound)
+      if (call === undefined) return
       if (!call) return finish()
       call.send({ type: 'slr.start' })
       // The signer's own recording, for replaying a line. It stays in this tab.
@@ -150,11 +156,13 @@ export function Meeting() {
   }
 
   const open = meeting.lines.filter(isOpen).length
+  const heardAll = meeting.lines.every((l) => l.status === 'same' || l.status === 'fixed')
   const list = {
     meeting,
     replies,
     onAsk: ask,
     onDismiss: dismiss,
+    onTakeBack: dismiss,
     onReplay: replay,
     onCorrect: correct,
     onSignedBack: (l: Line) => sign(l.signed.text, heardFor(meeting, l), toMark(l)),
@@ -169,9 +177,14 @@ export function Meeting() {
               <>
                 <h1>Go over it with your interpreter while you both remember it.</h1>
                 <p>
+                  {live.reading.ended === 'time' && 'Six minutes are up, the length of one session on this site. '}
                   {open
-                    ? `${open} of ${meeting.lines.length} lines are still open.`
-                    : `The room heard all ${meeting.lines.length} lines as you signed them.`}
+                    ? `${open === 1 ? 'One line is' : `${open} lines are`} still open.`
+                    : !heardAll
+                      ? 'Nothing is left to check.'
+                      : meeting.lines.length === 1
+                        ? 'The room heard your line as you signed it.'
+                        : `The room heard all ${meeting.lines.length} lines as you signed them.`}
                 </p>
               </>
             ) : (
@@ -277,8 +290,8 @@ export function Meeting() {
             ) : (
               <div className="invite">
                 <div dangerouslySetInnerHTML={{ __html: qr }} role="img" aria-label="QR code for the interpreter’s link" />
-                <button className="soft" onClick={() => void navigator.clipboard.writeText(address)}>
-                  Copy link
+                <button className="soft" onClick={() => void navigator.clipboard.writeText(address).then(() => setCopied(true))}>
+                  {copied ? 'Link copied' : 'Copy link'}
                 </button>
               </div>
             )}

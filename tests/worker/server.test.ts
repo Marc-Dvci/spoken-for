@@ -89,6 +89,14 @@ describe('opening a live session', () => {
     expect(await code(await send('/api/session', { mode: 'sample' }))).toEqual([502, 'sign_speak'])
     expect(await code(await send('/api/session', { mode: 'sample' }, env({ SIGN_SPEAK_API_KEY: undefined })))).toEqual([503, 'no_key'])
   })
+  it('gives the minutes back when the session could not open', async () => {
+    const refused = env()
+    await send('/api/session', { mode: 'meeting', agreed: true }, refused)
+    expect(meter.finish.mock.calls).toEqual([['ticket-1']])
+    upstream = () => Promise.reject(new Error('timeout'))
+    expect(await code(await send('/api/session', { mode: 'meeting', agreed: true }, env()))).toEqual([502, 'upstream'])
+    expect(meter.finish.mock.calls).toEqual([['ticket-1']])
+  })
   it('hands a finished session’s ticket back to the meter', async () => {
     const e = env()
     await send('/api/session/end', { ticket: 'ticket-1' }, e)

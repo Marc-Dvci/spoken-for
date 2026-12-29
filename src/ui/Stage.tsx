@@ -16,6 +16,7 @@ type Props = {
   idle: string
   onAsk: (line: Line) => void
   onDismiss: (line: Line) => void
+  onTakeBack?: (line: Line) => void
   onReplay?: (line: Line) => void
   onSignedBack?: (line: Line) => void
   onCorrect?: (line: Line, text: string) => void
@@ -33,6 +34,7 @@ export function Stage({
   idle,
   onAsk,
   onDismiss,
+  onTakeBack,
   onReplay,
   onSignedBack,
   onCorrect,
@@ -78,6 +80,7 @@ export function Stage({
           replies={replies}
           onAsk={onAsk}
           onDismiss={onDismiss}
+          onTakeBack={onTakeBack}
           onReplay={onReplay}
           onSignedBack={onSignedBack}
           onCorrect={onCorrect}

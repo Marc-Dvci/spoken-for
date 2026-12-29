@@ -2,7 +2,8 @@ import type { Segment } from './events.ts'
 
 export type Sentence = { start: number; end: number; text: string; segment: string }
 
-const ENDS = /[.!?]["”’']?(?=\s+["“‘']?[A-Z0-9$]|\s*$)/g
+/** A full stop after a title, as in "Dr. Patel", ends nothing. */
+const ENDS = /(?<!\b(?:Mr|Mrs|Ms|Dr|St|Prof))[.!?]["”’']?(?=\s+["“‘']?[A-Z0-9$]|\s*$)/g
 
 /**
  * Puts locked segments back together as sentences.

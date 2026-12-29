@@ -11,6 +11,8 @@ type Props = {
   /** Left out once the meeting is over: nobody can say it again. */
   onAsk?: (line: Line) => void
   onDismiss: (line: Line) => void
+  /** Withdraws a request already sent to the interpreter. */
+  onTakeBack?: (line: Line) => void
   /** Plays the moment the line was signed. */
   onReplay?: (line: Line) => void
   /** Shows what the room heard, signed by the avatar. */
@@ -25,6 +27,7 @@ const STATE: Record<Line['status'], string> = {
   check: '',
   unsaid: '',
   fixed: 'Said again, heard as signed',
+  fine: 'You said it’s fine',
 }
 export const REPLY: Record<Reply, string> = {
   sent: 'Sent to your interpreter.',
@@ -37,7 +40,7 @@ export const isOpen = (l: Line): boolean => l.status === 'check' || l.status ===
 export const toMark = (l: Line): Finding[] => (isOpen(l) ? l.findings : [])
 
 /** Every signed line beside what the room heard, newest first. The ones to check carry their action. */
-export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSignedBack, onCorrect }: Props) {
+export function CheckList({ meeting, replies, onAsk, onDismiss, onTakeBack, onReplay, onSignedBack, onCorrect }: Props) {
   const [editing, setEditing] = useState<string | null>(null)
   return (
     <table className="lines">
@@ -85,7 +88,7 @@ export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSign
                 {heard ? (
                   <Marked text={heard} findings={toMark(l)} side="voicedWords" />
                 ) : (
-                  <span className="none">{l.status === 'waiting' ? '…' : 'Nothing yet'}</span>
+                  <span className="none">{l.status === 'waiting' ? '…' : l.status === 'fine' ? 'Nothing' : 'Nothing yet'}</span>
                 )}
                 {heard && onSignedBack && (
                   <div className="links">
@@ -99,7 +102,14 @@ export function CheckList({ meeting, replies, onAsk, onDismiss, onReplay, onSign
                 {!isOpen(l) ? (
                   STATE[l.status]
                 ) : reply && onAsk ? (
-                  <span role="status">{REPLY[reply]}</span>
+                  <span className="actions">
+                    <span role="status">{REPLY[reply]}</span>
+                    {onTakeBack && (
+                      <button className="link" onClick={() => onTakeBack(l)}>
+                        Take it back
+                      </button>
+                    )}
+                  </span>
                 ) : (
                   <span className="actions">
                     <Headline findings={l.findings} />

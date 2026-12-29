@@ -18,7 +18,9 @@ export const problem = (e: unknown): string => {
   const message = e instanceof Error ? e.message : ''
   if (e instanceof DOMException && e.name === 'NotAllowedError')
     return 'The browser needs your permission to use the camera or the sound. Allow it, then start again.'
-  if (e instanceof DOMException && e.name === 'NotFoundError') return 'No camera was found on this device.'
+  if (e instanceof DOMException && e.name === 'NotFoundError') return 'No camera or microphone was found on this device.'
+  if (e instanceof DOMException && e.name === 'NotReadableError')
+    return 'Another program is using the camera or the microphone. Close it, then start again.'
   return PROBLEM[message] ?? (message.includes(' ') ? message : 'Sign-Speak did not open the session. Try again in a moment.')
 }
 
@@ -33,21 +35,32 @@ export function useLive() {
   const now = useCallback(() => call.current?.now() ?? 0, [])
   const { meeting, tell, reset } = useMeeting(readMeaning, now)
 
-  const stop = useCallback(() => {
+  /** The number of the latest start, and whether its call is still opening. Leaving in between drops that call as soon as it opens. */
+  const run = useRef(0)
+  const opening = useRef(false)
+  const leave = useCallback(() => {
+    if (opening.current) run.current++
+    opening.current = false
     call.current?.hangUp()
-    setState((s) => (s === 'off' ? s : 'ended'))
   }, [])
+  const stop = useCallback(() => {
+    leave()
+    setState((s) => (s === 'off' ? s : 'ended'))
+  }, [leave])
   useEffect(() => {
-    const leave = () => call.current?.hangUp()
     addEventListener('pagehide', leave)
     return () => {
       removeEventListener('pagehide', leave)
       leave()
     }
-  }, [])
+  }, [leave])
 
+  /** The open call, null when it could not open, or undefined when the page was left while it was opening. */
   const start = useCallback(
     async (grant: () => Promise<Grant>, picture: MediaStreamTrack, sound: MediaStreamTrack | null) => {
+      const mine = ++run.current
+      const dropped = () => run.current !== mine
+      opening.current = true
       setError(null)
       setTooFew(false)
       setState('opening')
@@ -56,11 +69,16 @@ export function useLive() {
       setReading(reader.current.reading)
       try {
         const granted = await grant()
-        call.current = await openCall(
+        if (dropped()) {
+          endSession(granted.ticket)
+          return undefined
+        }
+        const opened = await openCall(
           granted,
           picture,
           sound,
           (e) => {
+            if (dropped()) return
             const before = reader.current.reading
             const after = reader.current.take(e)
             if (after === before) return
@@ -79,9 +97,17 @@ export function useLive() {
           () => endSession(granted.ticket),
           setTooFew,
         )
+        if (dropped()) {
+          opened.hangUp()
+          return undefined
+        }
+        opening.current = false
+        call.current = opened
         setState('on')
-        return call.current
+        return opened
       } catch (e) {
+        if (dropped()) return undefined
+        opening.current = false
         setState('off')
         setError(problem(e))
         return null

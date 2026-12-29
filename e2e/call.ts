@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test'
 export async function openCallWith(
   page: Page,
   events: { t: number; type: string }[],
-  options: { meaning?: unknown; status?: number; picturesPerSecond?: number; heard?: string } = {},
+  options: { meaning?: unknown; status?: number; picturesPerSecond?: number; heard?: string; seconds?: number; opensAfter?: number } = {},
 ): Promise<void> {
   await page.route('**/api/session', (r) =>
     options.status
@@ -15,7 +15,7 @@ export async function openCallWith(
           status: options.status,
           json: { error: { code: 'day', message: "Today's live minutes are used up. They start again at midnight UTC." } },
         })
-      : r.fulfill({ json: { secret: 's', iceServers: [], seconds: 60, ticket: 't' } }),
+      : r.fulfill({ json: { secret: 's', iceServers: [], seconds: options.seconds ?? 60, ticket: 't' } }),
   )
   await page.route('**/api/session/end', (r) => r.fulfill({ json: { ok: true } }))
   await page.route('**/api/meaning', (r) =>
@@ -43,7 +43,15 @@ export async function openCallWith(
         }),
   )
   await page.addInitScript(
-    ({ script, pictures }) => {
+    ({ script, pictures, opensAfter }) => {
+      // Every camera and microphone the page opens, to see that they are switched off again.
+      const opened: MediaStreamTrack[] = []
+      const ask = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
+      navigator.mediaDevices.getUserMedia = async (c) => {
+        const stream = await ask(c)
+        opened.push(...stream.getTracks())
+        return stream
+      }
       class Channel extends EventTarget {
         readyState = 'open'
         onmessage: ((e: { data: string }) => void) | null = null
@@ -70,14 +78,14 @@ export async function openCallWith(
         createOffer = async () => ({ type: 'offer', sdp: '' })
         setLocalDescription = async () => undefined
         setRemoteDescription = async () => {
-          setTimeout(() => this.channel.emit({ type: 'session.admitted' }), 50)
+          setTimeout(() => this.channel.emit({ type: 'session.admitted' }), opensAfter)
         }
         getStats = async () =>
           new Map([['v', { type: 'outbound-rtp', kind: 'video', framesSent: Math.round((performance.now() / 1000) * pictures) }]])
         close = () => undefined
       }
-      Object.assign(window, { RTCPeerConnection: Peer, sent: [], tracks: [] })
+      Object.assign(window, { RTCPeerConnection: Peer, sent: [], tracks: [], opened })
     },
-    { script: events, pictures: options.picturesPerSecond ?? 30 },
+    { script: events, pictures: options.picturesPerSecond ?? 30, opensAfter: options.opensAfter ?? 50 },
   )
 }

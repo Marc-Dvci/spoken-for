@@ -133,7 +133,7 @@ describe('a meeting', () => {
       answer('s1', 'v1', { voiced: ['v1'] }),
     )
     expect(wrong.lines[0]?.status).toBe('check')
-    expect(step(wrong, { type: 'dismiss', id: 's1' }).lines[0]?.status).toBe('same')
+    expect(step(wrong, { type: 'dismiss', id: 's1' }).lines[0]).toMatchObject({ status: 'fine', findings: [] })
     expect(step(wrong, { type: 'correct', id: 's1', text: 'We finished in 40 weeks.' }).lines[0]).toMatchObject({
       status: 'same',
       findings: [],
@@ -142,7 +142,46 @@ describe('a meeting', () => {
   })
 })
 
+describe('a line that is settled', () => {
+  const asked = run(
+    { type: 'signed', lines: [sign('s1', 4, 'We finished in 14 weeks.')] },
+    hear('v1', 5.5, 'We finished in 40 weeks.'),
+    answer('s1', 'v1', { voiced: ['v1'] }),
+    { type: 'ask', id: 's1' },
+    hear('v2', 20, 'Sorry, 14 weeks.'),
+    hear('v3', 23, 'Then 3 weeks of tests.'),
+  )
+  it('stays fixed when a slower answer comes in', () => {
+    const fixed = step(asked, answer('s1', 'v2', { voiced: ['v2'] }))
+    expect(fixed.lines[0]?.status).toBe('fixed')
+    expect(step(fixed, answer('s1', 'v2|v3', { voiced: ['v3'] })).lines[0]).toMatchObject({ status: 'fixed', fixedBy: ['v2'] })
+  })
+  it('stays closed once the signer has let it go', () => {
+    const fine = step(asked, { type: 'dismiss', id: 's1' })
+    expect(step(fine, answer('s1', 'v2|v3', { voiced: ['v3'] })).lines[0]?.status).toBe('fine')
+    expect(questions(fine, none)).toEqual([])
+  })
+})
+
+it('reads the heard lines again when the signer writes what a misread line said', () => {
+  const misread = expire(
+    run({ type: 'signed', lines: [sign('s1', 4, 'The kitchen is purple.')] }, hear('v1', 5.5, 'I led the school program.')),
+    60,
+    none,
+  )
+  expect(misread.lines[0]?.status).toBe('unsaid')
+  const corrected = step(misread, { type: 'correct', id: 's1', text: led.text })
+  expect(questions(corrected, none)).toMatchObject([{ id: 's1', key: 'v1', signed: led.text }])
+  expect(step(corrected, answer('s1', 'v1', { voiced: ['v1'] })).lines[0]).toMatchObject({ status: 'same', voiced: ['v1'] })
+  expect(expire(corrected, 60, none).lines[0]).toMatchObject({ status: 'unsaid', findings: [{ kind: 'missing', signedWords: led.text }] })
+})
+
 describe('the text to go over together', () => {
+  it('says which lines the signer let go', () => {
+    const unsaid = expire(run({ type: 'signed', lines: [led] }), 60, none)
+    const text = report(step(unsaid, { type: 'dismiss', id: 's1' }), 'Dana', new Date('2026-12-30T10:00:00Z'))
+    expect(text).toContain('Heard:  nothing\n       The signer let this one go.')
+  })
   it('puts every line beside what the room heard', () => {
     const m = expire(
       run(

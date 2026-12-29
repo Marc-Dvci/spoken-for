@@ -60,7 +60,7 @@ export class Reader {
       case 'session.admitted':
         return this.set({ admitted: true, queue: null })
       case 'session.ended':
-        return this.set({ ended: e.reason })
+        return this.set({ ended: r.ended ?? e.reason })
       case 'error':
         return e.fatal || e.error.fatal ? this.set({ ended: e.error.code }) : r
       case 'slr.started':

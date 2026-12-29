@@ -120,3 +120,10 @@ describe('one voice for one line', () => {
     expect(judgeOne(signed, heard)).toEqual([{ kind: 'missing', signedWords: signed, voicedWords: '' }])
   })
 })
+
+it.each([
+  ['We launch in April.', 'We launch in May.', 'April, not May.'],
+  ['I can start on Monday.', 'I can start on Friday.', 'Monday, not Friday.'],
+])('keeps the capital of a day or a month on the interpreter’s phone', (signed, voiced, say) => {
+  expect(request(signed, compare(signed, voiced))).toBe(say)
+})

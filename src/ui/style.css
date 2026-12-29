@@ -505,6 +505,7 @@ aside {
   width: 32%;
 }
 .lines .same td:last-child,
+.lines .fine td:last-child,
 .lines .waiting td:last-child {
   color: var(--soft-ink);
 }
@@ -524,6 +525,10 @@ aside {
 }
 .actions strong {
   flex-basis: 100%;
+}
+.actions strong + .link,
+.actions [role='status'] + .link {
+  margin-left: calc(-1 * var(--s1));
 }
 .actions button:not(.link) {
   padding: 5px var(--s3);

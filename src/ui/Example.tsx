@@ -34,7 +34,11 @@ function Playing({ scene }: { scene: Scene }) {
                 interpreter’s phone shows what to say.
               </>
             ) : s.ended ? (
-              'The room has now heard everything as it was signed.'
+              s.meeting.lines.some((l) => l.status === 'fine') ? (
+                'Nothing is left to check.'
+              ) : (
+                'The room has now heard everything as it was signed.'
+              )
             ) : (
               'Lines that came out differently are marked a few seconds later.'
             )}

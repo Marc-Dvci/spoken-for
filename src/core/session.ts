@@ -27,6 +27,8 @@ export type Status =
   | 'unsaid'
   /** The signer asked for it, and the room has now heard it right. */
   | 'fixed'
+  /** The signer looked at the difference and let it go. */
+  | 'fine'
 
 export type Line = { signed: Signed; status: Status; voiced: string[]; findings: Finding[]; asked: boolean; fixedBy: string[] }
 export type Meeting = { lines: Line[]; heard: Voiced[]; speaking: boolean }
@@ -75,12 +77,13 @@ export function step(m: Meeting, e: Event): Meeting {
     case 'correct':
       return change(m, e.id, (l) => {
         const signed = { ...l.signed, text: e.text }
-        if (!l.voiced.length) return { ...l, signed, findings: l.findings.map((f) => ({ ...f, signedWords: e.text })) }
+        // Nothing in the room matched the misread words, so the heard lines are read again with the right ones.
+        if (!l.voiced.length) return { ...l, signed, status: 'waiting', findings: [] }
         const findings = judge(e.text, spoken(m, l.voiced), null)
         return { ...l, signed, findings, status: findings.length ? 'check' : 'same' }
       })
     case 'dismiss':
-      return change(m, e.id, (l) => ({ ...l, status: 'same', findings: [] }))
+      return change(m, e.id, (l) => ({ ...l, status: 'fine', findings: [] }))
     case 'answer':
       return change(m, e.id, (l) => settle(m, l, e))
   }
@@ -92,6 +95,8 @@ const change = (m: Meeting, id: string, f: (l: Line) => Line): Meeting => ({
 })
 
 function settle(m: Meeting, line: Line, e: Extract<Event, { type: 'answer' }>): Line {
+  // An answer that was still on its way does not open a closed line again.
+  if (line.status === 'fixed' || line.status === 'fine') return line
   const candidates = m.heard.filter((v) => e.key.split('|').includes(v.id))
   const voiced = e.answer ? e.answer.voiced : byWords(line.signed.text, candidates)
   if (!voiced.length) return line

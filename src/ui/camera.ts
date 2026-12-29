@@ -20,10 +20,13 @@ export const openMicrophone = async (): Promise<MediaStreamTrack> =>
 
 /** The sound of a call that runs in another tab. */
 export async function openTabSound(): Promise<MediaStreamTrack> {
+  if (!('getDisplayMedia' in navigator.mediaDevices))
+    throw new Error('This browser cannot listen to a tab. Open the page in Chrome or Edge on a computer.')
   const shared = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true })
   shared.getVideoTracks().forEach((t) => t.stop())
   const sound = shared.getAudioTracks()[0]
-  if (!sound) throw new Error('That tab was shared without its sound. Choose the tab again and turn on “Also share tab audio”.')
+  if (!sound)
+    throw new Error('That tab was shared without its sound. In Chrome or Edge, choose the tab again and turn on “Also share tab audio”.')
   return sound
 }
 

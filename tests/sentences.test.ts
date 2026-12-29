@@ -14,6 +14,9 @@ describe('sentences from locked segments', () => {
     expect(out[1]!.start).toBeCloseTo(out[0]!.end)
     expect(out[1]!.end).toBeCloseTo(13)
   })
+  it('does not end a sentence at a title', () => {
+    expect(texts([seg(0, 5, 'I spoke with Dr. Patel. Mrs. Lee was there.')])).toEqual(['I spoke with Dr. Patel.', 'Mrs. Lee was there.'])
+  })
   it('holds an unfinished sentence back until it is told to let go', () => {
     expect(texts([seg(0, 3, 'I trained three')])).toEqual([])
     expect(texts([seg(0, 3, 'I trained three')], true)).toEqual(['I trained three'])

@@ -29,6 +29,15 @@ export function useScene(scene: Scene) {
   const next = useRef(0)
   const begun = useRef(new Set<string>())
   const alone = useRef(new Map<string, ReturnType<typeof setTimeout>>())
+  /** What a line being said again still has to do. Starting over drops it. */
+  const correcting = useRef(new Set<ReturnType<typeof setTimeout>>())
+  const drop = useCallback(() => {
+    for (const t of [...correcting.current, ...alone.current.values()]) clearTimeout(t)
+    correcting.current.clear()
+    alone.current.clear()
+    fixing.current?.pause()
+    fixing.current = null
+  }, [])
 
   const sceneTime = useCallback(() => picture.current?.currentTime ?? 0, [])
   const toClock = useCallback((t: number) => t + stops.current.filter((s) => s.at <= t).reduce((sum, s) => sum + s.length, 0), [])
@@ -88,8 +97,11 @@ export function useScene(scene: Scene) {
     const at = Number(new URLSearchParams(location.search).get('at'))
     if (at > 0 && at < scene.seconds && picture.current) picture.current.currentTime = at
     play()
-    return () => room.pause()
-  }, [play, scene])
+    return () => {
+      room.pause()
+      drop()
+    }
+  }, [drop, play, scene])
   useEffect(() => {
     for (const a of [sound.current, fixing.current]) if (a) a.muted = !sounds
   }, [sounds])
@@ -99,11 +111,12 @@ export function useScene(scene: Scene) {
     (id: string) => {
       const c = scene.corrections[id]
       if (!c) return
+      const soon = (f: () => void, ms: number) => void correcting.current.add(setTimeout(f, ms))
       const begin = () => {
-        if (stopped.current !== null) return void setTimeout(begin, 200)
+        if (stopped.current !== null) return soon(begin, 200)
         const t = sceneTime()
         const wait = picture.current?.ended ? 0 : quietFrom(scene.items, t) - t
-        if (wait > 0.05) return void setTimeout(begin, wait * 1000)
+        if (wait > 0.05) return soon(begin, wait * 1000)
         const at = now()
         picture.current?.pause()
         sound.current?.pause()
@@ -113,8 +126,8 @@ export function useScene(scene: Scene) {
         voice.muted = !sound.current || sound.current.muted
         fixing.current = voice
         void voice.play().catch(() => undefined)
-        for (const i of c.items) setTimeout(() => show(shift(i, (x) => x + at)), i.t * 1000)
-        setTimeout(
+        for (const i of c.items) soon(() => show(shift(i, (x) => x + at)), i.t * 1000)
+        soon(
           () => {
             stops.current.push({ at: sceneTime(), length: (performance.now() - stopped.current!) / 1000 })
             stopped.current = null
@@ -169,8 +182,8 @@ export function useScene(scene: Scene) {
     reset()
     next.current = 0
     begun.current.clear()
-    for (const t of alone.current.values()) clearTimeout(t)
-    alone.current.clear()
+    drop()
+    setResting(false)
     stops.current = []
     stopped.current = null
     setAsks([])
@@ -180,7 +193,7 @@ export function useScene(scene: Scene) {
     setEnded(false)
     if (picture.current) picture.current.currentTime = 0
     play()
-  }, [play, reset])
+  }, [drop, play, reset])
 
   const done = useMemo(() => new Set(meeting.lines.filter((l) => l.status === 'fixed').map((l) => l.signed.id)), [meeting])
   const saying = useMemo(() => new Set(Object.keys(replies).filter((id) => replies[id] === 'saying')), [replies])

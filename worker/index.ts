@@ -89,6 +89,8 @@ async function openSession(request: Request, env: Env): Promise<Response> {
   const { minutes, slr } = SESSIONS[mode as Mode]
   const left = await take(request, env, minutes)
   if (left instanceof Response) return left
+  // A session that never opens gives its minutes back: no browser holds its ticket.
+  const handBack = () => env.METER.get(env.METER.idFromName('all')).finish(left.ticket)
   const r = await signSpeak(
     env,
     '/realtime/client_secrets',
@@ -97,8 +99,12 @@ async function openSession(request: Request, env: Env): Promise<Response> {
       session: { modalities: ['slr', 'asr'], slr },
     },
     { 'Sign-Speak-Beta': 'slr-continuous, sign-activity-detection' },
-  )
+  ).catch(async (error: unknown) => {
+    await handBack()
+    throw error
+  })
   if (!r.ok) {
+    await handBack()
     console.error('client_secrets', r.status, (await r.text()).slice(0, 300))
     return refuse(502, 'sign_speak', 'Sign-Speak did not open a session. Try again in a moment.')
   }

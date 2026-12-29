@@ -37,6 +37,8 @@ export function useMeeting(ask: AskModel, now: () => number) {
             })
         }
       }
+      // A line in new words is a new question, about the same heard lines.
+      if (e.type === 'correct') for (const k of [...asked.current]) if (k.startsWith(`${e.id}:`)) asked.current.delete(k)
       put(step(latest.current, e))
       pump()
     },

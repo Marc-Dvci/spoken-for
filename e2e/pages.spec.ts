@@ -121,6 +121,36 @@ test('Later puts a request off, and the line is still said', async ({ page }) =>
   await expect(row(page, '14 weeks')).toContainText('Said again, heard as signed', { timeout: 25_000 })
 })
 
+test('a line the signer lets go is not called heard as signed', async ({ page }) => {
+  await page.goto('/')
+  await jump(page, 47.5)
+  await expect(row(page, '5% raise')).toContainText('The room has not heard this.')
+  const fine = page.getByRole('button', { name: 'It’s fine' })
+  for (let left = 4; left > 0; left--) {
+    await expect(fine).toHaveCount(left)
+    await fine.first().click()
+  }
+  await expect(row(page, '14 weeks')).toContainText('You said it’s fine')
+  await expect(row(page, '5% raise')).toContainText('Nothing')
+  await page
+    .locator('.picture video')
+    .first()
+    .evaluate((v: HTMLVideoElement) => void (v.currentTime = v.duration))
+  await expect(page.locator('header.top')).toContainText('Nothing is left to check.')
+})
+
+test('starting over in the middle of a correction plays the example from its first line', async ({ page }) => {
+  await page.goto('/?at=22')
+  await row(page, '14 weeks').getByRole('button', { name: 'Ask to say it again' }).click()
+  await page.locator('.phone').getByRole('button', { name: 'I’ll say it now' }).click()
+  await expect(page.locator('.resting.on')).toHaveCount(1, { timeout: 15_000 })
+  await page.getByRole('button', { name: 'Start over' }).click()
+  await expect(page.locator('.resting.on')).toHaveCount(0)
+  await expect(page.locator('.loud')).toContainText('tell me about your year', { timeout: 15_000 })
+  await expect(page.locator('.lines tbody tr')).toHaveCount(1, { timeout: 15_000 })
+  await expect(page.locator('.band .voiced', { hasText: 'not 40' })).toHaveCount(0)
+})
+
 test('signed clips open in a dialog and close with the keyboard', async ({ page }) => {
   await page.goto('/')
   await jump(page, 20)
@@ -222,6 +252,31 @@ test('a day without live minutes says so in plain words', async ({ page }) => {
   await expect(page.getByRole('alert')).toContainText("Today's live minutes are used up.")
 })
 
+const cameras = (page: Page) =>
+  page.evaluate(() => (window as unknown as { opened: MediaStreamTrack[] }).opened.map((t) => t.readyState as string))
+
+test('the camera goes off when the visitor leaves the solo page', async ({ page }) => {
+  await openCallWith(page, [])
+  await page.goto('/alone')
+  await page.getByLabel(/I agree/).check()
+  await page.getByRole('button', { name: 'Use my camera' }).click()
+  await expect(page.getByRole('button', { name: 'Start signing' })).toBeVisible()
+  expect(await cameras(page)).toEqual(['live'])
+  await page.getByRole('link', { name: /Example/ }).click()
+  await expect.poll(() => cameras(page)).toEqual(['ended'])
+})
+
+test('a sentence that takes longer than its session can be started again', async ({ page }) => {
+  await openCallWith(page, ALONE.slice(0, 1), { seconds: 1 })
+  await page.goto('/alone')
+  await page.getByLabel(/I agree/).check()
+  await page.getByRole('button', { name: 'Use my camera' }).click()
+  await page.getByRole('button', { name: 'Start signing' }).click()
+  await expect(page.getByRole('alert')).toContainText('The minute for this sentence is over.')
+  await page.getByRole('button', { name: 'Start signing' }).click()
+  await expect(page.getByText('Sign now.')).toBeVisible()
+})
+
 const MEETING = [
   { t: 0.05, type: 'slr.started' },
   {
@@ -284,6 +339,50 @@ test('a meeting connects the interpreter, flags a line, and lets the signer corr
   const download = page.waitForEvent('download')
   await page.getByRole('button', { name: 'Save as text' }).click()
   expect((await download).suggestedFilename()).toBe('spoken-for.txt')
+})
+
+const startMeeting = async (page: Page) => {
+  await page.goto('/meeting')
+  await page.getByLabel('Your name').fill('Dana')
+  await page.getByLabel(/I agree/).check()
+  await page.getByRole('button', { name: 'Start' }).click()
+}
+
+test('a meeting that reaches its time says so and switches the camera and the microphone off', async ({ page }) => {
+  await openCallWith(page, MEETING, { meaning: { voiced: ['v1'], differences: [] }, seconds: 4 })
+  await page.routeWebSocket(/\/api\/room\//, () => undefined)
+  await startMeeting(page)
+  await expect(page.locator('header.top')).toContainText(
+    'Six minutes are up, the length of one session on this site. One line is still open.',
+    {
+      timeout: 10_000,
+    },
+  )
+  await expect.poll(() => cameras(page)).toEqual(['ended', 'ended'])
+})
+
+test('a meeting ended while it was still opening stays ended', async ({ page }) => {
+  await openCallWith(page, MEETING, { opensAfter: 1500 })
+  await page.routeWebSocket(/\/api\/room\//, () => undefined)
+  await startMeeting(page)
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Opening the session')
+  const handedBack = page.waitForRequest('**/api/session/end')
+  await page.getByRole('button', { name: 'End meeting' }).click()
+  await handedBack
+  await expect(page.getByRole('button', { name: 'Start' })).toBeVisible()
+  expect(await cameras(page)).toEqual(['ended', 'ended'])
+})
+
+test('a request can be taken back, and leaves the interpreter’s phone', async ({ page }) => {
+  await openCallWith(page, MEETING, { meaning: { voiced: ['v1'], differences: [] } })
+  const toPhone: object[] = []
+  await page.routeWebSocket(/\/api\/room\//, (ws) => ws.onMessage((m) => void toPhone.push(JSON.parse(String(m)) as object)))
+  await startMeeting(page)
+  await row(page, '14 weeks').getByRole('button', { name: 'Ask to say it again' }).click()
+  await accessible(page)
+  await row(page, '14 weeks').getByRole('button', { name: 'Take it back' }).click()
+  await expect(row(page, '14 weeks')).toContainText('You said it’s fine')
+  await expect.poll(() => toPhone.at(-1)).toMatchObject({ type: 'done' })
 })
 
 for (const [picturesPerSecond, shown] of [

@@ -45,6 +45,7 @@ export function Alone() {
     closing.current = close
   })
   useEffect(() => () => closing.current(), [])
+  useEffect(() => () => camera?.getTracks().forEach((t) => t.stop()), [camera])
 
   const signed = live.reading.signed.map((s) => s.text).join(' ')
   const speak = useCallback(async (text: string) => {
@@ -63,6 +64,7 @@ export function Alone() {
       source.onended = () => setStep('guess')
       source.start()
     } catch (e) {
+      closing.current()
       setNote(problem(e))
       setStep('ready')
     }
@@ -94,6 +96,7 @@ export function Alone() {
   }
 
   const begin = async () => {
+    close()
     setNote(null)
     setGuess(null)
     setVoice(null)
@@ -123,7 +126,11 @@ export function Alone() {
     if (!picture) return
     setStep('signing')
     const call = await live.start(() => openSession(sample ? 'sample' : 'alone', agreed), picture, out.stream.getAudioTracks()[0]!)
-    if (!call) return setStep('ready')
+    if (call === undefined) return
+    if (!call) {
+      closing.current()
+      return setStep('ready')
+    }
     call.send({ type: 'slr.start' })
     if (sample && film.current) {
       film.current.onended = () => finish()
@@ -166,6 +173,11 @@ export function Alone() {
     return () => clearTimeout(timer)
   }, [step, heard])
 
+  // A session lasts a minute. If it ends before the sentence does, the page goes back to the start of it.
+  const cut = step === 'signing' && live.state === 'ended'
+  const shown = cut ? 'ready' : step
+  const trouble = note ?? live.error ?? (cut ? 'The minute for this sentence is over. Start again when you are ready.' : null)
+
   return (
     <>
       <header className="top">
@@ -194,7 +206,7 @@ export function Alone() {
           ) : (
             <video src="/example/resting.mp4" muted loop autoPlay playsInline aria-hidden="true" />
           )}
-          {step === 'signing' && <span className="state on">{live.state === 'on' ? 'Reading' : 'Connecting'}</span>}
+          {shown === 'signing' && <span className="state on">{live.state === 'on' ? 'Reading' : 'Connecting'}</span>}
         </div>
         <div className="solo-side" aria-live="polite">
           {step === 'choose' && (
@@ -226,7 +238,7 @@ export function Alone() {
               </div>
             </>
           )}
-          {step === 'ready' && (
+          {shown === 'ready' && (
             <>
               {sample ? (
                 <>
@@ -244,7 +256,7 @@ export function Alone() {
               </div>
             </>
           )}
-          {step === 'signing' && (
+          {shown === 'signing' && (
             <>
               <p className="loud">
                 {live.state === 'on'
@@ -308,10 +320,10 @@ export function Alone() {
               </div>
             </>
           )}
-          {live.tooFew && (step === 'signing' || step === 'reading') && <TooFew />}
-          {(note ?? live.error) && (
+          {live.tooFew && (shown === 'signing' || shown === 'reading') && <TooFew />}
+          {trouble && (
             <p className="problem" role="alert">
-              {note ?? live.error}
+              {trouble}
             </p>
           )}
         </div>
