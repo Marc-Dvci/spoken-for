@@ -1,7 +1,9 @@
-# Asks the public site for its page, its example and its server. After the results are out it ends at once.
+# Asks the public site for its page, its example and its server, every six hours. After the results are out it ends at once.
 # It reads the site and writes nothing to the repository.
 name: site
 on:
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
   public:
 permissions:
@@ -11,7 +13,7 @@ env:
   UNTIL: '2027-01-08'
 jobs:
   answers:
-    if: github.event.repository.visibility == 'public' || github.event_name == 'workflow_dispatch'
+    if: github.event.repository.visibility == 'public' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
     steps:
       - run: |
