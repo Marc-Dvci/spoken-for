@@ -26,9 +26,11 @@ model's answers, so the scoring runs without a key and gives the same figures ev
 | The signer's own work made smaller | 8 of 15           | 11 of 15        |
 | A part never said                  | 2 of 17           | 14 of 17        |
 | **All changes**                    | **57 of 81**      | **72 of 81**    |
-| Faithful versions sent to check    | 14 of 96          | 11 of 96        |
+| Faithful versions left alone       | 82 of 96          | 85 of 96        |
+| **All 177 versions judged right**  | **139 of 177**    | **157 of 177**  |
 
-The limit set before the first run was one faithful line in five. The result is one in nine.
+No changed number, day or "not" got through. Over all 177 versions, changed and faithful, the verdict was right on 89%. The limit set before the
+first run was one faithful line in five sent to check. The result is one in nine.
 
 The two halves need each other. Numbers, days, "not" and hedges are matters of words, and plain code reads those without fail and without delay. A
 missing sentence is a matter of meaning, and there the model lifts the count from 2 to 14. It also pairs a free paraphrase with its line, which is

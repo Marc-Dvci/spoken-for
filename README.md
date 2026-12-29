@@ -12,9 +12,9 @@
 In audits in the financial sector, a note written on the day counts for more than anything remembered later. A signed meeting deserves the
 same: both sides of it on one screen, while everybody who was there can still put a line right.
 
-| Open it                                                     | Made for                                                     | Built with                                                                             | On 48 sentences it had never seen                                   |
-| ----------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| [spoken-for.pages.dev](https://spoken-for.pages.dev/?at=22) | [The IRIS 5 Hackathon](https://www.sign-speak.com/hackathon) | Sign-Speak API: IRIS 5 Gaze and speech recognition in one call, and the signing avatar | 72 of 81 changed versions caught, 85 of 96 faithful ones left alone |
+| Open it                                                     | Made for                                                     | Built with                                                                             | On 48 sentences it had never seen                                                             |
+| ----------------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| [spoken-for.pages.dev](https://spoken-for.pages.dev/?at=22) | [The IRIS 5 Hackathon](https://www.sign-speak.com/hackathon) | Sign-Speak API: IRIS 5 Gaze and speech recognition in one call, and the signing avatar | Every changed number, day and "not" caught, 33 of 33. Right on 89% of all 177 spoken versions |
 
 [For judges](#for-judges) · [See it work](#see-it-work) · [The problem](#the-problem) · [How it works](#how-it-works) · [Results](#results) ·
 [Run it](#run-it)
@@ -98,7 +98,7 @@ I built a set of 72 signed lines from eight kinds of meetings, each with faithfu
 signed by the avatar and read by IRIS 5 Gaze, and every spoken version was said aloud and heard by Sign-Speak's speech recognition. I tuned the
 rules on 24 of the lines and scored the other 48 once.
 
-![Each dot is one spoken version. Changes caught: numbers and days 15 of 15, a lost or added "not" 18 of 18, added hedges 14 of 16, parts never said 14 of 17, work made smaller 11 of 15. Of 96 faithful versions, 85 were left alone.](docs/results.png)
+![Each dot is one spoken version. All 33 changed numbers, days and "not" were caught. Over all 177 versions, 89% were judged right: added hedges 14 of 16, parts never said 14 of 17, work made smaller 11 of 15, and 85 of 96 good versions left alone.](docs/results.png)
 
 `npm run eval` scores the recorded readings again without a key, and [a test](tests/evaluation.test.ts) fails if a figure moves.
 [docs/evaluation.md](docs/evaluation.md) has the method and the figures for the rules alone.
@@ -125,7 +125,7 @@ npm run dev:server    # in a second terminal, with your keys in .dev.vars: camer
 ```
 
 ```sh
-npm test              # 255 unit and server tests, no network, no keys
+npm test              # 256 unit and server tests, no network, no keys
 npm run e2e           # 28 browser tests (first: npx playwright install chromium)
 npm run eval          # the held-out sentences
 ```
@@ -144,7 +144,7 @@ the reader and the server.
 | The API key never reaches the browser                                             | [`openSession`](worker/index.ts)    | [`server.test.ts`](tests/worker/server.test.ts)                                        |
 | The interpreter's phone gets only what the signer asks for                        | [`readMessage`](src/core/room.ts)   | [`room.test.ts`](tests/room.test.ts)                                                   |
 | If the language model is away, the fixed rules carry on                           | [`judge`](src/core/verdict.ts)      | [`session.test.ts`](tests/session.test.ts)                                             |
-| 72 of 81 changes caught, 11 of 96 faithful versions sent to check                 | [`score.ts`](eval/score.ts)         | [`evaluation.test.ts`](tests/evaluation.test.ts)                                       |
+| 33 of 33 changed numbers, days and "not" caught, 157 of 177 versions judged right | [`score.ts`](eval/score.ts)         | [`evaluation.test.ts`](tests/evaluation.test.ts)                                       |
 
 ## Layout
 

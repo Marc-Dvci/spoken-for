@@ -16,6 +16,13 @@ describe('the held-out sentences, on recorded readings', () => {
       false: [11, 96],
     })
   })
+  it('no changed number, day or "not" gets through, and 157 of all 177 versions are judged right', () => {
+    const { caught, all, false: flagged } = score('held-out', true)
+    const sure = [caught.number!, caught.negation!]
+    expect(sure.map(([n, of]) => of - n)).toEqual([0, 0])
+    expect(sure.reduce((n, [, of]) => n + of, 0)).toBe(33)
+    expect([all[0] + flagged[1] - flagged[0], all[1] + flagged[1]]).toEqual([157, 177])
+  })
   it('the rules alone catch 57 of 81 and flag 14 of 96', () => {
     expect(score('held-out', false)).toMatchObject({ all: [57, 81], false: [14, 96] })
   })
