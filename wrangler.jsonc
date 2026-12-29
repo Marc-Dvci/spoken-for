@@ -11,6 +11,7 @@
     ],
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Meter"] }],
+  "placement": { "region": "aws:ap-southeast-1" },
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 60, "period": 60 } }],
   "vars": {
     "MODEL_URL": "https://your-model-server/v1",

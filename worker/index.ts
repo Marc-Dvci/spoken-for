@@ -1,7 +1,8 @@
-import { question, parseAnswer, SYSTEM } from '../src/core/prompt.ts'
+import { question, parseAnswer, SYSTEM, type Answer } from '../src/core/prompt.ts'
 import { isRoomCode } from '../src/core/room.ts'
 import type { Voiced } from '../src/core/types.ts'
 import type { Env } from './env.ts'
+import { hedge } from './hedge.ts'
 
 export { Meter } from './meter.ts'
 export { Room } from './room.ts'
@@ -120,26 +121,31 @@ async function readMeaning(request: Request, env: Env): Promise<Response> {
   const lines = readLines(heard)
   if (typeof signed !== 'string' || !signed || signed.length > 600 || !lines)
     return refuse(400, 'lines', 'Send one signed line and up to 12 heard lines.')
-  const r = await fetch(`${env.MODEL_URL}/chat/completions`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.MODEL_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      model: env.MODEL_NAME,
-      temperature: 0,
-      max_tokens: 400,
-      enable_thinking: false,
-      response_format: { type: 'json_object' },
-      messages: [
-        { role: 'system', content: SYSTEM },
-        { role: 'user', content: question(signed, lines) },
-      ],
-    }),
-    signal: AbortSignal.timeout(8_000),
+  const payload = JSON.stringify({
+    model: env.MODEL_NAME,
+    temperature: 0,
+    max_tokens: 400,
+    enable_thinking: false,
+    response_format: { type: 'json_object' },
+    messages: [
+      { role: 'system', content: SYSTEM },
+      { role: 'user', content: question(signed, lines) },
+    ],
   })
-  if (!r.ok) return refuse(502, 'model', 'The model did not answer.')
-  const reply = (await r.json()) as { choices?: { message?: { content?: string } }[] }
-  const answer = parseAnswer(reply.choices?.[0]?.message?.content ?? '', lines)
-  return answer ? json(answer) : refuse(502, 'model', 'The model did not answer in the agreed shape.')
+  const ask = async (signal: AbortSignal): Promise<Answer> => {
+    const r = await fetch(`${env.MODEL_URL}/chat/completions`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${env.MODEL_API_KEY}`, 'Content-Type': 'application/json' },
+      body: payload,
+      signal,
+    })
+    if (!r.ok) throw new Error(`model ${r.status}`)
+    const reply = (await r.json()) as { choices?: { message?: { content?: string } }[] }
+    const answer = parseAnswer(reply.choices?.[0]?.message?.content ?? '', lines)
+    if (!answer) throw new Error('model: not the agreed shape')
+    return answer
+  }
+  return json(await hedge(ask, [1200, 2800], 8000))
 }
 
 function readLines(heard: unknown): Voiced[] | null {
