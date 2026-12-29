@@ -1,0 +1,8 @@
+{
+  "name": "Spoken For",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22",
+  "postCreateCommand": "npm ci && npm run build",
+  "postStartCommand": "nohup npx vite preview --port 4190 --host > /tmp/site.log 2>&1 &",
+  "forwardPorts": [4190],
+  "portsAttributes": { "4190": { "label": "Spoken For", "onAutoForward": "openBrowser" } }
+}

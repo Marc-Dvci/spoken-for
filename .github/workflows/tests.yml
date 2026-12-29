@@ -1,0 +1,58 @@
+# On every push: types, lint, format, unit and server tests in random order with coverage, the recorded evaluation, the browser tests with
+# axe-core, spelling, and the Docker image started and asked for its page.
+# A private repository uses no Actions minutes: jobs skip until it is public, unless started by hand.
+# Read-only: nothing here writes to the repository.
+name: tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  public:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    if: github.event.repository.visibility == 'public' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run types
+      - run: npm run lint
+      - name: Unit and server tests, in random order
+        run: npx vitest run --coverage --sequence.shuffle --coverage.reporter=text --coverage.reporter=json-summary --reporter=default --reporter=json --outputFile.json=unit.json
+      - name: Summary on the run page
+        if: always()
+        run: node scripts/ci-summary.ts unit.json coverage/coverage-summary.json >> "$GITHUB_STEP_SUMMARY"
+      - run: pipx run codespell README.md SECURITY.md docs src worker tests e2e eval/*.ts scripts --skip="*.svg,*.png"
+  browser:
+    if: github.event.repository.visibility == 'public' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx playwright test
+  docker:
+    if: github.event.repository.visibility == 'public' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --target demo -t spoken-for:demo .
+      - run: docker run -d --name demo -p 127.0.0.1:8080:8080 spoken-for:demo
+      - name: The page and the example answer
+        run: |
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8080/ > /dev/null && break; sleep 1; done
+          curl -fs http://127.0.0.1:8080/meeting | grep -q '<title>Spoken For'
+          curl -fs http://127.0.0.1:8080/example/scene.json | grep -q '"corrections"'
+      - if: failure()
+        run: docker logs demo

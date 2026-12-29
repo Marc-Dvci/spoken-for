@@ -1,0 +1,21 @@
+# Asks the public site for its page, its example and its server. After the results are out it ends at once.
+# It reads the site and writes nothing to the repository.
+name: site
+on:
+  workflow_dispatch:
+  public:
+permissions:
+  contents: read
+env:
+  SITE: https://spoken-for.pages.dev
+  UNTIL: '2027-01-08'
+jobs:
+  answers:
+    if: github.event.repository.visibility == 'public' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ "$(date -u +%F)" \> "$UNTIL" ]; then echo "Past the results date."; exit 0; fi
+          curl -fsS --retry 3 --retry-delay 20 --max-time 60 "$SITE/" | grep -q '<title>Spoken For'
+          curl -fsS --max-time 60 "$SITE/example/scene.json" | grep -q '"corrections"'
+          curl -fsS --max-time 60 "$SITE/api/health" | tee /dev/stderr | grep -q '"live":true,"meaning":true'
