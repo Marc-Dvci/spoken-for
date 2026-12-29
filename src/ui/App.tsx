@@ -15,7 +15,7 @@ const PAGES = [
 const HOW = {
   title: 'How it works',
   caption:
-    'Sign to the camera. Your interpreter speaks for you. You see what your interpreter said. If something is different, press the button, and your interpreter says it again.',
+    'You sign, and your interpreter speaks for you. You can see what your interpreter says. If something is different, press the button. Your interpreter will say it again.',
   src: '/samples/how.mp4',
 }
 

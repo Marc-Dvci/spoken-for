@@ -15,7 +15,7 @@
   "vars": {
     "MODEL_URL": "https://your-model-server/v1",
     "MODEL_NAME": "deepseek-v4.1-flash-1214",
-    "MINUTES_PER_DAY": "40",
+    "MINUTES_PER_DAY": "75",
   },
   "observability": { "enabled": true },
 }

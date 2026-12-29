@@ -1,7 +1,7 @@
 import type { LiveEvent, Stamped } from './events.ts'
 import { fastStart } from './fast-start.ts'
 
-export type Grant = { secret: string; iceServers: RTCIceServer[]; seconds: number }
+export type Grant = { secret: string; iceServers: RTCIceServer[]; seconds: number; ticket: string }
 export type Call = {
   send: (event: { type: string } & Record<string, unknown>) => void
   /** Seconds since the call was admitted. */
@@ -23,6 +23,7 @@ export async function openCall(
   sound: MediaStreamTrack | null,
   onEvent: (e: Stamped) => void,
   onAvatar?: (stream: MediaStream) => void,
+  onOver?: () => void,
 ): Promise<Call> {
   const pc = new RTCPeerConnection({ iceServers: grant.iceServers })
   const channel = pc.createDataChannel('sign-speak-events')
@@ -75,6 +76,7 @@ export async function openCall(
   const hangUp = () => {
     if (over) return
     over = true
+    onOver?.()
     // Closing the connection first would end the session, and the secret with it.
     void fetch(url, { method: 'DELETE', headers, keepalive: true })
       .catch(() => undefined)

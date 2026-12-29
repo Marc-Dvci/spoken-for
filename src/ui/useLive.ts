@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { openCall, type Call, type Grant } from '../live/call.ts'
 import { changes } from '../live/items.ts'
 import { nothingYet, Reader, type Reading } from '../live/reader.ts'
-import { readMeaning } from './api.ts'
+import { endSession, readMeaning } from './api.ts'
 import { useMeeting } from './useMeeting.ts'
 
 export type LiveState = 'off' | 'opening' | 'waiting' | 'on' | 'ended'
@@ -37,7 +37,14 @@ export function useLive() {
     call.current?.hangUp()
     setState((s) => (s === 'off' ? s : 'ended'))
   }, [])
-  useEffect(() => () => call.current?.hangUp(), [])
+  useEffect(() => {
+    const leave = () => call.current?.hangUp()
+    addEventListener('pagehide', leave)
+    return () => {
+      removeEventListener('pagehide', leave)
+      leave()
+    }
+  }, [])
 
   const start = useCallback(
     async (grant: () => Promise<Grant>, picture: MediaStreamTrack, sound: MediaStreamTrack | null) => {
@@ -47,8 +54,9 @@ export function useLive() {
       reader.current = new Reader()
       setReading(reader.current.reading)
       try {
+        const granted = await grant()
         call.current = await openCall(
-          await grant(),
+          granted,
           picture,
           sound,
           (e) => {
@@ -68,6 +76,7 @@ export function useLive() {
             }
           },
           setAvatar,
+          () => endSession(granted.ticket),
         )
         setState('on')
         return call.current

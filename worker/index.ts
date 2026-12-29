@@ -12,7 +12,7 @@ const SIGN_SPEAK = 'https://api.sign-speak.com/v1'
 const SESSIONS = {
   // A meeting: read continuously, line by line, while the room is heard in the same call.
   meeting: {
-    minutes: 10,
+    minutes: 6,
     slr: { model: 'iris.5.gaze', fps: 30, continuous: true, sign_activity_detection: { enabled: true, autotrigger: false } },
   },
   // One sentence at a time, between a start and a stop: by the visitor, or by the sample signer.
@@ -40,6 +40,7 @@ export default {
       if (route === 'GET /api/health')
         return json({ status: 'ok', live: Boolean(env.SIGN_SPEAK_API_KEY), meaning: Boolean(env.MODEL_API_KEY) })
       if (route === 'POST /api/session') return await openSession(request, env)
+      if (route === 'POST /api/session/end') return await endSession(request, env)
       if (route === 'POST /api/meaning') return await readMeaning(request, env)
       if (route === 'POST /api/speech') return await speak(request, env)
       if (route === 'POST /api/misreading') return await reportMisreading(request, env)
@@ -103,7 +104,13 @@ async function openSession(request: Request, env: Env): Promise<Response> {
     return refuse(502, 'sign_speak', 'Sign-Speak did not open a session. Try again in a moment.')
   }
   const { client_secret, ice_servers } = (await r.json()) as { client_secret: { value: string }; ice_servers: unknown }
-  return json({ secret: client_secret.value, iceServers: ice_servers, seconds: minutes * 60 })
+  return json({ secret: client_secret.value, iceServers: ice_servers, seconds: minutes * 60, ticket: left.ticket })
+}
+
+async function endSession(request: Request, env: Env): Promise<Response> {
+  const { ticket } = await body(request)
+  if (typeof ticket === 'string' && ticket.length <= 40) await env.METER.get(env.METER.idFromName('all')).finish(ticket)
+  return json({ ok: true })
 }
 
 /** Asks the language model which heard lines belong to a signed line, and what changed. The browser checks its answer. */

@@ -21,6 +21,9 @@ async function post(path: string, body: unknown, ms = 25_000): Promise<Response>
 export const openSession = async (mode: 'meeting' | 'alone' | 'sample', agreed: boolean, signedBack = false): Promise<Grant> =>
   (await post('/api/session', { mode, agreed, signedBack })).json() as Promise<Grant>
 
+/** Hands back the minutes a session did not use. It also gets through while the page is closing. */
+export const endSession = (ticket: string): void => void navigator.sendBeacon('/api/session/end', JSON.stringify({ ticket }))
+
 /** The model reads the meaning. Without an answer in time, the fixed rules decide alone. */
 export const readMeaning = async (q: Question): Promise<Answer | null> => {
   try {
