@@ -230,6 +230,14 @@ main {
 .picture .resting.on {
   opacity: 1;
 }
+.picture .start {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  font-size: var(--text-l);
+}
 .picture .state {
   position: absolute;
   left: var(--s2);

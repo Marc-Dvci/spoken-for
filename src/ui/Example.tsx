@@ -60,6 +60,11 @@ function Playing({ scene }: { scene: Scene }) {
               playsInline
               aria-hidden="true"
             />
+            {s.blocked && (
+              <button className="start" onClick={s.play}>
+                Play
+              </button>
+            )}
           </>
         }
         aside={

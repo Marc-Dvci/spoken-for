@@ -20,6 +20,8 @@ export function useScene(scene: Scene) {
   const [replies, setReplies] = useState<Record<string, Reply>>({})
   const [resting, setResting] = useState(false)
   const [ended, setEnded] = useState(false)
+  /** The browser refused to start the picture by itself, as phones do to save power. */
+  const [blocked, setBlocked] = useState(false)
 
   // The scene stops while the interpreter goes back to a line, so the page keeps a clock of its own that never stops.
   const stops = useRef<{ at: number; length: number }[]>([])
@@ -67,7 +69,10 @@ export function useScene(scene: Scene) {
   }, [scene, sceneTime, show, toClock])
 
   const play = useCallback(() => {
-    void picture.current?.play().catch(() => undefined)
+    picture.current?.play().then(
+      () => setBlocked(false),
+      (e: Error) => e.name === 'NotAllowedError' && setBlocked(true),
+    )
     if (sound.current && picture.current) {
       sound.current.currentTime = picture.current.currentTime
       void sound.current.play().catch(() => undefined)
@@ -172,6 +177,8 @@ export function useScene(scene: Scene) {
     saying,
     resting,
     ended,
+    blocked,
+    play,
     sounds,
     setSounds,
     ask,

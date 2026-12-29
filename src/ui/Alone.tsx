@@ -94,8 +94,14 @@ export function Alone() {
     setNote(null)
     setSaid(null)
     setGuess(null)
-    const context = new AudioContext()
-    const out = context.createMediaStreamDestination()
+    let context: AudioContext
+    let out: MediaStreamAudioDestinationNode
+    try {
+      context = new AudioContext()
+      out = context.createMediaStreamDestination()
+    } catch {
+      return setNote('This browser cannot play or send sound. Open the page in Chrome, Edge, Firefox or Safari.')
+    }
     audio.current = { context, out }
     let picture = camera?.getVideoTracks()[0]
     if (sample && film.current) {

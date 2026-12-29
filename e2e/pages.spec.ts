@@ -82,6 +82,29 @@ test('asking sends the words to the interpreter, and the line clears once the ro
   await expect(phone).toContainText('All said.')
 })
 
+test('a browser that blocks autoplay gets a play button', async ({ page }) => {
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play
+    let pressed = false
+    addEventListener('click', () => (pressed = true), true)
+    HTMLMediaElement.prototype.play = function () {
+      return pressed ? play.call(this) : Promise.reject(new DOMException('no', 'NotAllowedError'))
+    }
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Play', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Play', exact: true })).toHaveCount(0)
+  await expect(page.locator('.loud')).toContainText('Thanks for coming in', { timeout: 10_000 })
+})
+
+test('a browser without sound says so on the solo page', async ({ page }) => {
+  await page.addInitScript(() => Object.assign(window, { AudioContext: undefined }))
+  await page.goto('/alone')
+  await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
+  await page.getByRole('button', { name: 'Sign it' }).click()
+  await expect(page.getByRole('alert')).toContainText('cannot play or send sound')
+})
+
 test('the interpreter answers alone if the visitor only watches', async ({ page }) => {
   await page.goto('/')
   await jump(page, 20)
