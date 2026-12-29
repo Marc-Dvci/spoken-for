@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
-import { fakeCall } from './fake-call.ts'
+import { openCallWith } from './call.ts'
 
 const accessible = async (page: Page) => {
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze()
@@ -115,7 +115,7 @@ const ALONE = [
 ]
 
 test('the solo page asks first, then shows what the voice changed', async ({ page }) => {
-  await fakeCall(page, ALONE)
+  await openCallWith(page, ALONE)
   await page.goto('/alone')
   await accessible(page)
   await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
@@ -129,7 +129,7 @@ test('the solo page asks first, then shows what the voice changed', async ({ pag
 })
 
 test('a day without live minutes says so in plain words', async ({ page }) => {
-  await fakeCall(page, [], { status: 429 })
+  await openCallWith(page, [], { status: 429 })
   await page.goto('/alone')
   await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
   await page.getByRole('button', { name: 'Sign it' }).click()
@@ -155,7 +155,7 @@ const MEETING = [
 ]
 
 test('a meeting connects the interpreter, flags a line, and lets the signer correct a misreading', async ({ page }) => {
-  await fakeCall(page, MEETING, { meaning: { voiced: ['v1'], differences: [] } })
+  await openCallWith(page, MEETING, { meaning: { voiced: ['v1'], differences: [] } })
   let toPhone: Record<string, string>[] = []
   let phone: ((m: object) => void) | undefined
   await page.routeWebSocket(/\/api\/room\//, (ws) => {
@@ -203,7 +203,7 @@ for (const [picturesPerSecond, shown] of [
   [30, 0],
 ] as const)
   test(`a computer that sends ${picturesPerSecond} pictures a second ${shown ? 'gets' : 'does not get'} the notice`, async ({ page }) => {
-    await fakeCall(page, MEETING, { meaning: { voiced: ['v1'], differences: [] }, picturesPerSecond })
+    await openCallWith(page, MEETING, { meaning: { voiced: ['v1'], differences: [] }, picturesPerSecond })
     await page.routeWebSocket(/\/api\/room\//, () => undefined)
     await page.goto('/meeting')
     await page.getByLabel('Your name').fill('Dana')

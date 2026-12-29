@@ -14,7 +14,6 @@
   "placement": { "region": "aws:ap-southeast-1" },
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 60, "period": 60 } }],
   "vars": {
-    "MODEL_URL": "https://your-model-server/v1",
     "MODEL_NAME": "deepseek-v4.1-flash-1214",
     "MINUTES_PER_DAY": "75",
   },

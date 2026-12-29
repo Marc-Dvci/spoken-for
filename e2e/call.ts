@@ -4,7 +4,7 @@ import type { Page } from '@playwright/test'
  * Stands in for the network: the server's answers, and the live call's peer connection. The events it plays are the ones a real call
  * sent, so the page's own reader, engine and screens do all the work.
  */
-export async function fakeCall(
+export async function openCallWith(
   page: Page,
   events: { t: number; type: string }[],
   options: { meaning?: unknown; status?: number; picturesPerSecond?: number } = {},

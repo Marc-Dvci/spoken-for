@@ -8,7 +8,8 @@ export type Env = {
   /** Secrets, set with `wrangler secret put`. */
   SIGN_SPEAK_API_KEY?: string
   MODEL_API_KEY?: string
-  MODEL_URL: string
+  /** An OpenAI-compatible address that serves MODEL_NAME. */
+  MODEL_URL?: string
   MODEL_NAME: string
   MINUTES_PER_DAY: string
 }

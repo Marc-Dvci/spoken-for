@@ -1,5 +1,7 @@
 # Copy to .dev.vars for local work. Without them the example still plays.
 # A secret key from https://client.sign-speak.com
 SIGN_SPEAK_API_KEY=
-# A key for the OpenAI-compatible endpoint in wrangler.jsonc (MODEL_URL, MODEL_NAME)
+# An OpenAI-compatible address that serves the model named in wrangler.jsonc, for instance https://example.com/v1, and its key.
+# Without them the fixed rules work alone.
+MODEL_URL=
 MODEL_API_KEY=

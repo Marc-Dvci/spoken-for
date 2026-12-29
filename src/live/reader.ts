@@ -6,7 +6,7 @@ import { sentences } from './sentences.ts'
 export const HEARING_DELAY = 0.75
 /** Seconds between the first movement of the hands and the `signing` event, measured on live calls. */
 export const NOTICING_DELAY = 1.7
-/** Below this length a "line" of signing is a scrap of movement: IRIS 5 tends to invent a sentence for it. */
+/** Below this length a "line" of signing is a scrap of movement: it holds no sentence, whatever comes back for it. */
 export const SHORTEST_LINE = 0.9
 /** Seconds to wait for the rest of an unfinished sentence once the hands are down. */
 export const PATIENCE = 7

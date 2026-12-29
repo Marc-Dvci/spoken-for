@@ -42,7 +42,7 @@ export default {
         if (!success) return refuse(429, 'slow_down', 'Too many requests. Wait a minute.')
       }
       if (route === 'GET /api/health')
-        return json({ status: 'ok', live: Boolean(env.SIGN_SPEAK_API_KEY), meaning: Boolean(env.MODEL_API_KEY) })
+        return json({ status: 'ok', live: Boolean(env.SIGN_SPEAK_API_KEY), meaning: Boolean(env.MODEL_API_KEY && env.MODEL_URL) })
       if (route === 'POST /api/session') return await openSession(request, env)
       if (route === 'POST /api/session/end') return await endSession(request, env)
       if (route === 'POST /api/meaning') return await readMeaning(request, env)
@@ -125,7 +125,7 @@ async function endSession(request: Request, env: Env): Promise<Response> {
 
 /** Asks the language model which heard lines belong to a signed line, and what changed. The browser checks its answer. */
 async function readMeaning(request: Request, env: Env): Promise<Response> {
-  if (!env.MODEL_API_KEY) return refuse(503, 'no_model', 'No model is set up. The fixed rules still run.')
+  if (!env.MODEL_API_KEY || !env.MODEL_URL) return refuse(503, 'no_model', 'No model is set up. The fixed rules still run.')
   const { signed, heard } = await body(request)
   const lines = readLines(heard)
   if (typeof signed !== 'string' || !signed || signed.length > 600 || !lines)

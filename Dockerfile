@@ -15,7 +15,7 @@ USER node
 ENV WRANGLER_SEND_METRICS=false
 EXPOSE 8080
 HEALTHCHECK --interval=10s --timeout=3s CMD node -e "fetch('http://127.0.0.1:8080/').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"
-CMD ["sh", "-c", "printf 'SIGN_SPEAK_API_KEY=%s\\nMODEL_API_KEY=%s\\n' \"$SIGN_SPEAK_API_KEY\" \"$MODEL_API_KEY\" > .dev.vars; npx wrangler dev --port 8790 --ip 127.0.0.1 & exec npx vite preview --port 8080 --host 0.0.0.0"]
+CMD ["sh", "-c", "printenv | grep -E '^(SIGN_SPEAK_API_KEY|MODEL_URL|MODEL_API_KEY)=' > .dev.vars; npx wrangler dev --port 8790 --ip 127.0.0.1 & exec npx vite preview --port 8080 --host 0.0.0.0"]
 
 FROM nginxinc/nginx-unprivileged:1.29-alpine AS demo
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
