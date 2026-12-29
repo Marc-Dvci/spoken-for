@@ -162,9 +162,10 @@ test('the solo page never answers for a voice nobody heard', async ({ page }) =>
   await expect(page.getByRole('button', { name: 'Sign it' })).toBeVisible()
 })
 
+const GARBLED: typeof ALONE = [{ ...ALONE[2]!, text: 'I finished the recording for the.' }]
 for (const [name, heardInCall] of [
   ['no sound', []],
-  ['garbled sound', [{ ...ALONE[2]!, text: 'I finished the recording for the.' }]],
+  ['garbled sound', GARBLED],
 ] as const)
   test(`a browser whose call carries ${name} gets the voice written down another way`, async ({ page }) => {
     await openCallWith(page, [...ALONE.slice(0, 2), ...heardInCall], { heard: 'I finished the report in four weeks.' })
