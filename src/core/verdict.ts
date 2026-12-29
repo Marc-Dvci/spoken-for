@@ -1,6 +1,6 @@
 import { compare, flipped } from './rules.ts'
 import { KINDS, type Finding, type Kind } from './types.ts'
-import { hedges, negations, overlap, plain, quantities } from './words.ts'
+import { negations, overlap, plain, reduced, saysI } from './words.ts'
 
 /** What a language model proposes for one signed line. Nothing in it is trusted until `accept` has checked it. */
 export type Proposal = { kind: string; signed_words?: string; voiced_words?: string }
@@ -27,10 +27,16 @@ export function accept(p: Proposal, signed: string, voiced: string): Finding | n
     case 'negation':
       return signedWords && voicedWords && negations(signed).length !== negations(voiced).length ? { kind, signedWords, voicedWords } : null
     case 'smaller':
-      return signedWords && voicedWords && squash(signedWords) !== squash(voicedWords) ? { kind, signedWords, voicedWords } : null
+      return signedWords && voicedWords && isSmaller(signedWords, voicedWords) ? { kind, signedWords, voicedWords } : null
     case 'missing':
       return signedWords.split(/\s+/).length >= 2 && overlap(signedWords, voiced) < 0.5 ? { kind, signedWords, voicedWords: '' } : null
   }
+}
+
+/** The same work with a lesser part in it, or done by somebody else. Any other change of wording is not a smaller role. */
+function isSmaller(signed: string, voiced: string): boolean {
+  if (reduced(voiced).length) return reduced(signed).length === 0
+  return saysI(signed) && !saysI(voiced) && overlap(signed, voiced) >= 0.4
 }
 
 /** Merges the fixed rules with the model's checked proposals. With no model, a simpler rule looks for a lost "not". */
@@ -48,5 +54,3 @@ export function judge(signed: string, voiced: string, proposals: Proposal[] | nu
   }
   return found
 }
-
-export { hedges, quantities }

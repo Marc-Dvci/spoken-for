@@ -1,6 +1,8 @@
-/** The camera at a size IRIS 5 reads well and quickly. */
+import { PICTURE } from '../live/fast-start.ts'
+
+/** The camera at the size IRIS 5 reads from. */
 export const openCamera = (): Promise<MediaStream> =>
-  navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1280 }, height: { ideal: 720 }, frameRate: { ideal: 30 }, facingMode: 'user' }, audio: false })
+  navigator.mediaDevices.getUserMedia({ video: { width: { ideal: PICTURE.width }, height: { ideal: PICTURE.height }, frameRate: { ideal: PICTURE.frameRate }, facingMode: 'user' }, audio: false })
 
 export const openMicrophone = async (): Promise<MediaStreamTrack> =>
   // Echo and noise filters are tuned for one voice close by; a meeting has voices across the table.
@@ -18,11 +20,11 @@ export async function openTabSound(): Promise<MediaStreamTrack> {
 /** A video file as a live camera track: every frame is drawn as it plays. */
 export function filmTrack(video: HTMLVideoElement): { track: MediaStreamTrack; stop: () => void } {
   const canvas = document.createElement('canvas')
-  canvas.width = 960
-  canvas.height = 720
+  canvas.width = PICTURE.width
+  canvas.height = PICTURE.height
   const pen = canvas.getContext('2d')!
-  const timer = setInterval(() => pen.drawImage(video, 0, 0, 960, 720), 1000 / 30)
-  const track = canvas.captureStream(30).getVideoTracks()[0]!
+  const timer = setInterval(() => pen.drawImage(video, 0, 0, canvas.width, canvas.height), 1000 / PICTURE.frameRate)
+  const track = canvas.captureStream(PICTURE.frameRate).getVideoTracks()[0]!
   return {
     track,
     stop: () => {

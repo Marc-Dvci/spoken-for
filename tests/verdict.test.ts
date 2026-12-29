@@ -51,7 +51,16 @@ describe('what a model may add', () => {
   it.each(['number', 'hedge', 'tone', ''])('has no say about "%s"', (kind) => {
     expect(accept({ kind, signed_words: 'move', voiced_words: 'move' }, signed, 'I want to move.')).toBeNull()
   })
-  it('is ignored when it calls a different wording a smaller role without a quote', () => {
+  it.each([
+    ['I decided to stop', 'My manager decided to stop', true],
+    ['I built the shelves', 'I helped build the shelves', true],
+    ['I am designing a poster', 'I came up with the form', false],
+    ['I moved the event', 'The supplier was late', false],
+    ['I helped with the event', 'I was part of the event', false],
+  ])('calls it a smaller role from "%s" to "%s": %s', (a, b, smaller) => {
+    expect(accept({ kind: 'smaller', signed_words: a, voiced_words: b }, a, b) !== null).toBe(smaller)
+  })
+  it('is ignored when it calls the same words a smaller role', () => {
     expect(accept({ kind: 'smaller', signed_words: 'I led', voiced_words: 'I led' }, 'I led it.', 'I led it.')).toBeNull()
   })
   it('adds each kind once, next to the rules', () => {

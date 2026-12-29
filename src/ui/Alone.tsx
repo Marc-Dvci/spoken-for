@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { headline } from '../core/ask.ts'
-import { heardFor } from '../core/session.ts'
 import { twist, type Twist } from '../core/twist.ts'
+import { judge } from '../core/verdict.ts'
 import { Agree } from './Agree.tsx'
 import { openSession, speech } from './api.ts'
 import { filmTrack, openCamera } from './camera.ts'
@@ -43,9 +43,7 @@ export function Alone() {
   })
   useEffect(() => () => closing.current(), [])
 
-  const signed = live.meeting.lines.at(-1)
-  const finished = live.reading.signed.length > 0
-
+  const signed = live.reading.signed.map((s) => s.text).join(' ')
   const speak = useCallback(async (text: string) => {
     const t = twist(text, Math.random)
     setSaid(t)
@@ -68,17 +66,17 @@ export function Alone() {
 
   // The signed line arrives once recognition stops: that is when the voice speaks.
   useEffect(() => {
-    if (step === 'reading' && finished && signed) void speak(signed.signed.text)
-  }, [step, finished, signed, speak])
+    if (step === 'reading' && signed) void speak(signed)
+  }, [step, signed, speak])
   useEffect(() => {
-    if (step !== 'reading' || finished) return
+    if (step !== 'reading' || signed) return
     const timer = setTimeout(() => {
       close()
       setNote('IRIS 5 could not read that one. Keep your face and both hands in the picture, and sign it again.')
       setStep('ready')
     }, 14_000)
     return () => clearTimeout(timer)
-  }, [step, finished, close])
+  }, [step, signed, close])
 
   const chooseCamera = async () => {
     try {
@@ -129,8 +127,10 @@ export function Alone() {
     setGuess(null)
   }
 
-  const right = said ? (said.kind === null) === guess : false
-  const heard = signed ? heardFor(live.meeting, signed) || live.reading.heard.map((h) => h.text).join(' ') : ''
+  // What speech recognition heard, compared with what IRIS 5 read. There is one voice and one line, so nothing needs pairing.
+  const heard = live.reading.heard.map((h) => h.text).join(' ') || (said?.text ?? '')
+  const findings = judge(signed, heard, null)
+  const right = (findings.length === 0) === guess
 
   return (
     <>
@@ -229,16 +229,16 @@ export function Alone() {
               </div>
             </>
           )}
-          {step === 'answer' && signed && (
+          {step === 'answer' && (
             <>
               <p className="loud">
-                <Marked text={heard || said!.text} findings={signed.findings} side="voicedWords" />
+                <Marked text={heard} findings={findings} side="voicedWords" />
               </p>
               <p>
-                <strong>{signed.findings.length ? headline(signed.findings) : 'The room heard it as you signed it.'}</strong>
+                <strong>{findings.length ? headline(findings) : 'The room heard it as you signed it.'}</strong>
               </p>
               <p>
-                IRIS 5 read your signing as <span className="hand">{signed.signed.text}</span>
+                IRIS 5 read your signing as <span className="hand">{signed}</span>
               </p>
               <p className="none">{right ? 'You were right.' : 'With only the voice, there was no way to know.'}</p>
               <div className="choice">

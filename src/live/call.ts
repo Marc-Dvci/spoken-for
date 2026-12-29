@@ -1,4 +1,5 @@
 import type { LiveEvent, Stamped } from './events.ts'
+import { fastStart } from './fast-start.ts'
 
 export type Grant = { secret: string; iceServers: RTCIceServer[]; seconds: number }
 export type Call = {
@@ -27,6 +28,7 @@ export async function openCall(
   const channel = pc.createDataChannel('sign-speak-events')
   if (sound) pc.addTrack(sound, new MediaStream([sound]))
   else pc.addTransceiver('audio')
+  picture.contentHint = 'motion'
   pc.addTrack(picture, new MediaStream([picture]))
   pc.ontrack = (e) => {
     if (e.track.kind === 'video') onAvatar?.(new MediaStream([e.track]))
@@ -64,7 +66,7 @@ export async function openCall(
     throw new Error(((await answer.json().catch(() => null)) as { error?: { code?: string } } | null)?.error?.code ?? 'call')
   }
   const url = new URL(answer.headers.get('Location')!, CALLS)
-  await pc.setRemoteDescription({ type: 'answer', sdp: await answer.text() })
+  await pc.setRemoteDescription({ type: 'answer', sdp: fastStart(await answer.text()) })
 
   const hangUp = () => {
     if (over) return

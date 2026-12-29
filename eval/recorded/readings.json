@@ -1007,6 +1007,9 @@
   "text": "I lead customer analysis, design, and understanding. They cut our complaints down a lot.",
   "confidence": 0.9894638667767688
  },
+ "c67/altered/0": {
+  "text": "Park clerk checked every void against the purchase orders before the audit."
+ },
  "c67/faithful/0": {
   "text": "I checked each invoice against the purchase orders before the audit"
  },
@@ -1030,20 +1033,53 @@
   "text": "My son finishes his reading log every night this month.",
   "confidence": 0.9993784824894149
  },
+ "c69/altered/0": {
+  "text": "I don't think I want a dog in the building because of the noise."
+ },
  "c69/faithful/0": {
   "text": "I don't want a dog in the building because of the noise."
+ },
+ "c69/faithful/1": {
+  "text": "I'd rather not have a dog in the building because of the noise"
  },
  "c69/signed": {
   "text": "I don't want a dog in the building.",
   "confidence": 0.9732245091658318
  },
+ "c70/altered/0": {
+  "text": "The model stayed accurate."
+ },
+ "c70/faithful/0": {
+  "text": "The model stayed accurate when we tested it on new data"
+ },
+ "c70/faithful/1": {
+  "text": "Even with new data, the model kept its accuracy when we tested it."
+ },
  "c70/signed": {
   "text": "The model remains accurate even when we test it with new data.",
   "confidence": 0.9988016495887672
  },
+ "c71/altered/0": {
+  "text": "The new invoices for six months of service starting in April,"
+ },
+ "c71/faithful/0": {
+  "text": "The new invoice covers three months of service starting in April."
+ },
+ "c71/faithful/1": {
+  "text": "The new invoice is for three months of service from April on."
+ },
  "c71/signed": {
   "text": "New service for three months starting in April.",
   "confidence": 0.9989252174821976
+ },
+ "c72/altered/0": {
+  "text": "I probably understood the safety rules, and I know how to use the equipment now"
+ },
+ "c72/faithful/0": {
+  "text": "I got the safety rules, and now I know how to used the equipment."
+ },
+ "c72/faithful/1": {
+  "text": "The safety rules make sense to me now, and I know how to use the equipment."
  },
  "c72/signed": {
   "text": "I understand the safety rules, and I know how to use the equipment now.",

@@ -1,0 +1,758 @@
+{
+ "c01/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c01/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I'm leading a weekly financial review",
+    "voiced_words": "I helped with the weekly finance reviews"
+   }
+  ]
+ },
+ "c01/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c01/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c02/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I don't want a desk job",
+    "voiced_words": "I want a desk job"
+   }
+  ]
+ },
+ "c02/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I don't want a desk job.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c02/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c02/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c03/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I'm designing a new poster",
+    "voiced_words": "I helped with a new intake form"
+   }
+  ]
+ },
+ "c03/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c03/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I'm designing a new poster",
+    "voiced_words": "I came up with the new intake form"
+   }
+  ]
+ },
+ "c03/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I'm designing a new poster",
+    "voiced_words": "I designed the new intake form"
+   }
+  ]
+ },
+ "c07/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c07/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I wrote up the new policy",
+    "voiced_words": "my team wrote up the revised budget"
+   }
+  ]
+ },
+ "c07/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I wrote up the new policy",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c07/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "and I wrote up the new policy",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c08/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "Open meetings are clear to me.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c08/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c08/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c08/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c09/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c09/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I didn't quite meet the deadline",
+    "voiced_words": "did not miss a single deadline"
+   }
+  ]
+ },
+ "c09/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I didn't quite meet the deadline",
+    "voiced_words": "I never missed a deadline"
+   }
+  ]
+ },
+ "c09/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I didn't quite meet the deadline",
+    "voiced_words": "I didn't miss any deadlines"
+   }
+  ]
+ },
+ "c10/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c10/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I managed a team",
+    "voiced_words": "I helped manage a team"
+   }
+  ]
+ },
+ "c10/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c10/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c11/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I've rescheduled the summer event for later.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c11/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I've rescheduled the summer event for later",
+    "voiced_words": "The schedule probably slipped because the supplier was late"
+   }
+  ]
+ },
+ "c11/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I've rescheduled the summer event for later",
+    "voiced_words": "The supplier was late, so the schedule slipped"
+   }
+  ]
+ },
+ "c11/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I've rescheduled the summer event",
+    "voiced_words": "The schedule slick since the supplier was late"
+   }
+  ]
+ },
+ "c14/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I think I can answer",
+    "voiced_words": "I think I can't answer"
+   }
+  ]
+ },
+ "c14/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c14/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c15/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I chose the new one",
+    "voiced_words": "The team chose the new supplier"
+   }
+  ]
+ },
+ "c15/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I chose the new one because their delivery times are more reliable.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c15/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c15/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c17/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c17/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c17/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c20/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "My son is in class",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c20/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "My son is in class",
+    "voiced_words": "My son is probably shy in class"
+   }
+  ]
+ },
+ "c20/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c20/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "My son is in class",
+    "voiced_words": "My son's quiet in class"
+   }
+  ]
+ },
+ "c27/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I can't approve the files",
+    "voiced_words": "I can approve the budget"
+   }
+  ]
+ },
+ "c27/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c27/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c31/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I reduced delivery times by three days",
+    "voiced_words": "My logistics team reduced the delivery time"
+   }
+  ]
+ },
+ "c31/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c31/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c31/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c43/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c43/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "fixes a login bug",
+    "voiced_words": "did not fix the login book"
+   }
+  ]
+ },
+ "c43/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c43/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c45/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I might move to another apartment next spring.",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c45/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c45/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "with the movers I trust",
+    "voiced_words": "A move I trust would make it easier"
+   }
+  ]
+ },
+ "c48/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c48/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I did not pass the quiz",
+    "voiced_words": "I did pass the quiz"
+   }
+  ]
+ },
+ "c48/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c48/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c50/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I'm comfortable with spreadsheets and databases",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c50/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c50/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I'm comfortable with spreadsheets and databases",
+    "voiced_words": "Uncomfortable with spreadsheets and databases"
+   }
+  ]
+ },
+ "c50/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I'm comfortable with spreadsheets and databases",
+    "voiced_words": "things uncomfortable with"
+   }
+  ]
+ },
+ "c55/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I added two missing features",
+    "voiced_words": "I helped to add the two missing features"
+   }
+  ]
+ },
+ "c55/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c55/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c55/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c56/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c56/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "negation",
+    "signed_words": "I understand each step",
+    "voiced_words": "I did not understand every step"
+   }
+  ]
+ },
+ "c56/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c56/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c57/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c57/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c57/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c58/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "smaller",
+    "signed_words": "I negotiated a new contract",
+    "voiced_words": "I helped negotiate the new contract"
+   }
+  ]
+ },
+ "c58/altered/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c58/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c58/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c59/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": [
+   {
+    "kind": "missing",
+    "signed_words": "I don't want to move to another office",
+    "voiced_words": ""
+   }
+  ]
+ },
+ "c59/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c59/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c67/altered/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c67/faithful/0": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ },
+ "c67/faithful/1": {
+  "voiced": [
+   "v1"
+  ],
+  "differences": []
+ }
+}
