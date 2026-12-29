@@ -55,4 +55,6 @@ call, that delay grew to 15 seconds and more by the end of a meeting.
 
 ## Browsers
 
-The example, a repaired line, the clips and a real call on the solo page work the same in Chrome, Firefox and WebKit, the engine of Safari.
+The example, a repaired line, the clips and a real call on the solo page work in Chrome, Firefox and WebKit, the engine
+of Safari. On the solo page the app's own voice goes into the call. If it arrives garbled or not at all, as it did in WebKit on Linux, the same clip
+goes to `POST /audio/transcriptions` and is written down in about two seconds.
