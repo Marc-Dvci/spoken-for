@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Open the site](https://img.shields.io/badge/site-spoken--for.pages.dev-1740d1)](https://spoken-for.pages.dev/?at=22)
 
-<!-- FILM -->
+[![Watch the film, 2 minutes 33 seconds](docs/film_thumbnail.jpg)](https://youtu.be/kua1-FeU54w)
 
 In audits in the financial sector, a note written on the day counts for more than anything remembered later. A signed meeting deserves the
 same: both sides of it on one screen, while everybody who was there can still put a line right.
@@ -27,7 +27,7 @@ same: both sides of it on one screen, while everybody who was there can still pu
 | Technical implementation     | [How Sign-Speak is used](#how-sign-speak-is-used), [the call](src/live/call.ts), [the reader](src/live/reader.ts), [the evaluation](docs/evaluation.md). To run the whole path alone, open [Try it yourself](https://spoken-for.pages.dev/alone) and press a sentence |
 | Innovation                   | IRIS 5 checks a human voice instead of replacing one: [the comparison](src/core/verdict.ts)                                                                                                                                                                           |
 | Accessibility and experience | Everything heard is on screen in large type, and any line can be seen signed. [Browser tests](e2e/pages.spec.ts) run axe-core on every page and check the layout at six window sizes                                                                                  |
-| Demonstration                | <!-- FILM-LINK -->[The example](https://spoken-for.pages.dev/?at=22) opens on the moment 14 weeks becomes 40                                                                                                                                                          |
+| Demonstration                | [The film](https://youtu.be/kua1-FeU54w), 2 minutes 33 seconds. [The example](https://spoken-for.pages.dev/?at=22) opens on the moment 14 weeks becomes 40                                                                                                            |
 
 ## See it work
 
