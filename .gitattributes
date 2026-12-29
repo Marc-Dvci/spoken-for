@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.mp4 binary
+*.mp3 binary
+*.woff2 binary
+package-lock.json linguist-generated
+eval/recorded/** linguist-generated
+public/example/*.json linguist-generated
