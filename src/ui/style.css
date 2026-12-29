@@ -276,6 +276,7 @@ main {
 }
 .sentence {
   display: inline-block;
+  text-wrap: balance;
 }
 .next strong,
 .next .hand {
@@ -814,6 +815,15 @@ input[type='radio'] {
     min-height: 80vh;
   }
 }
+/* A small window or a tablet: the signed line is on the strip and in the list, so the alert keeps to what came out differently. */
+@media (max-width: 1240px) {
+  .stage {
+    grid-template-columns: 240px minmax(0, 1fr) 240px;
+  }
+  .next .hand {
+    display: none;
+  }
+}
 @media (max-width: 1080px) {
   .stage {
     grid-template-columns: 240px minmax(0, 1fr);
@@ -893,6 +903,9 @@ input[type='radio'] {
     flex-direction: column;
     align-items: flex-start;
     gap: var(--s2);
+  }
+  .next .hand {
+    display: block;
   }
   .band {
     margin: 0 calc(-1 * var(--s4));

@@ -26,7 +26,7 @@ same: both sides of it on one screen, while everybody who was there can still pu
 | Impact on the Deaf community | [The problem](#the-problem), in the words of a Deaf academic. The signer stays in charge: they know what they signed, and every action is theirs                                                                                                                      |
 | Technical implementation     | [How Sign-Speak is used](#how-sign-speak-is-used), [the call](src/live/call.ts), [the reader](src/live/reader.ts), [the evaluation](docs/evaluation.md). To run the whole path alone, open [Try it yourself](https://spoken-for.pages.dev/alone) and press a sentence |
 | Innovation                   | IRIS 5 checks a human voice instead of replacing one: [the comparison](src/core/verdict.ts)                                                                                                                                                                           |
-| Accessibility and experience | Everything heard is on screen in large type, and any line can be seen signed. [Browser tests](e2e/pages.spec.ts) run axe-core on every page, at five window sizes                                                                                                     |
+| Accessibility and experience | Everything heard is on screen in large type, and any line can be seen signed. [Browser tests](e2e/pages.spec.ts) run axe-core on every page and check the layout at six window sizes                                                                                  |
 | Demonstration                | <!-- FILM-LINK -->[The example](https://spoken-for.pages.dev/?at=22) opens on the moment 14 weeks becomes 40                                                                                                                                                          |
 
 ## See it work
@@ -126,7 +126,7 @@ npm run dev:server    # in a second terminal, with your keys in .dev.vars: camer
 
 ```sh
 npm test              # 255 unit and server tests, no network, no keys
-npm run e2e           # 27 browser tests (first: npx playwright install chromium)
+npm run e2e           # 28 browser tests (first: npx playwright install chromium)
 npm run eval          # the held-out sentences
 ```
 
