@@ -1,5 +1,6 @@
 import type { LiveEvent, Stamped } from './events.ts'
 import { fastStart } from './fast-start.ts'
+import { picturesSent, PictureRate } from './picture-rate.ts'
 
 export type Grant = { secret: string; iceServers: RTCIceServer[]; seconds: number; ticket: string }
 export type Call = {
@@ -24,6 +25,7 @@ export async function openCall(
   onEvent: (e: Stamped) => void,
   onAvatar?: (stream: MediaStream) => void,
   onOver?: () => void,
+  onTooFew?: (tooFew: boolean) => void,
 ): Promise<Call> {
   const pc = new RTCPeerConnection({ iceServers: grant.iceServers })
   const channel = pc.createDataChannel('sign-speak-events')
@@ -73,9 +75,16 @@ export async function openCall(
   const url = new URL(answer.headers.get('Location')!, CALLS)
   await pc.setRemoteDescription({ type: 'answer', sdp: fastStart(await answer.text()) })
 
+  const rate = new PictureRate()
+  const watch = setInterval(() => {
+    void picturesSent(pc)
+      .then((frames) => frames !== null && onTooFew?.(rate.take({ at: now(), frames })))
+      .catch(() => undefined)
+  }, 1000)
   const hangUp = () => {
     if (over) return
     over = true
+    clearInterval(watch)
     onOver?.()
     // Closing the connection first would end the session, and the secret with it.
     void fetch(url, { method: 'DELETE', headers, keepalive: true })

@@ -12,6 +12,7 @@ import { CheckList, isOpen, type Reply } from './CheckList.tsx'
 import { Clip, type ClipOf } from './Clip.tsx'
 import { Live } from './Live.tsx'
 import { Stage } from './Stage.tsx'
+import { TooFew } from './TooFew.tsx'
 import { problem, useLive } from './useLive.ts'
 
 const random = (n: number): number => crypto.getRandomValues(new Uint32Array(1))[0]! % n
@@ -234,6 +235,7 @@ export function Meeting() {
           </button>
         </div>
       </header>
+      {live.tooFew && <TooFew />}
       <Stage
         {...list}
         picture={<Live stream={camera} label="You" mirror />}

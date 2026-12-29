@@ -7,6 +7,7 @@ import { openSession, speech } from './api.ts'
 import { filmTrack, openCamera } from './camera.ts'
 import { Live } from './Live.tsx'
 import { Marked } from './Marked.tsx'
+import { TooFew } from './TooFew.tsx'
 import { problem, useLive } from './useLive.ts'
 
 type Step = 'choose' | 'ready' | 'signing' | 'reading' | 'speaking' | 'guess' | 'answer'
@@ -250,6 +251,7 @@ export function Alone() {
               </div>
             </>
           )}
+          {live.tooFew && (step === 'signing' || step === 'reading') && <TooFew />}
           {(note ?? live.error) && (
             <p className="problem" role="alert">
               {note ?? live.error}

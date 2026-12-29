@@ -7,7 +7,7 @@ import type { Page } from '@playwright/test'
 export async function fakeCall(
   page: Page,
   events: { t: number; type: string }[],
-  options: { meaning?: unknown; status?: number } = {},
+  options: { meaning?: unknown; status?: number; picturesPerSecond?: number } = {},
 ): Promise<void> {
   await page.route('**/api/session', (r) =>
     options.status
@@ -38,37 +38,42 @@ export async function fakeCall(
           headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': '*', 'Access-Control-Allow-Headers': '*' },
         }),
   )
-  await page.addInitScript((script) => {
-    class Channel extends EventTarget {
-      readyState = 'open'
-      onmessage: ((e: { data: string }) => void) | null = null
-      send(data: string) {
-        const { type } = JSON.parse(data) as { type: string }
-        ;(window as unknown as { sent: string[] }).sent.push(type)
-        const from = script.filter((e) => (type === 'slr.stop' ? e.t >= 1000 : e.t < 1000))
-        for (const e of from) setTimeout(() => this.emit(e), (e.t % 1000) * 1000)
+  await page.addInitScript(
+    ({ script, pictures }) => {
+      class Channel extends EventTarget {
+        readyState = 'open'
+        onmessage: ((e: { data: string }) => void) | null = null
+        send(data: string) {
+          const { type } = JSON.parse(data) as { type: string }
+          ;(window as unknown as { sent: string[] }).sent.push(type)
+          const from = script.filter((e) => (type === 'slr.stop' ? e.t >= 1000 : e.t < 1000))
+          for (const e of from) setTimeout(() => this.emit(e), (e.t % 1000) * 1000)
+        }
+        emit(e: object) {
+          this.onmessage?.({ data: JSON.stringify(e) })
+        }
       }
-      emit(e: object) {
-        this.onmessage?.({ data: JSON.stringify(e) })
+      class Peer extends EventTarget {
+        iceGatheringState = 'complete'
+        connectionState = 'connected'
+        localDescription = { sdp: 'v=0\r\n' }
+        ontrack = null
+        onconnectionstatechange = null
+        channel = new Channel()
+        createDataChannel = () => this.channel
+        addTrack = () => undefined
+        addTransceiver = () => undefined
+        createOffer = async () => ({ type: 'offer', sdp: '' })
+        setLocalDescription = async () => undefined
+        setRemoteDescription = async () => {
+          setTimeout(() => this.channel.emit({ type: 'session.admitted' }), 50)
+        }
+        getStats = async () =>
+          new Map([['v', { type: 'outbound-rtp', kind: 'video', framesSent: Math.round((performance.now() / 1000) * pictures) }]])
+        close = () => undefined
       }
-    }
-    class Peer extends EventTarget {
-      iceGatheringState = 'complete'
-      connectionState = 'connected'
-      localDescription = { sdp: 'v=0\r\n' }
-      ontrack = null
-      onconnectionstatechange = null
-      channel = new Channel()
-      createDataChannel = () => this.channel
-      addTrack = () => undefined
-      addTransceiver = () => undefined
-      createOffer = async () => ({ type: 'offer', sdp: '' })
-      setLocalDescription = async () => undefined
-      setRemoteDescription = async () => {
-        setTimeout(() => this.channel.emit({ type: 'session.admitted' }), 50)
-      }
-      close = () => undefined
-    }
-    Object.assign(window, { RTCPeerConnection: Peer, sent: [] })
-  }, events)
+      Object.assign(window, { RTCPeerConnection: Peer, sent: [] })
+    },
+    { script: events, pictures: options.picturesPerSecond ?? 30 },
+  )
 }

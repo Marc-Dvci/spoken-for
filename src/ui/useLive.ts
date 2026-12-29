@@ -30,6 +30,7 @@ export function useLive() {
   const [state, setState] = useState<LiveState>('off')
   const [error, setError] = useState<string | null>(null)
   const [avatar, setAvatar] = useState<MediaStream | null>(null)
+  const [tooFew, setTooFew] = useState(false)
   const now = useCallback(() => call.current?.now() ?? 0, [])
   const { meeting, tell, reset } = useMeeting(readMeaning, now)
 
@@ -49,6 +50,7 @@ export function useLive() {
   const start = useCallback(
     async (grant: () => Promise<Grant>, picture: MediaStreamTrack, sound: MediaStreamTrack | null) => {
       setError(null)
+      setTooFew(false)
       setState('opening')
       reset()
       reader.current = new Reader()
@@ -77,6 +79,7 @@ export function useLive() {
           },
           setAvatar,
           () => endSession(granted.ticket),
+          setTooFew,
         )
         setState('on')
         return call.current
@@ -88,5 +91,5 @@ export function useLive() {
     },
     [reset, tell],
   )
-  return { state, error, reading, meeting, tell, avatar, now, start, stop, call }
+  return { state, error, reading, meeting, tell, avatar, tooFew, now, start, stop, call }
 }

@@ -150,6 +150,22 @@ test('a meeting connects the interpreter, flags a line, and lets the signer corr
   expect((await download).suggestedFilename()).toBe('spoken-for.txt')
 })
 
+for (const [picturesPerSecond, shown] of [
+  [8, 1],
+  [30, 0],
+] as const)
+  test(`a computer that sends ${picturesPerSecond} pictures a second ${shown ? 'gets' : 'does not get'} the notice`, async ({ page }) => {
+    await fakeCall(page, MEETING, { meaning: { voiced: ['v1'], differences: [] }, picturesPerSecond })
+    await page.routeWebSocket(/\/api\/room\//, () => undefined)
+    await page.goto('/meeting')
+    await page.getByLabel('Your name').fill('Dana')
+    await page.getByLabel(/I agree/).check()
+    await page.getByRole('button', { name: 'Start' }).click()
+    await expect(row(page, '14 weeks')).toBeVisible()
+    await page.waitForTimeout(4500)
+    await expect(page.getByText('too few pictures a second')).toHaveCount(shown)
+  })
+
 test('the interpreter’s phone shows one request at a time and answers it', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 })
   const sent: object[] = []
