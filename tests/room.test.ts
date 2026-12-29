@@ -40,6 +40,7 @@ describe('messages in a room', () => {
     '{"type":"ask"}',
     '{"type":"done","id":4}',
     JSON.stringify({ ...ask, say: 'x'.repeat(401) }),
+    JSON.stringify({ ...ask, kind: 'other' }),
     JSON.stringify({ type: 'hello', name: 'x'.repeat(61) }),
     ' '.repeat(2001),
   ])('drops a message that is malformed or too long (%#)', (data) => expect(readMessage(data, 'signer')).toBeNull())

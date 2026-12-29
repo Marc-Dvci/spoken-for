@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Answer } from '../src/core/prompt.ts'
 import { report } from '../src/core/report.ts'
-import { expire, heardFor, LONGEST_LAG, questions, start, step, type Event, type Meeting } from '../src/core/session.ts'
+import { expire, heardFor, LONGEST_LAG, LONGEST_SENTENCE, questions, start, step, type Event, type Meeting } from '../src/core/session.ts'
 
 const none = new Set<string>()
 const sign = (id: string, at: number, text: string) => ({ id, start: at, end: at + 3, text })
@@ -80,13 +80,19 @@ describe('a meeting', () => {
     expect(m.lines[0]?.status).toBe('check')
   })
 
-  it('calls a line unsaid only after the longest lag, in silence, with no answer pending', () => {
+  it('calls a line unsaid only after the longest lag, with no answer pending', () => {
     const m = run({ type: 'signed', lines: [led] })
     expect(expire(m, 7 + LONGEST_LAG - 0.1, none)).toBe(m)
     expect(expire(m, 7 + LONGEST_LAG, new Set(['s1']))).toBe(m)
-    expect(expire(step(m, { type: 'speaking', now: true }), 60, none).lines[0]?.status).toBe('waiting')
     const late = expire(m, 7 + LONGEST_LAG, none)
     expect(late.lines[0]).toMatchObject({ status: 'unsaid', findings: [{ kind: 'missing', signedWords: led.text }] })
+  })
+
+  it('waits longer while somebody is speaking, but not for ever', () => {
+    const m = run({ type: 'signed', lines: [led] }, { type: 'speaking', now: true })
+    const longest = 7 + LONGEST_LAG + LONGEST_SENTENCE
+    expect(expire(m, longest - 0.1, none)).toBe(m)
+    expect(expire(m, longest, none).lines[0]?.status).toBe('unsaid')
   })
 
   it('matches by words when the model does not answer', () => {

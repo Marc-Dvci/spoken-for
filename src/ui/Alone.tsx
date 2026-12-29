@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { headline } from '../core/ask.ts'
-import { twist, type Twist } from '../core/twist.ts'
+import { twist } from '../core/twist.ts'
 import { judge } from '../core/verdict.ts'
 import { Agree } from './Agree.tsx'
 import { openSession, speech } from './api.ts'
@@ -25,7 +25,6 @@ export function Alone() {
   const [agreed, setAgreed] = useState(false)
   const [camera, setCamera] = useState<MediaStream | null>(null)
   const [sample, setSample] = useState<string | null>(null)
-  const [said, setSaid] = useState<Twist | null>(null)
   const [guess, setGuess] = useState<boolean | null>(null)
   const [note, setNote] = useState<string | null>(null)
   const film = useRef<HTMLVideoElement>(null)
@@ -46,12 +45,10 @@ export function Alone() {
 
   const signed = live.reading.signed.map((s) => s.text).join(' ')
   const speak = useCallback(async (text: string) => {
-    const t = twist(text, Math.random)
-    setSaid(t)
     setStep('speaking')
     try {
       const { context, out } = audio.current!
-      const sound = await context.decodeAudioData(await speech(t.text))
+      const sound = await context.decodeAudioData(await speech(twist(text, Math.random).text))
       const source = context.createBufferSource()
       source.buffer = sound
       // The visitor's speakers and the call's microphone get the same sound, so speech recognition really hears it.
@@ -72,12 +69,12 @@ export function Alone() {
   useEffect(() => {
     if (step !== 'reading' || signed) return
     const timer = setTimeout(() => {
-      close()
+      closing.current()
       setNote('IRIS 5 could not read that one. Keep your face and both hands in the picture, and sign it again.')
       setStep('ready')
     }, 14_000)
     return () => clearTimeout(timer)
-  }, [step, signed, close])
+  }, [step, signed])
 
   const chooseCamera = async () => {
     try {
@@ -92,7 +89,6 @@ export function Alone() {
 
   const begin = async () => {
     setNote(null)
-    setSaid(null)
     setGuess(null)
     let context: AudioContext
     let out: MediaStreamAudioDestinationNode
@@ -130,14 +126,22 @@ export function Alone() {
   const again = () => {
     close()
     setStep('ready')
-    setSaid(null)
     setGuess(null)
   }
 
   // What speech recognition heard, compared with what IRIS 5 read. There is one voice and one line, so nothing needs pairing.
-  const heard = live.reading.heard.map((h) => h.text).join(' ') || (said?.text ?? '')
+  const heard = live.reading.heard.map((h) => h.text).join(' ')
   const findings = judge(signed, heard, null)
   const right = (findings.length === 0) === guess
+  useEffect(() => {
+    if (step !== 'answer' || heard) return
+    const timer = setTimeout(() => {
+      closing.current()
+      setNote('Speech recognition heard nothing that time. Try it again.')
+      setStep('ready')
+    }, 8000)
+    return () => clearTimeout(timer)
+  }, [step, heard])
 
   return (
     <>
@@ -257,7 +261,8 @@ export function Alone() {
               </div>
             </>
           )}
-          {step === 'answer' && (
+          {step === 'answer' && !heard && <p className="loud">Speech recognition is writing it down…</p>}
+          {step === 'answer' && heard && (
             <>
               <p className="loud">
                 <Marked text={heard} findings={findings} side="voicedWords" />

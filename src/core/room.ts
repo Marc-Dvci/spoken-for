@@ -1,4 +1,4 @@
-import type { Kind } from './types.ts'
+import { KINDS, type Kind } from './types.ts'
 
 export type Role = 'signer' | 'interpreter'
 
@@ -31,7 +31,7 @@ export function readMessage(data: string | ArrayBuffer, role: Role): FromSigner 
   }
   if (m.type === 'hello' && text(m.name, 60)) return { type: 'hello', name: m.name }
   if (m.type === 'done' && text(m.id, 80)) return { type: 'done', id: m.id }
-  if (m.type === 'ask' && text(m.id, 80) && text(m.say, 400) && text(m.heard, 400) && text(m.kind, 12))
+  if (m.type === 'ask' && text(m.id, 80) && text(m.say, 400) && text(m.heard, 400) && KINDS.includes(m.kind as Kind))
     return { type: 'ask', id: m.id, kind: m.kind as Kind, say: m.say, heard: m.heard }
   return null
 }

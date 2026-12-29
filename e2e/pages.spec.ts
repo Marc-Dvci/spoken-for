@@ -151,6 +151,25 @@ test('the solo page asks first, then shows what the voice changed', async ({ pag
   await expect(page.locator('main')).toContainText('You were right.')
 })
 
+test('the solo page never answers for a voice nobody heard', async ({ page }) => {
+  await openCallWith(page, ALONE.slice(0, 2))
+  await page.goto('/alone')
+  await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
+  await page.getByRole('button', { name: 'Sign it' }).click()
+  await page.getByRole('button', { name: 'Yes, the same' }).click({ timeout: 20_000 })
+  await expect(page.locator('.loud')).toContainText('writing it down')
+  await expect(page.getByRole('alert')).toContainText('heard nothing that time', { timeout: 12_000 })
+  await expect(page.getByRole('button', { name: 'Sign it' })).toBeVisible()
+})
+
+test('the solo page says so when the signing could not be read', async ({ page }) => {
+  await openCallWith(page, ALONE.slice(0, 1))
+  await page.goto('/alone')
+  await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
+  await page.getByRole('button', { name: 'Sign it' }).click()
+  await expect(page.getByRole('alert')).toContainText('could not read that one', { timeout: 30_000 })
+})
+
 test('a day without live minutes says so in plain words', async ({ page }) => {
   await openCallWith(page, [], { status: 429 })
   await page.goto('/alone')

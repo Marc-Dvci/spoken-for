@@ -11,6 +11,8 @@ import { overlap } from './words.ts'
 
 /** Seconds an interpreter may need, after the hands stop, before a line counts as not said. */
 export const LONGEST_LAG = 9
+/** Seconds more it may take when somebody is speaking: that could be the interpreter, saying it. */
+export const LONGEST_SENTENCE = 15
 /** An interpreter can start speaking a little before IRIS 5 dates the start of the signing. */
 export const EARLIEST = 1
 
@@ -139,12 +141,12 @@ export function questions(m: Meeting, asked: ReadonlySet<string>): Question[] {
   return out
 }
 
-/** Marks the lines whose time has passed. Nothing is given up while somebody is still speaking or the model is still reading. */
+/** Marks the lines whose time has passed. A line gets longer while somebody is speaking, and is never given up while the model is reading. */
 export function expire(m: Meeting, now: number, reading: ReadonlySet<string>): Meeting {
-  if (m.speaking) return m
+  const lag = LONGEST_LAG + (m.speaking ? LONGEST_SENTENCE : 0)
   let changed = false
   const lines = m.lines.map((l) => {
-    if (l.status !== 'waiting' || now < l.signed.end + LONGEST_LAG || reading.has(l.signed.id)) return l
+    if (l.status !== 'waiting' || now < l.signed.end + lag || reading.has(l.signed.id)) return l
     changed = true
     return { ...l, status: 'unsaid' as const, findings: [{ kind: 'missing' as const, signedWords: l.signed.text, voicedWords: '' }] }
   })

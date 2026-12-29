@@ -36,7 +36,7 @@ be misread ([`picture-rate.ts`](../src/live/picture-rate.ts)).
 
 An interpreter speaks a little after the hands, sometimes a little before the line is finished. A spoken line can belong to a signed one from a second
 before it starts to nine seconds after it ends ([`session.ts`](../src/core/session.ts)). The language model picks among those. A line is called "not
-said" only after nine seconds, in silence, with no answer pending.
+said" after nine seconds, or 24 if somebody is still speaking, and never with an answer pending.
 
 The model runs near its own servers, and a second request leaves if the first has not answered after 1.2 seconds. 24 calls in a row from the site
 took 0.77 seconds at the median and 0.98 at the longest. If it is away, the page goes on with the fixed rules.

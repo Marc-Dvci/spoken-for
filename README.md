@@ -124,8 +124,8 @@ npm run dev:server    # in a second terminal, with your keys in .dev.vars: camer
 ```
 
 ```sh
-npm test              # 242 unit and server tests, no network, no keys
-npm run e2e           # 21 browser tests (first: npx playwright install chromium)
+npm test              # 244 unit and server tests, no network, no keys
+npm run e2e           # 23 browser tests (first: npx playwright install chromium)
 npm run eval          # the held-out sentences
 ```
 
@@ -134,16 +134,16 @@ the reader and the server.
 
 ## Claims
 
-| Claim                                                             | Code                                | Test                                                                                   |
-| ----------------------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------- |
-| A paraphrase that keeps the meaning is left alone                 | [`verdict.ts`](src/core/verdict.ts) | [`example.test.ts`](tests/example.test.ts), [`verdict.test.ts`](tests/verdict.test.ts) |
-| The model's word counts only when its quotes are in the lines     | [`accept`](src/core/verdict.ts)     | [`verdict.test.ts`](tests/verdict.test.ts)                                             |
-| A line counts as not said only after nine seconds, in silence     | [`expire`](src/core/session.ts)     | [`session.test.ts`](tests/session.test.ts)                                             |
-| Drafts from IRIS 5 are never compared                             | [`reader.ts`](src/live/reader.ts)   | [`reader.test.ts`](tests/reader.test.ts)                                               |
-| The API key never reaches the browser                             | [`openSession`](worker/index.ts)    | [`server.test.ts`](tests/worker/server.test.ts)                                        |
-| The interpreter's phone gets only what the signer asks for        | [`readMessage`](src/core/room.ts)   | [`room.test.ts`](tests/room.test.ts)                                                   |
-| If the language model is away, the fixed rules carry on           | [`judge`](src/core/verdict.ts)      | [`session.test.ts`](tests/session.test.ts)                                             |
-| 72 of 81 changes caught, 11 of 96 faithful versions sent to check | [`score.ts`](eval/score.ts)         | [`evaluation.test.ts`](tests/evaluation.test.ts)                                       |
+| Claim                                                                             | Code                                | Test                                                                                   |
+| --------------------------------------------------------------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------- |
+| A paraphrase that keeps the meaning is left alone                                 | [`verdict.ts`](src/core/verdict.ts) | [`example.test.ts`](tests/example.test.ts), [`verdict.test.ts`](tests/verdict.test.ts) |
+| The model's word counts only when its quotes are in the lines                     | [`accept`](src/core/verdict.ts)     | [`verdict.test.ts`](tests/verdict.test.ts)                                             |
+| A line counts as not said after nine seconds, or 24 if somebody is still speaking | [`expire`](src/core/session.ts)     | [`session.test.ts`](tests/session.test.ts)                                             |
+| Drafts from IRIS 5 are never compared                                             | [`reader.ts`](src/live/reader.ts)   | [`reader.test.ts`](tests/reader.test.ts)                                               |
+| The API key never reaches the browser                                             | [`openSession`](worker/index.ts)    | [`server.test.ts`](tests/worker/server.test.ts)                                        |
+| The interpreter's phone gets only what the signer asks for                        | [`readMessage`](src/core/room.ts)   | [`room.test.ts`](tests/room.test.ts)                                                   |
+| If the language model is away, the fixed rules carry on                           | [`judge`](src/core/verdict.ts)      | [`session.test.ts`](tests/session.test.ts)                                             |
+| 72 of 81 changes caught, 11 of 96 faithful versions sent to check                 | [`score.ts`](eval/score.ts)         | [`evaluation.test.ts`](tests/evaluation.test.ts)                                       |
 
 ## Layout
 
