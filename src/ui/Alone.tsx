@@ -144,7 +144,18 @@ export function Alone() {
       <section className="solo">
         <div className="picture">
           {sample ? (
-            <video ref={film} src={`/samples/${sample}.mp4`} muted playsInline preload="auto" aria-label="The sample signer" />
+            <>
+              <video ref={film} src={`/samples/${sample}.mp4`} muted playsInline preload="auto" aria-label="The sample signer" />
+              <video
+                className={['reading', 'speaking', 'guess', 'answer'].includes(step) ? 'resting on' : 'resting'}
+                src="/example/resting.mp4"
+                muted
+                loop
+                autoPlay
+                playsInline
+                aria-hidden="true"
+              />
+            </>
           ) : camera ? (
             <Live stream={camera} label="Your camera" mirror />
           ) : (
@@ -197,7 +208,13 @@ export function Alone() {
           {step === 'signing' && (
             <>
               <p className="loud">
-                {live.state === 'on' ? 'Sign now.' : live.state === 'waiting' ? 'Waiting for a free place…' : 'Opening the session…'}
+                {live.state === 'on'
+                  ? sample
+                    ? 'Watch the signer.'
+                    : 'Sign now.'
+                  : live.state === 'waiting'
+                    ? 'Waiting for a free place…'
+                    : 'Opening the session…'}
               </p>
               {!sample && (
                 <div className="choice">

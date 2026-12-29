@@ -47,6 +47,30 @@ test('nothing jumps while the example loads and plays', async ({ page }) => {
   expect(await page.evaluate(() => (window as unknown as { shift: number }).shift)).toBeLessThan(0.1)
 })
 
+test('words on the strip never run over each other', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.cell.voiced')).toHaveCount(1, { timeout: 15_000 })
+  // Looks at both lanes every 0.7 seconds of the scene, from the first words to the fifth line.
+  const clashes = await page.evaluate(async () => {
+    const seen = new Set<string>()
+    const video = document.querySelector<HTMLVideoElement>('.picture video')!
+    for (let t = 1.5; t < 32; t += 0.7) {
+      video.currentTime = t
+      await new Promise((r) => setTimeout(r, 130))
+      for (const lane of ['voiced', 'signed']) {
+        const boxes = [...document.querySelectorAll(`.cell.${lane} > span`)].map((e) => ({
+          r: e.getBoundingClientRect(),
+          text: e.textContent ?? '',
+        }))
+        for (const a of boxes)
+          for (const b of boxes) if (a !== b && a.r.left < b.r.left && a.r.right > b.r.left + 2) seen.add(`${a.text} / ${b.text}`)
+      }
+    }
+    return [...seen]
+  })
+  expect(clashes).toEqual([])
+})
+
 test('asking sends the words to the interpreter, and the line clears once the room hears them', async ({ page }) => {
   await page.goto('/')
   await jump(page, 47.5)
@@ -96,6 +120,7 @@ test('the solo page asks first, then shows what the voice changed', async ({ pag
   await accessible(page)
   await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
   await page.getByRole('button', { name: 'Sign it' }).click()
+  await expect(page.getByText('Watch the signer.')).toBeVisible()
   await expect(page.getByText('Did it say what you signed?')).toBeVisible({ timeout: 20_000 })
   await expect(page.locator('main')).not.toContainText('4 weeks')
   await page.getByRole('button', { name: 'No, something changed' }).click()

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import type { Line, Meeting } from '../core/session.ts'
 import type { Voiced } from '../core/types.ts'
 import { Marked } from './Marked.tsx'
@@ -7,6 +7,8 @@ import { Marked } from './Marked.tsx'
 const PX = 56
 /** Where the sync line stands, as a share of the band's width. */
 const SYNC = 0.74
+/** Seconds between the hands coming up and the moment signing is noticed. */
+const RAISED = 1.2
 
 type Props = { meeting: Meeting; hearing: string; signingSince: number | null; now: () => number }
 
@@ -23,14 +25,16 @@ export function Band({ meeting, hearing, signingSince, now }: Props) {
   })
   const [hearingSince, setHearingSince] = useState(0)
   const talking = hearing !== ''
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (talking) setHearingSince(now() - 0.9)
   }, [talking, now])
   const matched = new Map<string, Line>()
   for (const l of meeting.lines) for (const id of [...l.voiced, ...l.fixedBy]) matched.set(id, l)
   // Short remarks that follow each other share one cell, so "Good." is not squeezed out by the next words.
+  // The words being said right now take their place in the lane like any other line, so they never run over the one before.
+  const saying = talking ? [{ id: 'saying', start: hearingSince, end: hearingSince + hearing.length * 0.06, text: hearing }] : []
   const grouped: Voiced[] = []
-  for (const v of meeting.heard) {
+  for (const v of [...meeting.heard, ...saying]) {
     const before = grouped.at(-1)
     if (before && matched.get(before.id) === matched.get(v.id) && v.start - before.end < 1.2)
       grouped[grouped.length - 1] = { ...before, end: v.end, text: `${before.text} ${v.text}` }
@@ -47,14 +51,14 @@ export function Band({ meeting, hearing, signingSince, now }: Props) {
             start={l.signed.start}
             end={l.signed.end}
             room={after(
-              meeting.lines.map((x) => x.signed.start),
+              [...meeting.lines.map((x) => x.signed.start), ...(signingSince === null ? [] : [signingSince - RAISED])],
               l.signed.start,
             )}
           >
             <Marked text={l.signed.text} findings={l.status === 'check' ? l.findings : []} side="signedWords" />
           </Cell>
         ))}
-        {signingSince !== null && <Growing className="signed" start={signingSince - 1.2} now={now} text="signing" />}
+        {signingSince !== null && <Growing className="signed" start={signingSince - RAISED} now={now} text="signing" />}
         {grouped.map((v) => {
           const l = matched.get(v.id)
           const wrong = l !== undefined && l.findings.length > 0 && !l.fixedBy.includes(v.id)
@@ -73,7 +77,6 @@ export function Band({ meeting, hearing, signingSince, now }: Props) {
             </Cell>
           )
         })}
-        {hearing && <Growing className="voiced" start={hearingSince} now={now} text={hearing} />}
         {meeting.lines
           .filter((l) => l.findings[0]?.kind === 'missing' && !l.voiced.length)
           .map((l) => (

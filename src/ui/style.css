@@ -387,8 +387,8 @@ aside {
 }
 .cell.growing {
   overflow: hidden;
-  opacity: 0.65;
   white-space: nowrap;
+  background: #fff;
   border-bottom: 4px solid #b9bfca;
   height: 57px;
 }
