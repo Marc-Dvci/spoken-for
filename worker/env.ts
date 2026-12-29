@@ -12,4 +12,5 @@ export type Env = {
   MODEL_URL?: string
   MODEL_NAME: string
   MINUTES_PER_DAY: string
+  QUESTIONS_PER_DAY: string
 }

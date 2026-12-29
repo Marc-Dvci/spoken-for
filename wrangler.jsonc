@@ -15,7 +15,8 @@
   "ratelimits": [{ "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 60, "period": 60 } }],
   "vars": {
     "MODEL_NAME": "deepseek-v4.1-flash-1214",
-    "MINUTES_PER_DAY": "75",
+    "MINUTES_PER_DAY": "60",
+    "QUESTIONS_PER_DAY": "2000",
   },
   "observability": { "enabled": true },
 }

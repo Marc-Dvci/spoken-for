@@ -133,6 +133,10 @@ async function readMeaning(request: Request, env: Env): Promise<Response> {
   const lines = readLines(heard)
   if (typeof signed !== 'string' || !signed || signed.length > 600 || !lines)
     return refuse(400, 'lines', 'Send one signed line and up to 12 heard lines.')
+  // The model has a count of its own for the day. Once it is used up, the page goes on with the fixed rules.
+  const visitor = request.headers.get('CF-Connecting-IP') ?? 'local'
+  const left = await env.METER.get(env.METER.idFromName('questions')).take(visitor, 1, Number(env.QUESTIONS_PER_DAY), true)
+  if (!left.ok) return refuse(429, 'day', 'The model has answered enough for today. The fixed rules still run.')
   const payload = JSON.stringify({
     model: env.MODEL_NAME,
     temperature: 0,

@@ -9,4 +9,5 @@ How the site handles what it is given:
 - The interpreter's phone and the signer's screen meet in a room named by six random characters. It passes messages on, lets through only
   the known kinds and fields, and stores none.
 - The recording used to replay a line stays in the signer's tab and disappears with it.
-- Each session takes its minutes from a daily allowance before it opens, and one address can use at most 70% of it.
+- Each session takes its minutes from a daily allowance before it opens, and one address can use at most 70% of it. The language model has a daily
+  count of its own.

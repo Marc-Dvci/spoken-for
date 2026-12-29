@@ -22,18 +22,20 @@ afterEach(() => {
 })
 
 const meter = { take: vi.fn(), finish: vi.fn() }
+const counters: string[] = []
 const env = (over: object = {}) => {
   meter.take.mockReset().mockResolvedValue({ ok: true, ticket: 'ticket-1' })
   meter.finish.mockReset().mockResolvedValue(undefined)
   return {
     LIMIT: { limit: async () => ({ success: true }) },
-    METER: { idFromName: () => 'all', get: () => meter },
+    METER: { idFromName: (name: string) => name, get: (name: string) => (counters.push(name), meter) },
     ROOM: { idFromName: (name: string) => name, get: () => ({ fetch: async () => new Response('joined') }) },
     SIGN_SPEAK_API_KEY: KEY,
     MODEL_API_KEY: 'model-key',
     MODEL_URL: 'https://model.test/v1',
     MODEL_NAME: 'a-model',
     MINUTES_PER_DAY: '75',
+    QUESTIONS_PER_DAY: '2000',
     ...over,
   } as unknown as Parameters<typeof server.fetch>[1]
 }
@@ -125,6 +127,18 @@ describe('reading the meaning', () => {
     ['['.repeat(20_001)],
   ])('refuses lines that are missing, malformed or too long (%#)', async (body) => {
     expect(await code(await send('/api/meaning', body))).toEqual([400, 'lines'])
+    expect(calls).toHaveLength(0)
+  })
+  it('takes each question from the day’s count, and asks nothing once it is used up', async () => {
+    upstream = reply('{"voiced":[],"differences":[]}')
+    const e = env()
+    counters.length = 0
+    await send('/api/meaning', lines, e)
+    expect(counters).toEqual(['questions'])
+    expect(meter.take).toHaveBeenCalledWith('203.0.113.7', 1, 2000, true)
+    calls = []
+    meter.take.mockResolvedValue({ ok: false, reason: 'day' })
+    expect(await code(await send('/api/meaning', lines, e))).toEqual([429, 'day'])
     expect(calls).toHaveLength(0)
   })
   it('says no model is set up when there is no key', async () => {

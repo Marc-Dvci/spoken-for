@@ -1,7 +1,7 @@
 import { DurableObject } from 'cloudflare:workers'
 import { reserve, settle, type Ledger } from './budget.ts'
 
-/** Counts the minutes of live reading handed out today, so an open page can't spend the whole credit. */
+/** Counts what is handed out today, minutes of live reading or questions to the model, so an open page can't spend it all. */
 export class Meter extends DurableObject {
   async take(
     visitor: string,
