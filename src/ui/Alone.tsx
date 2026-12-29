@@ -95,6 +95,11 @@ export function Alone() {
     try {
       context = new AudioContext()
       out = context.createMediaStreamDestination()
+      // Without a source, the browser stops sending sound once the voice has ended, and speech recognition waits for its silence for ever.
+      const silence = context.createConstantSource()
+      silence.offset.value = 0
+      silence.connect(out)
+      silence.start()
     } catch {
       return setNote('This browser cannot play or send sound. Open the page in Chrome, Edge, Firefox or Safari.')
     }

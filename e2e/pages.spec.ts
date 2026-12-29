@@ -162,6 +162,26 @@ test('the solo page never answers for a voice nobody heard', async ({ page }) =>
   await expect(page.getByRole('button', { name: 'Sign it' })).toBeVisible()
 })
 
+test('the call keeps getting sound after the voice, so speech recognition can end its line', async ({ page }) => {
+  await openCallWith(page, ALONE)
+  await page.goto('/alone')
+  await page.getByRole('button', { name: 'I finished the report in two weeks.' }).click()
+  await page.getByRole('button', { name: 'Sign it' }).click()
+  await expect(page.getByText('Did it say what you signed?')).toBeVisible({ timeout: 20_000 })
+  const pieces = await page.evaluate(async () => {
+    const w = window as unknown as {
+      tracks: MediaStreamTrack[]
+      MediaStreamTrackProcessor: new (o: { track: MediaStreamTrack }) => { readable: ReadableStream<{ close: () => void }> }
+    }
+    const reader = new w.MediaStreamTrackProcessor({ track: w.tracks.find((t) => t.kind === 'audio')! }).readable.getReader()
+    let n = 0
+    setTimeout(() => void reader.cancel(), 1500)
+    for (let r = await reader.read(); !r.done; r = await reader.read(), n++) r.value.close()
+    return n
+  })
+  expect(pieces).toBeGreaterThan(50)
+})
+
 test('the solo page says so when the signing could not be read', async ({ page }) => {
   await openCallWith(page, ALONE.slice(0, 1))
   await page.goto('/alone')

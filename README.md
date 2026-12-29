@@ -125,7 +125,7 @@ npm run dev:server    # in a second terminal, with your keys in .dev.vars: camer
 
 ```sh
 npm test              # 244 unit and server tests, no network, no keys
-npm run e2e           # 23 browser tests (first: npx playwright install chromium)
+npm run e2e           # 24 browser tests (first: npx playwright install chromium)
 npm run eval          # the held-out sentences
 ```
 

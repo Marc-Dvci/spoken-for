@@ -62,7 +62,7 @@ export async function openCallWith(
         onconnectionstatechange = null
         channel = new Channel()
         createDataChannel = () => this.channel
-        addTrack = () => undefined
+        addTrack = (track: MediaStreamTrack) => void (window as unknown as { tracks: MediaStreamTrack[] }).tracks.push(track)
         addTransceiver = () => undefined
         createOffer = async () => ({ type: 'offer', sdp: '' })
         setLocalDescription = async () => undefined
@@ -73,7 +73,7 @@ export async function openCallWith(
           new Map([['v', { type: 'outbound-rtp', kind: 'video', framesSent: Math.round((performance.now() / 1000) * pictures) }]])
         close = () => undefined
       }
-      Object.assign(window, { RTCPeerConnection: Peer, sent: [] })
+      Object.assign(window, { RTCPeerConnection: Peer, sent: [], tracks: [] })
     },
     { script: events, pictures: options.picturesPerSecond ?? 30 },
   )

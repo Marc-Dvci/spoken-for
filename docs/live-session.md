@@ -32,6 +32,12 @@ six test readings then came out right.
 The page also counts the pictures it sends. Under 15 a second for three seconds, it tells the signer that the computer is too busy and that lines may
 be misread ([`picture-rate.ts`](../src/live/picture-rate.ts)).
 
+## Silence ends a line
+
+Speech recognition closes a line once it has heard the pause after it. When a page plays a voice into the call and the clip ends, the browser stops
+sending sound, and that pause never arrives. [`Alone.tsx`](../src/ui/Alone.tsx) keeps a silent source running, and the finished line comes back
+within a second of the voice.
+
 ## Pairing a voice with a line
 
 An interpreter speaks a little after the hands, sometimes a little before the line is finished. A spoken line can belong to a signed one from a second
